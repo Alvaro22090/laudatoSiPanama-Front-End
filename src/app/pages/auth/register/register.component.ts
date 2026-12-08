@@ -72,13 +72,11 @@ export class RegisterComponent {
   
   getUserValidator(): AsyncValidatorFn {
     return (control: AbstractControl): Promise<ValidationErrors | null> => {
-      const usuarios = control.value;
-  
-      return this.componentService.getUsers().then((nombres) => {
-        if (nombres.includes(usuarios)) {
-          return { user: true };
-        }
-        return null;
+      const usuario = (control.value ?? '').trim();
+      if (!usuario) return Promise.resolve(null);
+
+      return this.componentService.isUsuarioDisponible(usuario).then((disponible) => {
+        return disponible ? null : { user: true };
       }).catch((error) => {
         console.error('Error:', error);
         return null;

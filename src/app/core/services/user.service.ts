@@ -27,9 +27,12 @@ export class UserService {
     await firstValueFrom(this.http.post<void>(this.applicationUrl, formData));
   }
 
-  /** Lista de IDs de usuario existentes, usada para validación async en registro (endpoint público) */
-  async getUsers(): Promise<string[]> {
-    return firstValueFrom(this.http.get<string[]>(`${this.applicationUrl}/users`));
+  /** ¿Está libre este nombre de usuario? Validación async del registro (endpoint público) */
+  async isUsuarioDisponible(usuarioId: string): Promise<boolean> {
+    const res = await firstValueFrom(
+      this.http.get<{ disponible: boolean }>(`${this.applicationUrl}/disponible`, { params: { usuarioId } })
+    );
+    return res.disponible;
   }
 
   /** Perfil público del usuario (requiere auth — interceptor añade el token) */
