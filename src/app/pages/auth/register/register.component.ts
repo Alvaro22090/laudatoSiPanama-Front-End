@@ -2,13 +2,13 @@ import { Component, inject } from '@angular/core';
 import { AbstractControl, AsyncValidatorFn, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { UserService } from '../../../core/services/user.service';
 import { ApplicationData } from '../../../core/interfaces/user-data.interface';
-import { CommonModule } from '@angular/common';
+
 import { Router, RouterLink } from '@angular/router';
 import { ParroquiaSelectComponent } from '../../../shared/components/parroquia-select/parroquia-select.component';
 
 @Component({
   selector: 'app-register',
-  imports: [CommonModule, ReactiveFormsModule, RouterLink, ParroquiaSelectComponent],
+  imports: [ReactiveFormsModule, RouterLink, ParroquiaSelectComponent],
   templateUrl: './register.component.html',
   styleUrl: './register.component.css'
 })

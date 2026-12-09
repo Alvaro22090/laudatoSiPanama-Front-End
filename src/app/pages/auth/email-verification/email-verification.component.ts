@@ -1,6 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
+
 import { UserService } from '../../../core/services/user.service';
 
 type Estado = 'cargando' | 'exito' | 'error';
@@ -8,7 +8,7 @@ type Estado = 'cargando' | 'exito' | 'error';
 @Component({
   selector: 'app-email-verification',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink],
   templateUrl: './email-verification.component.html',
   styleUrl: './email-verification.component.css'
 })

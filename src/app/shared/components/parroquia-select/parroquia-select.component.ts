@@ -1,5 +1,5 @@
 import { Component, ElementRef, HostListener, Input, forwardRef, signal, computed } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { NG_VALUE_ACCESSOR, ControlValueAccessor } from '@angular/forms';
 import { ZONAS_PASTORALES, ZonaPastoral } from '../../../core/data/parroquias.data';
@@ -20,7 +20,7 @@ function quitarAcentos(texto: string): string {
 @Component({
   selector: 'app-parroquia-select',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule],
   templateUrl: './parroquia-select.component.html',
   styleUrl: './parroquia-select.component.css',
   providers: [

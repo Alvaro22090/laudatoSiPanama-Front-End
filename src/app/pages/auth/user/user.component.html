@@ -10,8 +10,12 @@
         <div class="profile-header-row">
           <div class="avatar-wrapper">
             <div class="avatar-circle">
-              <img *ngIf="usuarioInformacion.usuarioPerfil" [src]="usuarioInformacion.usuarioPerfil" alt="Avatar" class="avatar-img">
-              <div *ngIf="!usuarioInformacion.usuarioPerfil" class="avatar-initials">{{ getInitials() }}</div>
+              @if (usuarioInformacion.usuarioPerfil) {
+                <img [src]="usuarioInformacion.usuarioPerfil" alt="Avatar" class="avatar-img">
+              }
+              @if (!usuarioInformacion.usuarioPerfil) {
+                <div class="avatar-initials">{{ getInitials() }}</div>
+              }
             </div>
           </div>
         </div>

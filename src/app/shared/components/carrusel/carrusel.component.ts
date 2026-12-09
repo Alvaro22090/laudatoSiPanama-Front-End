@@ -1,11 +1,11 @@
 import { Component, Input, OnDestroy, OnInit, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { IMAGENES_CARRUSEL, CarruselImagen } from './carrusel.data';
 
 @Component({
   selector: 'app-carrusel',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './carrusel.component.html',
   styleUrl: './carrusel.component.css'
 })
