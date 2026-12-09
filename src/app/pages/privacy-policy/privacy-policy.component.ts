@@ -8,5 +8,5 @@ import { RouterModule } from '@angular/router';
   styleUrl: './privacy-policy.component.css'
 })
 export class PrivacyPolicyComponent {
-  readonly fechaActualizacion = '1 de marzo de 2025';
+  readonly fechaActualizacion = '9 de diciembre de 2026';
 }

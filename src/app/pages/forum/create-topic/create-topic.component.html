@@ -8,8 +8,14 @@
         <i class="fas fa-arrow-left"></i> Volver
       </a>
       <div>
-        <h1 class="ct-title">Nueva Publicación</h1>
-        <p class="ct-subtitle">Comparte un evento, anuncio o noticia con la comunidad.</p>
+        <h1 class="ct-title">{{ editarId ? 'Editar publicación' : 'Nueva Publicación' }}</h1>
+        <p class="ct-subtitle">
+          @if (editarId) {
+            Si cambias la fecha, la hora o el lugar de un evento, avisaremos por correo a los inscritos.
+          } @else {
+            Comparte un evento, anuncio o noticia con la comunidad.
+          }
+        </p>
       </div>
     </header>
 
@@ -86,6 +92,36 @@
               <p class="field-error" role="alert">Escribe un número de plazas mayor que 0.</p>
             }
           </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="field-label" for="horaInicio">Hora de inicio <span class="optional">(opcional)</span></label>
+              <div class="input-wrap">
+                <i class="far fa-clock input-icon"></i>
+                <input id="horaInicio" type="time" formControlName="topicoHoraInicio" class="field-input">
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="horaFin">Hora de fin <span class="optional">(opcional)</span></label>
+              <div class="input-wrap">
+                <i class="far fa-clock input-icon"></i>
+                <input id="horaFin" type="time" formControlName="topicoHoraFin" class="field-input"
+                       [attr.aria-invalid]="form.hasError('horario')">
+              </div>
+            </div>
+          </div>
+          @if (form.hasError('horario')) {
+            <p class="field-error" role="alert">La hora de fin necesita una hora de inicio y debe ser posterior.</p>
+          }
+
+          <div class="field">
+            <label class="field-label" for="lugarEvento">Lugar <span class="optional">(opcional)</span></label>
+            <div class="input-wrap">
+              <i class="fas fa-location-dot input-icon"></i>
+              <input id="lugarEvento" type="text" maxlength="200" formControlName="topicoLugar" class="field-input"
+                     placeholder="Ej.: Parroquia San José, salón parroquial">
+            </div>
+          </div>
         }
 
         <!-- IMAGEN DE PORTADA -->
@@ -132,10 +168,12 @@
         <hr class="divider">
 
         <div class="form-actions">
-          <a routerLink="/foro" class="btn-cancel">Cancelar</a>
+          <a [routerLink]="editarId ? ['/foro', editarId] : '/foro'" class="btn-cancel">Cancelar</a>
           <button type="submit" class="btn-submit" [disabled]="form.invalid || isSubmitting">
             @if (isSubmitting) {
-              <i class="fas fa-spinner fa-spin"></i> Publicando…
+              <i class="fas fa-spinner fa-spin"></i> {{ editarId ? 'Guardando…' : 'Publicando…' }}
+            } @else if (editarId) {
+              <i class="fas fa-floppy-disk"></i> Guardar cambios
             } @else {
               <i class="fas fa-paper-plane"></i> Publicar
             }

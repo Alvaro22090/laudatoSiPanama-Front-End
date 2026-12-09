@@ -29,3 +29,16 @@ export function formatearFecha(valor: string | Date | null | undefined,
 export function fechaHoraServidor(valor: string): Date {
   return new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(valor) ? valor : valor + 'Z');
 }
+
+/** "14:30:00" → "2:30 p. m." */
+export function formatearHora(valor: string | null | undefined): string {
+  if (!valor) return '';
+  const [h, m] = valor.split(':').map(Number);
+  return new Date(2000, 0, 1, h, m).toLocaleTimeString('es-PA', { hour: 'numeric', minute: '2-digit' });
+}
+
+/** "de 9:00 a. m. a 11:00 a. m." / "a las 9:00 a. m." / "" */
+export function horarioEvento(inicio?: string | null, fin?: string | null): string {
+  if (!inicio) return '';
+  return fin ? `de ${formatearHora(inicio)} a ${formatearHora(fin)}` : `a las ${formatearHora(inicio)}`;
+}

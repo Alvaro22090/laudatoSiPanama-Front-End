@@ -85,6 +85,9 @@
           </span>
           <span class="evento-info">
             <span class="evento-titulo">{{ e.topicoTitulo }}</span>
+            @if (e.topicoHoraInicio || e.topicoLugar) {
+              <span class="evento-cuando">{{ cuando(e) }}</span>
+            }
             <span class="evento-resumen">{{ e.topicoResumen }}</span>
           </span>
         </a>

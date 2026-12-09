@@ -6,7 +6,7 @@ import { CarruselComponent } from '../../shared/components/carrusel/carrusel.com
 import { ForumService } from '../../core/services/forum.service';
 import { AuthService } from '../../core/services/auth.service';
 import { Topicos } from '../../core/interfaces/forum.interface';
-import { formatearFecha } from '../../core/utils/fechas';
+import { formatearFecha, formatearHora } from '../../core/utils/fechas';
 
 @Component({
   selector: 'app-home',
@@ -31,5 +31,10 @@ export class HomeComponent {
 
   mes(f: string | null | undefined): string {
     return formatearFecha(f, { month: 'short' }).replace('.', '');
+  }
+
+  /** "9:00 a. m. · Parroquia San José" */
+  cuando(e: Topicos): string {
+    return [formatearHora(e.topicoHoraInicio), e.topicoLugar].filter(Boolean).join(' · ');
   }
 }

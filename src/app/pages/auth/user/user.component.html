@@ -259,6 +259,9 @@
                         <p class="activity-date"><i class="fas fa-calendar-alt"></i> {{ ins.topicoFechaEvento | date:'mediumDate' : '' : 'es' }}
                           @if (finalizado(ins.topicoFechaEvento)) { · <strong>Finalizado</strong> }
                         </p>
+                        @if (ins.cambioPendiente && !finalizado(ins.topicoFechaEvento)) {
+                          <p class="activity-date"><a [routerLink]="['/foro', ins.topicoId]"><strong>El evento cambió: confirma tu asistencia</strong></a></p>
+                        }
                       }
                     </div>
                     <button class="btn-desinscribir" (click)="desinscribirse(ins.topicoId)" title="Cancelar inscripción">

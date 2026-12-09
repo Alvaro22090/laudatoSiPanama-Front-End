@@ -102,9 +102,14 @@ export class UserService {
   }
 
   /** Estado de inscripción en un evento */
-  async estaInscrito(topicoId: number): Promise<boolean> {
-    const r = await firstValueFrom(this.http.get<{ inscrito: boolean }>(`${this.perfilUrl}/inscripciones/${topicoId}/estado`));
-    return r.inscrito;
+  async estadoInscripcion(topicoId: number): Promise<{ inscrito: boolean; cambioPendiente: boolean }> {
+    return firstValueFrom(this.http.get<{ inscrito: boolean; cambioPendiente: boolean }>(
+      `${this.perfilUrl}/inscripciones/${topicoId}/estado`));
+  }
+
+  /** Sigo pudiendo asistir tras un cambio de fecha, hora o lugar */
+  async confirmarCambio(topicoId: number): Promise<void> {
+    await firstValueFrom(this.http.post<void>(`${this.perfilUrl}/inscripciones/${topicoId}/confirmar`, {}));
   }
 
   /** Tópicos creados por el usuario autenticado */

@@ -8,5 +8,5 @@ import { RouterModule } from '@angular/router';
   styleUrl: './terms-and-conditions.component.css'
 })
 export class TermsAndConditionsComponent {
-  readonly fechaActualizacion = '1 de marzo de 2025';
+  readonly fechaActualizacion = '9 de diciembre de 2026';
 }

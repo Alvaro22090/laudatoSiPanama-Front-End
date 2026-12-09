@@ -8,6 +8,10 @@ export interface TopicData {
   topicoContenido: string;
   /** Plazas del evento; null o 0 = sin límite. */
   topicoCupo?: number | null;
+  /** "HH:mm"; solo eventos, opcionales. */
+  topicoHoraInicio?: string | null;
+  topicoHoraFin?: string | null;
+  topicoLugar?: string | null;
 }
 
 export interface Topicos {
@@ -26,6 +30,10 @@ export interface Topicos {
   topicoCupo?: number | null;
   /** Solo en el detalle de un evento. */
   inscritos?: number | null;
+  /** "HH:mm:ss" o null. */
+  topicoHoraInicio?: string | null;
+  topicoHoraFin?: string | null;
+  topicoLugar?: string | null;
 }
 
 /** Contrato de respuesta paginada del backend */
@@ -43,6 +51,8 @@ export interface Inscrito {
   usuarioEmail: string;
   usuarioParroquia: string | null;
   fechaInscripcion: string;
+  /** No ha confirmado tras un cambio de fecha, hora o lugar. */
+  cambioPendiente: boolean;
 }
 
 export interface Comentario {

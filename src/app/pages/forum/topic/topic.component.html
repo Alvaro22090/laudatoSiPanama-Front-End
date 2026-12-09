@@ -71,6 +71,12 @@
               <div class="event-info">
                 <p class="event-label">Fecha del Evento</p>
                 <p class="event-date">{{ formatEventDate(t.topicoFechaEvento) }}</p>
+                @if (t.topicoHoraInicio) {
+                  <p class="event-detalle"><i class="far fa-clock" aria-hidden="true"></i> {{ horario(t) }}</p>
+                }
+                @if (t.topicoLugar) {
+                  <p class="event-detalle"><i class="fas fa-location-dot" aria-hidden="true"></i> {{ t.topicoLugar }}</p>
+                }
                 @if (finalizado()) {
                   <p class="event-plazas">Evento finalizado</p>
                 } @else if (plazasLibres() === 0) {
@@ -114,6 +120,21 @@
               </div>
             </div>
 
+            @if (yaInscrito() && cambioPendiente() && !finalizado()) {
+              <div class="aviso-cambio" role="status">
+                <p><strong>El organizador cambió la fecha, la hora o el lugar.</strong>
+                  ¿Puedes asistir con el horario de arriba? Tu plaza sigue reservada mientras no la canceles.</p>
+                <div class="aviso-cambio-acciones">
+                  <button type="button" class="btn-inscribirse" [disabled]="confirmando()" (click)="confirmarCambio()">
+                    <i class="fas fa-check" aria-hidden="true"></i> Sí, sigo asistiendo
+                  </button>
+                  <button type="button" class="btn-calendario" [disabled]="inscribiendose()" (click)="toggleInscripcion()">
+                    No puedo, cancelar mi inscripción
+                  </button>
+                </div>
+              </div>
+            }
+
             @if (inscripcionMsg()) {
               <p class="inscripcion-msg" [class.inscripcion-msg--ok]="yaInscrito()">
                 {{ inscripcionMsg() }}
@@ -149,7 +170,7 @@
                   <div class="tabla-scroll">
                     <table class="tabla-inscritos">
                       <thead>
-                        <tr><th scope="col">Nombre</th><th scope="col">Correo</th><th scope="col">Parroquia</th><th scope="col">Inscripción</th></tr>
+                        <tr><th scope="col">Nombre</th><th scope="col">Correo</th><th scope="col">Parroquia</th><th scope="col">Inscripción</th><th scope="col">Estado</th></tr>
                       </thead>
                       <tbody>
                         @for (i of lista; track i.usuarioId) {
@@ -158,6 +179,7 @@
                             <td><a [href]="'mailto:' + i.usuarioEmail">{{ i.usuarioEmail }}</a></td>
                             <td>{{ i.usuarioParroquia || '—' }}</td>
                             <td>{{ formatFechaHora(i.fechaInscripcion) }}</td>
+                            <td>{{ i.cambioPendiente ? 'Pendiente de confirmar' : 'Confirmado' }}</td>
                           </tr>
                         }
                       </tbody>
@@ -180,6 +202,11 @@
               <button class="btn-icon" (click)="copiarEnlace()" title="Copiar enlace">
                 <i class="fas fa-share-alt"></i>
               </button>
+              @if (puedeVerInscritos()) {
+                <a routerLink="/registro-topico" [queryParams]="{ editar: t.topicoId }" class="btn-calendario">
+                  <i class="fas fa-pen" aria-hidden="true"></i> Editar
+                </a>
+              }
               <a routerLink="/contacto" class="btn-contact">Contactar</a>
             </div>
           </footer>

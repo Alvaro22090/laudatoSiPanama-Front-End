@@ -25,4 +25,5 @@ export interface InscripcionResumen {
   topicoFechaEvento: string | null;
   topicoActivo:     boolean;
   fechaInscripcion: string;
+  cambioPendiente:  boolean;
 }

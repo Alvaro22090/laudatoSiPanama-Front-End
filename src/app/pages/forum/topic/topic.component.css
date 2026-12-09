@@ -459,3 +459,9 @@
 @media (max-width: 640px) {
   .comentarios { padding: 1.5rem 1.25rem; }
 }
+
+.event-detalle { margin: .15rem 0 0; color: var(--tech-dark); font-size: .95rem; }
+.event-detalle i { color: var(--original-blue); width: 1.1em; }
+.aviso-cambio { margin-top: 1rem; padding: 1rem 1.25rem; border-radius: 12px; background: #fff7e6; color: #5c3d00; }
+.aviso-cambio p { margin: 0 0 .75rem; }
+.aviso-cambio-acciones { display: flex; flex-wrap: wrap; gap: .5rem; }

@@ -4,13 +4,19 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import Quill from 'quill';
 
 import { AuthService }  from '../../../core/services/auth.service';
 import { ForumService } from '../../../core/services/forum.service';
-import { TopicData }    from '../../../core/interfaces/forum.interface';
+import { TopicData, Topicos } from '../../../core/interfaces/forum.interface';
+
+/** La hora de fin exige la de inicio y debe ser posterior. */
+function horarioValido(g: AbstractControl): ValidationErrors | null {
+  const inicio = g.get('topicoHoraInicio')?.value, fin = g.get('topicoHoraFin')?.value;
+  return fin && (!inicio || fin <= inicio) ? { horario: true } : null;
+}
 
 @Component({
   selector: 'app-create-topic',
@@ -27,6 +33,11 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
   readonly router      = inject(Router);
   readonly authService = inject(AuthService);
   private forumService = inject(ForumService);
+
+  /** ?editar=ID: el mismo formulario sirve para editar una publicación existente. */
+  readonly editarId = Number(inject(ActivatedRoute).snapshot.queryParamMap.get('editar')) || null;
+  cargandoEdicion = false;
+  private contenidoPendiente: string | null = null;
 
   form!: FormGroup;
   userId?: string;
@@ -50,9 +61,15 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
       topicoCategoria:  ['Anuncio', Validators.required],
       topicoFechaEvento: [''],
       topicoCupo:       [null, [Validators.min(1), Validators.max(100000)]],
+      topicoHoraInicio: [''],
+      topicoHoraFin:    [''],
+      topicoLugar:      ['', Validators.maxLength(200)],
       topicoContenido:  ['', [Validators.required, Validators.minLength(20)]],
-      topicoImagen:     [null, Validators.required],
-    });
+      // Al editar, la portada actual se conserva si no se elige otra.
+      topicoImagen:     [null, this.editarId ? [] : Validators.required],
+    }, { validators: horarioValido });
+
+    if (this.editarId) this.cargarParaEditar(this.editarId);
 
     this.authService.currentUser$.pipe(
       takeUntilDestroyed(this.destroyRef)
@@ -78,6 +95,7 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
       },
       placeholder: 'Escribe aquí los detalles del anuncio, noticia o evento…',
     });
+    if (this.contenidoPendiente) this.ponerContenido(this.contenidoPendiente);
 
     this.quill.on('text-change', () => {
       const html = this.quill.root.innerHTML;
@@ -86,6 +104,36 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
       this.form.patchValue({ topicoContenido: value });
       this.form.get('topicoContenido')?.markAsDirty();
     });
+  }
+
+  private cargarParaEditar(id: number): void {
+    this.cargandoEdicion = true;
+    this.forumService.getTopicoPorId(id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+      next: t => {
+        this.form.patchValue({
+          topicoTitulo:      t.topicoTitulo,
+          topicoCategoria:   t.topicoCategoria ?? 'Anuncio',
+          topicoFechaEvento: t.topicoFechaEvento ?? '',
+          topicoCupo:        t.topicoCupo ?? null,
+          topicoHoraInicio:  t.topicoHoraInicio?.slice(0, 5) ?? '',
+          topicoHoraFin:     t.topicoHoraFin?.slice(0, 5) ?? '',
+          topicoLugar:       t.topicoLugar ?? '',
+          topicoContenido:   t.topicoContenido,
+        });
+        this.mainImagePreview = t.topicoImagen || null;
+        if (this.quill) this.ponerContenido(t.topicoContenido); else this.contenidoPendiente = t.topicoContenido;
+        this.cargandoEdicion = false;
+      },
+      error: () => {
+        this.submitError = 'No se pudo cargar la publicación.';
+        this.cargandoEdicion = false;
+      },
+    });
+  }
+
+  private ponerContenido(html: string): void {
+    this.quill.clipboard.dangerouslyPasteHTML(html);
+    this.contenidoPendiente = null;
   }
 
   onImageSelected(e: Event): void {
@@ -109,6 +157,34 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
     this.submitError  = '';
 
     const v = this.form.value;
+    const esEvento = !!v.topicoFechaEvento;
+    const evento = {
+      topicoHoraInicio: esEvento && v.topicoHoraInicio ? v.topicoHoraInicio : null,
+      topicoHoraFin:    esEvento && v.topicoHoraFin ? v.topicoHoraFin : null,
+      topicoLugar:      esEvento && v.topicoLugar?.trim() ? v.topicoLugar.trim() : null,
+    };
+
+    if (this.editarId) {
+      this.forumService.actualizarTopico(this.editarId, {
+        topicoTitulo:      v.topicoTitulo,
+        topicoCategoria:   v.topicoCategoria,
+        topicoFechaEvento: v.topicoFechaEvento || null,
+        // 0 quita el límite de plazas
+        topicoCupo:        esEvento ? Number(v.topicoCupo) || 0 : null,
+        topicoResumen:     this.stripHtml(v.topicoContenido).substring(0, 150) + '…',
+        topicoContenido:   v.topicoContenido,
+        topicoImagen:      this.selectedImage,
+        ...evento,
+      }).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+        next: () => this.router.navigate(['/foro', this.editarId]),
+        error: e => {
+          this.submitError  = e?.error?.mensaje ?? 'No se pudieron guardar los cambios. Intenta de nuevo.';
+          this.isSubmitting = false;
+        },
+      });
+      return;
+    }
+
     const topicData: TopicData = {
       topicoAutor:      this.userId,
       topicoTitulo:     v.topicoTitulo,
@@ -119,6 +195,7 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
       topicoResumen:    this.stripHtml(v.topicoContenido).substring(0, 150) + '…',
       topicoImagen:     this.selectedImage,
       topicoContenido:  v.topicoContenido,
+      ...evento,
     };
 
     this.forumService.submitTopico(topicData).pipe(

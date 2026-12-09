@@ -749,3 +749,4 @@ p {
 }
 .eventos-todos { color: var(--original-blue); font-weight: 600; display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; }
 @media (prefers-reduced-motion: reduce) { .evento-card { transition: none; } .evento-card:hover { transform: none; } }
+.evento-cuando { color: var(--original-blue); font-size: .85rem; font-weight: 600; }

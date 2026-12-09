@@ -74,4 +74,13 @@ export class ForumService {
 
     return this.http.post<Topicos>(this.baseUrl, formData);
   }
+
+  /** Editar: los campos null no cambian; con fecha de evento, hora y lugar se reemplazan juntos. */
+  actualizarTopico(id: number, datos: Partial<TopicData>): Observable<Topicos> {
+    const { topicoImagen, ...payload } = datos;
+    const formData = new FormData();
+    formData.append('topicoData', new Blob([JSON.stringify(payload)], { type: 'application/json' }));
+    if (topicoImagen) formData.append('topicoImagen', topicoImagen);
+    return this.http.put<Topicos>(`${this.baseUrl}/${id}`, formData);
+  }
 }

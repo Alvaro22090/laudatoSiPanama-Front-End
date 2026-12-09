@@ -15,7 +15,7 @@ import { AuthService }  from '../../../core/services/auth.service';
 import { UserService }  from '../../../core/services/user.service';
 import { Comentario, Inscrito, Topicos } from '../../../core/interfaces/forum.interface';
 import { ROLES, User } from '../../../core/interfaces/user.interface';
-import { eventoFinalizado, formatearFecha, fechaHoraServidor } from '../../../core/utils/fechas';
+import { eventoFinalizado, formatearFecha, fechaHoraServidor, horarioEvento } from '../../../core/utils/fechas';
 
 @Component({
   selector: 'app-topic',
@@ -40,6 +40,9 @@ export class TopicComponent implements OnInit {
   usuario       = signal<User | null>(null);
   isLoggedIn    = computed(() => !!this.usuario());
   yaInscrito    = signal(false);
+  /** El evento cambió y esta persona aún no confirmó que puede ir. */
+  cambioPendiente = signal(false);
+  confirmando     = signal(false);
   inscribiendose = signal(false);
   inscripcionMsg = signal('');
 
@@ -100,6 +103,7 @@ export class TopicComponent implements OnInit {
         this.isLoading.set(true);
         this.hasError.set(false);
         this.yaInscrito.set(false);
+        this.cambioPendiente.set(false);
         this.inscripcionMsg.set('');
         this.inscritos.set(null);
         this.comentarios.set([]);
@@ -124,8 +128,9 @@ export class TopicComponent implements OnInit {
 
   private async checkInscripcion(topicoId: number): Promise<void> {
     try {
-      const inscrito = await this.userService.estaInscrito(topicoId);
-      this.yaInscrito.set(inscrito);
+      const estado = await this.userService.estadoInscripcion(topicoId);
+      this.yaInscrito.set(estado.inscrito);
+      this.cambioPendiente.set(estado.cambioPendiente);
     } catch {
       // Si falla (ej. no autenticado), ignorar
     }
@@ -141,6 +146,7 @@ export class TopicComponent implements OnInit {
       if (this.yaInscrito()) {
         await this.userService.desinscribirse(id);
         this.yaInscrito.set(false);
+        this.cambioPendiente.set(false);
         this.ajustarInscritos(-1);
         this.inscripcionMsg.set('Te has desinscrito del evento.');
       } else {
@@ -154,6 +160,26 @@ export class TopicComponent implements OnInit {
     } finally {
       this.inscribiendose.set(false);
     }
+  }
+
+  async confirmarCambio(): Promise<void> {
+    const id = this.topic()?.topicoId;
+    if (!id || this.confirmando()) return;
+    this.confirmando.set(true);
+    this.inscripcionMsg.set('');
+    try {
+      await this.userService.confirmarCambio(id);
+      this.cambioPendiente.set(false);
+      this.inscripcionMsg.set('¡Gracias! Tu plaza sigue reservada con el nuevo horario.');
+    } catch (e) {
+      this.inscripcionMsg.set(this.mensajeError(e, 'No se pudo confirmar. Intenta de nuevo.'));
+    } finally {
+      this.confirmando.set(false);
+    }
+  }
+
+  horario(t: Topicos): string {
+    return horarioEvento(t.topicoHoraInicio, t.topicoHoraFin);
   }
 
   private ajustarInscritos(delta: number): void {
@@ -185,9 +211,10 @@ export class TopicComponent implements OnInit {
     if (!lista || !t) return;
     const celda = (v: string | null | undefined) => `"${(v ?? '').replace(/"/g, '""')}"`;
     const filas = [
-      ['Usuario', 'Nombre', 'Correo', 'Parroquia', 'Fecha de inscripción'],
+      ['Usuario', 'Nombre', 'Correo', 'Parroquia', 'Fecha de inscripción', 'Estado'],
       ...lista.map(i => [i.usuarioId, i.usuarioNombre, i.usuarioEmail, i.usuarioParroquia,
-                         fechaHoraServidor(i.fechaInscripcion).toLocaleString('es-PA')]),
+                         fechaHoraServidor(i.fechaInscripcion).toLocaleString('es-PA'),
+                         i.cambioPendiente ? 'Pendiente de confirmar el cambio' : 'Confirmado']),
     ];
     const csv = '\uFEFF' + filas.map(f => f.map(celda).join(';')).join('\r\n');
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
