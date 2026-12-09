@@ -24,7 +24,22 @@
       </div>
       <h1>Enlace inválido</h1>
       <p>{{ mensajeError }}</p>
-      <a routerLink="/registro" class="btn-primary">Volver al registro</a>
+      @if (reenviado()) {
+        <p class="nota" role="status">Si hay una cuenta sin verificar con ese correo, te enviamos un enlace nuevo. Revisa también la carpeta de spam.</p>
+      } @else {
+        <form class="form-clave" [formGroup]="formReenvio" (ngSubmit)="reenviar()" novalidate>
+          <label for="correo-reenvio">Escribe tu correo y te enviamos un enlace nuevo</label>
+          <input id="correo-reenvio" type="email" formControlName="usuarioEmail" autocomplete="email" required
+                 [attr.aria-invalid]="formReenvio.controls.usuarioEmail.touched && formReenvio.controls.usuarioEmail.invalid">
+          @if (formReenvio.controls.usuarioEmail.touched && formReenvio.controls.usuarioEmail.invalid) {
+            <p class="campo-error">Escribe un correo válido.</p>
+          }
+          @if (errorReenvio()) { <p class="campo-error" role="alert">{{ errorReenvio() }}</p> }
+          <button type="submit" class="btn-primary" [disabled]="reenviando()">
+            {{ reenviando() ? 'Enviando…' : 'Enviar enlace nuevo' }}
+          </button>
+        </form>
+      }
     }
 
   </div>

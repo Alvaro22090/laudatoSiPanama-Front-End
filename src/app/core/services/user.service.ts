@@ -52,6 +52,11 @@ export class UserService {
     await firstValueFrom(this.http.post<void>(`${this.applicationUrl}/recuperar`, { usuarioEmail }));
   }
 
+  /** Pide un enlace de verificación nuevo (el anterior caduca a las 24 h) */
+  async reenviarVerificacion(usuarioEmail: string): Promise<void> {
+    await firstValueFrom(this.http.post<void>(`${this.applicationUrl}/reenviar-verificacion`, { usuarioEmail }));
+  }
+
   /** Cambia la contraseña con el token del correo de recuperación */
   async restablecerContrasena(token: string, nuevaContrasena: string): Promise<{ mensaje: string }> {
     return firstValueFrom(
