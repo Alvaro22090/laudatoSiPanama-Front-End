@@ -177,32 +177,8 @@
   color: white;
 }
 
-/* ============================================================
-   BANNER WEBSOCKET
-   ============================================================ */
-.new-banner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  background: var(--c-blue);
-  color: white;
-  border-radius: 0.6rem;
-  padding: 0.75rem 1.5rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-  margin-bottom: 1.5rem;
-  transition: opacity 0.2s;
-  animation: slideDown 0.3s ease-out;
-}
 
-.new-banner:hover { opacity: 0.9; }
 
-@keyframes slideDown {
-  from { opacity: 0; transform: translateY(-8px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
 
 /* ============================================================
    GRID

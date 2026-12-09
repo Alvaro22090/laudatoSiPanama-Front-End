@@ -1,0 +1,11 @@
+.form-clave { display: flex; flex-direction: column; gap: .5rem; text-align: left; margin-top: 1.25rem; }
+.form-clave label { font-weight: 600; color: var(--tech-dark); font-size: .92rem; }
+.form-clave input {
+  border: 1px solid #d1d5db; border-radius: 10px; padding: .75rem .9rem; font-size: 1rem; min-height: 44px;
+}
+.form-clave input[aria-invalid="true"] { border-color: #991b1b; }
+.form-clave .btn-primary { margin-top: .75rem; border: none; cursor: pointer; justify-content: center; }
+.form-clave .btn-primary:disabled { opacity: .65; cursor: not-allowed; }
+.campo-error { color: #991b1b; font-size: .88rem; margin: 0; }
+.nota { color: #4b5563; font-size: .9rem; }
+.enlace { color: var(--color-earth); font-weight: 600; }

@@ -164,3 +164,12 @@ main:focus { outline: none; }
 @media (max-width: 768px) {
     input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px !important; }
 }
+
+/* Texto solo para lectores de pantalla */
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Los anclajes desde la portada (#pilares, #circulos, #enciclica) no quedan bajo el navbar fijo */
+[id] { scroll-margin-top: calc(var(--navbar-height-scrolled) + 1rem); }

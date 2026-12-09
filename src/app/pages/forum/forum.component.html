@@ -32,26 +32,16 @@
     <div class="category-chips">
       @for (cat of CATEGORIAS; track cat) {
         <button
+          type="button"
           class="chip"
           [class.chip--active]="categoriaActiva() === cat"
+          [attr.aria-pressed]="categoriaActiva() === cat"
           (click)="onCategoria(cat)">
           {{ cat === 'todos' ? 'Todos' : cat }}
         </button>
       }
     </div>
   </div>
-
-  <!-- ====================================================
-       BANNER DE NUEVO TÓPICO (WebSocket)
-       ==================================================== -->
-  @if (hasPendingNew()) {
-    <div class="new-banner" (click)="showNewTopics()">
-      <i class="fas fa-arrow-up"></i>
-      {{ newTopicsBuffer().length }}
-      {{ newTopicsBuffer().length === 1 ? 'nueva publicación' : 'nuevas publicaciones' }}
-      — Click para ver
-    </div>
-  }
 
   <!-- ====================================================
        GRID DE TÓPICOS
@@ -76,7 +66,7 @@
       <p>Verifica tu conexión e intenta de nuevo.</p>
       <button class="btn-retry" (click)="onPageChange(0)">Reintentar</button>
     </div>
-  } @else if (topicosVisibles().length === 0) {
+  } @else if (topics().length === 0) {
     <div class="empty-state">
       <i class="fas fa-search"></i>
       <h3>Sin resultados</h3>
@@ -84,7 +74,7 @@
     </div>
   } @else {
     <div class="topics-grid animate-in">
-      @for (topic of topicosVisibles(); track topic.topicoId) {
+      @for (topic of topics(); track topic.topicoId) {
         <app-forum-card [topic]="topic" />
       }
     </div>

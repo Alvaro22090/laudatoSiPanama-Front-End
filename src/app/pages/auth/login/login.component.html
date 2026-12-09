@@ -35,7 +35,8 @@
             <input type="password" id="password-login" name="password" formControlName="usuarioContrasena">
           </div>
           <button type="submit" class="boton">Ingresar</button>
-          <a routerLink="registro">No tienes cuenta? Regístrate</a>
+          <a routerLink="/recuperar-contrasena" (click)="cerrarModal()">¿Olvidaste tu contraseña?</a>
+          <a routerLink="/registro" (click)="cerrarModal()">¿No tienes cuenta? Regístrate</a>
         </form>
       </div>
     } @else {

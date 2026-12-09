@@ -1,7 +1,3 @@
-// sockjs-client referencia `global` (API de Node) que no existe en el navegador.
-// Sin este polyfill el bundle de producción lanza "ReferenceError: global is not defined".
-(window as any).global = window;
-
 import { bootstrapApplication } from '@angular/platform-browser';
 import { registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';

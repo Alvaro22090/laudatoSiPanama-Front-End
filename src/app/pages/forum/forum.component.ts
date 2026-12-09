@@ -10,7 +10,6 @@ import {
 
 import { AuthService } from '../../core/services/auth.service';
 import { ForumService } from '../../core/services/forum.service';
-import { ForumRealtimeService } from '../../core/services/forum-realtime.service';
 import { Topicos } from '../../core/interfaces/forum.interface';
 import { ForumCardComponent } from './forum-card/forum-card.component';
 import { ForumPaginationComponent } from './forum-pagination/forum-pagination.component';
@@ -26,7 +25,6 @@ export class ForumComponent implements OnInit {
   private destroyRef    = inject(DestroyRef);
   private forumService  = inject(ForumService);
   private authService   = inject(AuthService);
-  private realtimeService = inject(ForumRealtimeService);
 
   // --- Estado UI ---
   isLoggedIn    = signal(false);
@@ -49,9 +47,6 @@ export class ForumComponent implements OnInit {
   categoriaActiva = signal('todos');
   searchQuery     = signal('');
 
-  // --- Buffer de nuevos tópicos vía WebSocket ---
-  newTopicsBuffer = signal<Topicos[]>([]);
-
   // --- Constantes ---
   readonly PAGE_SIZE = 6;
   readonly CATEGORIAS = ['todos', 'Anuncio', 'Evento', 'Noticia', 'Educación'];
@@ -60,14 +55,11 @@ export class ForumComponent implements OnInit {
   private readonly searchInput$ = new Subject<string>();
   private readonly loadRequest$ = new Subject<{ query: string; page: number }>();
 
-  // --- Estado derivado ---
-  topicosVisibles = computed(() => {
-    const cat = this.categoriaActiva();
-    const all = this.topics();
-    return cat === 'todos' ? all : all.filter(t => t.topicoCategoria === cat);
-  });
-
-  hasPendingNew = computed(() => this.newTopicsBuffer().length > 0);
+  /** La categoría se filtra en el servidor: así abarca todas las páginas, no solo la actual. */
+  private categoriaParam(): string {
+    const c = this.categoriaActiva();
+    return c === 'todos' ? '' : c;
+  }
 
   ngOnInit(): void {
     // 1. Sesión
@@ -86,8 +78,8 @@ export class ForumComponent implements OnInit {
         this.paginaActual.set(page);
 
         const source$ = query.trim()
-          ? this.forumService.searchTopicos(query, page, this.PAGE_SIZE)
-          : this.forumService.getTopicos(page, this.PAGE_SIZE);
+          ? this.forumService.searchTopicos(query, page, this.PAGE_SIZE, this.categoriaParam())
+          : this.forumService.getTopicos(page, this.PAGE_SIZE, this.categoriaParam());
 
         return source$.pipe(
           catchError(() => {
@@ -115,12 +107,7 @@ export class ForumComponent implements OnInit {
       this.loadRequest$.next({ query: q, page: 0 });
     });
 
-    // 4. WebSocket → buffer de nuevos tópicos
-    this.realtimeService.newTopic$.pipe(
-      takeUntilDestroyed(this.destroyRef)
-    ).subscribe(topic => this.newTopicsBuffer.update(p => [topic, ...p]));
-
-    // 5. Carga inicial
+    // 4. Carga inicial
     this.loadRequest$.next({ query: '', page: 0 });
   }
 
@@ -131,16 +118,13 @@ export class ForumComponent implements OnInit {
   }
 
   onCategoria(cat: string): void {
+    if (cat === this.categoriaActiva()) return;
     this.categoriaActiva.set(cat);
+    this.loadRequest$.next({ query: this.searchQuery(), page: 0 });
   }
 
   onPageChange(page: number): void {
     this.loadRequest$.next({ query: this.searchQuery(), page });
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  showNewTopics(): void {
-    this.topics.update(prev => [...this.newTopicsBuffer(), ...prev]);
-    this.newTopicsBuffer.set([]);
   }
 }

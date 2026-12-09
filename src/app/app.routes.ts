@@ -39,6 +39,16 @@ export const routes: Routes = [
     title: 'Verificar Correo'
   },
   {
+    path: 'recuperar-contrasena',
+    loadComponent: () => import('./pages/auth/recuperar-contrasena/recuperar-contrasena.component').then(m => m.RecuperarContrasenaComponent),
+    title: 'Recuperar contraseña'
+  },
+  {
+    path: 'restablecer-contrasena',
+    loadComponent: () => import('./pages/auth/recuperar-contrasena/recuperar-contrasena.component').then(m => m.RecuperarContrasenaComponent),
+    title: 'Restablecer contraseña'
+  },
+  {
     path: 'usuario',
     loadComponent: () => import('./pages/auth/user/user.component').then(m => m.UserComponent),
     canActivate: [authGuard],

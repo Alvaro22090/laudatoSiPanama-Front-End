@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { PaginaTopicoRespuesta, TopicData, Topicos } from '../interfaces/forum.interface';
+import { Comentario, Inscrito, PaginaTopicoRespuesta, TopicData, Topicos } from '../interfaces/forum.interface';
 
 @Injectable({ providedIn: 'root' })
 export class ForumService {
@@ -10,22 +10,49 @@ export class ForumService {
   private readonly baseUrl = `${environment.apiUrl}/topicos`;
 
   /** Lista paginada de tópicos (endpoint público) */
-  getTopicos(page = 0, size = 6, sort = 'topicoFecha,desc'): Observable<PaginaTopicoRespuesta> {
+  getTopicos(page = 0, size = 6, categoria = '', sort = 'topicoFecha,desc'): Observable<PaginaTopicoRespuesta> {
     return this.http.get<PaginaTopicoRespuesta>(this.baseUrl, {
-      params: { page, size, sort }
+      params: categoria ? { page, size, sort, categoria } : { page, size, sort }
     });
   }
 
+  /** Hasta 3 eventos de hoy en adelante (endpoint público) */
+  getProximosEventos(): Observable<Topicos[]> {
+    return this.http.get<Topicos[]>(`${this.baseUrl}/proximos`);
+  }
+
   /** Búsqueda full-text con debounce aplicado en el componente (endpoint público) */
-  searchTopicos(query: string, page = 0, size = 6): Observable<PaginaTopicoRespuesta> {
+  searchTopicos(query: string, page = 0, size = 6, categoria = ''): Observable<PaginaTopicoRespuesta> {
     return this.http.get<PaginaTopicoRespuesta>(`${this.baseUrl}/search`, {
-      params: { q: query, page, size }
+      params: categoria ? { q: query, page, size, categoria } : { q: query, page, size }
     });
   }
 
   /** Detalle de un tópico por ID (endpoint público) */
   getTopicoPorId(id: number): Observable<Topicos> {
     return this.http.get<Topicos>(`${this.baseUrl}/${id}`);
+  }
+
+  /** Enlace al archivo .ics del evento, para añadirlo al calendario */
+  calendarioUrl(id: number): string {
+    return `${this.baseUrl}/${id}/calendario.ics`;
+  }
+
+  /** Inscritos en un evento (autor del evento o ADMIN) */
+  getInscritos(id: number): Observable<Inscrito[]> {
+    return this.http.get<Inscrito[]>(`${this.baseUrl}/${id}/inscritos`);
+  }
+
+  getComentarios(id: number): Observable<Comentario[]> {
+    return this.http.get<Comentario[]>(`${this.baseUrl}/${id}/comentarios`);
+  }
+
+  comentar(id: number, contenido: string): Observable<Comentario> {
+    return this.http.post<Comentario>(`${this.baseUrl}/${id}/comentarios`, { contenido });
+  }
+
+  borrarComentario(id: number, comentarioId: number): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/${id}/comentarios/${comentarioId}`);
   }
 
   /** Subida de imagen para el contenido del editor (requiere auth — interceptor añade el token) */

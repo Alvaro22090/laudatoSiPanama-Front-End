@@ -403,3 +403,59 @@
   .btn-inscribirse { width: 100%; justify-content: center; }
   .date-group     { text-align: left; }
 }
+
+/* ---- Estado del evento y calendario ---- */
+.event-actions { display: flex; flex-direction: column; gap: 0.5rem; align-items: stretch; }
+.event-plazas { font-family: var(--font-forum); font-size: 0.85rem; color: #065f46; font-weight: 600; margin: 0.35rem 0 0; }
+.event-plazas--lleno { color: #991b1b; }
+.btn-inscribirse--cerrado { background: #e5e7eb; color: #374151; cursor: default; }
+.btn-calendario {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  font-family: var(--font-forum); font-size: 0.85rem; font-weight: 600;
+  color: var(--color-earth); text-decoration: none; padding: 0.5rem 1rem; min-height: 44px;
+  border: 1px solid #cfe3ef; border-radius: 8px; background: #fff;
+}
+.btn-calendario:hover { background: #f0f7fb; }
+
+/* ---- Inscritos ---- */
+.inscritos { margin: 1.5rem 0 0.5rem; font-family: var(--font-forum); }
+.inscritos-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.inscritos h2, .comentarios h2 { font-family: var(--font-forum); font-size: 1.15rem; margin: 0; display: flex; align-items: center; gap: 0.5rem; }
+.inscritos-count { background: #e0f2f1; color: #065f46; border-radius: 999px; padding: 0.1rem 0.6rem; font-size: 0.8rem; }
+.inscritos-vacio { color: #4b5563; font-size: 0.92rem; margin: 0.75rem 0; }
+.btn-secundario {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.5rem 1rem;
+  border: 1px solid #d1d5db; border-radius: 8px; background: #fff; color: #1e293b;
+  font-family: var(--font-forum); font-weight: 600; cursor: pointer;
+}
+.btn-secundario:hover:not(:disabled) { background: #f3f4f6; }
+.tabla-scroll { overflow-x: auto; margin-top: 0.75rem; }
+.tabla-inscritos { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.tabla-inscritos th, .tabla-inscritos td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid #e5e7eb; white-space: nowrap; }
+.tabla-inscritos th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #4b5563; }
+.muted { color: #6b7280; font-size: 0.85em; }
+.form-error { color: #991b1b; font-size: 0.88rem; margin: 0.5rem 0 0; }
+
+/* ---- Comentarios ---- */
+.comentarios { margin-top: 1.5rem; font-family: var(--font-forum); }
+.lista-comentarios { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-direction: column; gap: 1rem; }
+.comentario { display: flex; gap: 0.75rem; align-items: flex-start; }
+.comentario-avatar {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; object-fit: cover;
+  background: #e0f2f1; color: #065f46; display: flex; align-items: center; justify-content: center; font-weight: 700;
+}
+.comentario-cuerpo { flex: 1; min-width: 0; }
+.comentario-meta { margin: 0; display: flex; gap: 0.6rem; align-items: baseline; flex-wrap: wrap; font-size: 0.88rem; }
+.comentario-meta time { color: #6b7280; font-size: 0.8rem; }
+.comentario-texto { margin: 0.25rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #1e293b; line-height: 1.55; }
+.btn-borrar { background: none; border: none; color: #6b7280; cursor: pointer; min-width: 44px; min-height: 44px; border-radius: 8px; }
+.btn-borrar:hover { color: #991b1b; background: #fee2e2; }
+.form-comentario textarea {
+  width: 100%; box-sizing: border-box; border: 1px solid #d1d5db; border-radius: 10px; padding: 0.75rem;
+  font-family: inherit; font-size: 0.95rem; resize: vertical;
+}
+.form-comentario-pie { display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; gap: 1rem; }
+
+@media (max-width: 640px) {
+  .comentarios { padding: 1.5rem 1.25rem; }
+}

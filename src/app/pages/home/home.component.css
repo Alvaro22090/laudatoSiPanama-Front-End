@@ -722,3 +722,30 @@ p {
   font: inherit;
   color: inherit;
 }
+
+/* ---- Próximos eventos ---- */
+.eventos-section { padding: 4rem 1.5rem; background: #fff; text-align: center; }
+.eventos-grid {
+  display: grid; gap: 1rem; max-width: 1100px; margin: 0 auto 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); text-align: left;
+}
+.evento-card {
+  display: flex; gap: 1rem; align-items: flex-start; padding: 1.25rem; background: #fff;
+  border-radius: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); text-decoration: none; color: inherit;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.evento-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.09); }
+.evento-fecha {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0;
+  width: 64px; height: 64px; border-radius: 12px; background: var(--original-blue); color: #fff;
+}
+.evento-dia { font-size: 1.5rem; font-weight: 800; line-height: 1; }
+.evento-mes { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
+.evento-info { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
+.evento-titulo { font-weight: 700; color: var(--tech-dark); }
+.evento-resumen {
+  color: #4b5563; font-size: .9rem; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
+}
+.eventos-todos { color: var(--original-blue); font-weight: 600; display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; }
+@media (prefers-reduced-motion: reduce) { .evento-card { transition: none; } .evento-card:hover { transform: none; } }

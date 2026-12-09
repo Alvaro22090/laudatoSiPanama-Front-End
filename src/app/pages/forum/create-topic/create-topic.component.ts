@@ -38,7 +38,8 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
   isSubmitting = false;
   submitError  = '';
 
-  readonly today = new Date().toISOString().split('T')[0]; // min para fecha de evento
+  // min para la fecha del evento: el día local, no el de UTC (que en Panamá ya es mañana a partir de las 19:00)
+  readonly today = new Date().toLocaleDateString('en-CA');
   readonly creationDate = new Date();
 
   private quill!: Quill;
@@ -48,6 +49,7 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
       topicoTitulo:     ['', [Validators.required, Validators.minLength(5)]],
       topicoCategoria:  ['Anuncio', Validators.required],
       topicoFechaEvento: [''],
+      topicoCupo:       [null, [Validators.min(1), Validators.max(100000)]],
       topicoContenido:  ['', [Validators.required, Validators.minLength(20)]],
       topicoImagen:     [null, Validators.required],
     });
@@ -112,6 +114,8 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
       topicoTitulo:     v.topicoTitulo,
       topicoCategoria:  v.topicoCategoria,
       topicoFechaEvento: v.topicoFechaEvento || null,
+      // El cupo solo tiene sentido en eventos
+      topicoCupo:       v.topicoFechaEvento && v.topicoCupo ? Number(v.topicoCupo) : null,
       topicoResumen:    this.stripHtml(v.topicoContenido).substring(0, 150) + '…',
       topicoImagen:     this.selectedImage,
       topicoContenido:  v.topicoContenido,

@@ -50,32 +50,57 @@
       <div class="topic-icon"><i class="fas fa-leaf"></i></div>
       <h3>Sostenibilidad</h3>
       <p>Fomentamos un estilo de vida que respeta los ritmos de la naturaleza y el bien común.</p>
-      <a routerLink="/description" class="topic-link">Saber más <i class="fas fa-arrow-right"></i></a>
+      <a routerLink="/description" fragment="pilares" class="topic-link" aria-label="Saber más sobre Sostenibilidad">Saber más <i class="fas fa-arrow-right"></i></a>
     </div>
 
     <div class="topic-card">
       <div class="topic-icon"><i class="fas fa-users"></i></div>
       <h3>Comunidad</h3>
       <p>Construimos lazos de fraternidad para actuar juntos en el cuidado de nuestra casa común.</p>
-      <a routerLink="/description" class="topic-link">Saber más <i class="fas fa-arrow-right"></i></a>
+      <a routerLink="/description" fragment="circulos" class="topic-link" aria-label="Saber más sobre Comunidad">Saber más <i class="fas fa-arrow-right"></i></a>
     </div>
 
     <div class="topic-card">
       <div class="topic-icon"><i class="fas fa-praying-hands"></i></div>
       <h3>Espiritualidad</h3>
       <p>Promovemos una conversión ecológica que nace de un encuentro profundo con Dios Creador.</p>
-      <a routerLink="/description" class="topic-link">Saber más <i class="fas fa-arrow-right"></i></a>
+      <a routerLink="/description" fragment="enciclica" class="topic-link" aria-label="Saber más sobre Espiritualidad">Saber más <i class="fas fa-arrow-right"></i></a>
     </div>
   </div>
 </section>
+
+<!-- PRÓXIMOS EVENTOS -->
+@if (proximos().length) {
+  <section class="eventos-section" aria-labelledby="titulo-eventos">
+    <div class="section-header">
+      <h2 id="titulo-eventos">Próximos <em>eventos</em></h2>
+      <p>Inscríbete y recibe un recordatorio el día antes.</p>
+    </div>
+    <div class="eventos-grid">
+      @for (e of proximos(); track e.topicoId) {
+        <a class="evento-card" [routerLink]="['/foro', e.topicoId]">
+          <span class="evento-fecha">
+            <span class="evento-dia">{{ dia(e.topicoFechaEvento) }}</span>
+            <span class="evento-mes">{{ mes(e.topicoFechaEvento) }}</span>
+          </span>
+          <span class="evento-info">
+            <span class="evento-titulo">{{ e.topicoTitulo }}</span>
+            <span class="evento-resumen">{{ e.topicoResumen }}</span>
+          </span>
+        </a>
+      }
+    </div>
+    <a routerLink="/foro" class="eventos-todos">Ver todas las publicaciones <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+  </section>
+}
 
 <!-- SECCIÓN CTA (Fondo Azul, Botón Verde) -->
 <section class="cta-section">
   <div class="cta-content">
     <h2>¿Listo para ser <em>parte del cambio</em>?</h2>
     <p>Únete a nuestra comunidad y ayúdanos a cuidar nuestra Casa Común.</p>
-    <a routerLink="/contacto" class="cta-button">
-      <span>Comienza ahora</span>
+    <a [routerLink]="sesionIniciada() ? '/foro' : '/registro'" class="cta-button">
+      <span>{{ sesionIniciada() ? 'Ver eventos y noticias' : 'Crea tu cuenta' }}</span>
       <i class="fas fa-arrow-right"></i>
     </a>
   </div>

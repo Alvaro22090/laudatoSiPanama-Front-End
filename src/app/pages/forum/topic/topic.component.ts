@@ -4,18 +4,23 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { firstValueFrom } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
+import { HttpErrorResponse } from '@angular/common/http';
+import { FormsModule } from '@angular/forms';
 import DOMPurify from 'dompurify';
 
 import { ForumService } from '../../../core/services/forum.service';
 import { AuthService }  from '../../../core/services/auth.service';
 import { UserService }  from '../../../core/services/user.service';
-import { Topicos } from '../../../core/interfaces/forum.interface';
+import { Comentario, Inscrito, Topicos } from '../../../core/interfaces/forum.interface';
+import { ROLES, User } from '../../../core/interfaces/user.interface';
+import { eventoFinalizado, formatearFecha, fechaHoraServidor } from '../../../core/utils/fechas';
 
 @Component({
   selector: 'app-topic',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, FormsModule],
   templateUrl: './topic.component.html',
   styleUrl: './topic.component.css',
 })
@@ -32,7 +37,8 @@ export class TopicComponent implements OnInit {
   isLoading = signal(true);
   hasError  = signal(false);
 
-  isLoggedIn    = signal(false);
+  usuario       = signal<User | null>(null);
+  isLoggedIn    = computed(() => !!this.usuario());
   yaInscrito    = signal(false);
   inscribiendose = signal(false);
   inscripcionMsg = signal('');
@@ -49,6 +55,33 @@ export class TopicComponent implements OnInit {
   });
 
   isEvent = computed(() => !!this.topic()?.topicoFechaEvento);
+  finalizado = computed(() => eventoFinalizado(this.topic()?.topicoFechaEvento));
+
+  /** null = sin límite. */
+  plazasLibres = computed(() => {
+    const t = this.topic();
+    if (!t?.topicoCupo) return null;
+    return Math.max(0, t.topicoCupo - (t.inscritos ?? 0));
+  });
+
+  /** El autor del evento y los administradores pueden ver quién se inscribió. */
+  puedeVerInscritos = computed(() => {
+    const u = this.usuario(), t = this.topic();
+    if (!u || !t) return false;
+    return u.role === ROLES.ADMIN || u.user.toLowerCase() === t.topicoAutor.toLowerCase();
+  });
+
+  // --- Inscritos ---
+  inscritos         = signal<Inscrito[] | null>(null);
+  cargandoInscritos = signal(false);
+  errorInscritos    = signal('');
+
+  // --- Comentarios ---
+  comentarios       = signal<Comentario[]>([]);
+  nuevoComentario   = '';
+  enviandoComentario = signal(false);
+  errorComentario   = signal('');
+  readonly MAX_COMENTARIO = 1000;
 
   readingTime = computed(() => {
     const text  = this.topic()?.topicoContenido ?? '';
@@ -59,9 +92,7 @@ export class TopicComponent implements OnInit {
   ngOnInit(): void {
     this.authService.currentUser$.pipe(
       takeUntilDestroyed(this.destroyRef)
-    ).subscribe(user => {
-      this.isLoggedIn.set(!!user);
-    });
+    ).subscribe(user => this.usuario.set(user));
 
     this.route.paramMap.pipe(
       switchMap(params => {
@@ -70,6 +101,9 @@ export class TopicComponent implements OnInit {
         this.hasError.set(false);
         this.yaInscrito.set(false);
         this.inscripcionMsg.set('');
+        this.inscritos.set(null);
+        this.comentarios.set([]);
+        this.cargarComentarios(id);
         return this.forumService.getTopicoPorId(id);
       }),
       takeUntilDestroyed(this.destroyRef)
@@ -107,17 +141,109 @@ export class TopicComponent implements OnInit {
       if (this.yaInscrito()) {
         await this.userService.desinscribirse(id);
         this.yaInscrito.set(false);
+        this.ajustarInscritos(-1);
         this.inscripcionMsg.set('Te has desinscrito del evento.');
       } else {
         await this.userService.inscribirse(id);
         this.yaInscrito.set(true);
-        this.inscripcionMsg.set('¡Inscripción confirmada! Puedes verla en tu perfil.');
+        this.ajustarInscritos(1);
+        this.inscripcionMsg.set('¡Inscripción confirmada! Te enviamos un correo con los detalles.');
       }
-    } catch {
-      this.inscripcionMsg.set('Ocurrió un error. Intenta de nuevo.');
+    } catch (e) {
+      this.inscripcionMsg.set(this.mensajeError(e, 'Ocurrió un error. Intenta de nuevo.'));
     } finally {
       this.inscribiendose.set(false);
     }
+  }
+
+  private ajustarInscritos(delta: number): void {
+    this.topic.update(t => t && t.inscritos != null ? { ...t, inscritos: t.inscritos + delta } : t);
+    if (this.inscritos()) this.inscritos.set(null); // la lista ya no está al día
+  }
+
+  calendarioUrl(id: number): string {
+    return this.forumService.calendarioUrl(id);
+  }
+
+  async cargarInscritos(): Promise<void> {
+    const id = this.topic()?.topicoId;
+    if (!id) return;
+    this.cargandoInscritos.set(true);
+    this.errorInscritos.set('');
+    try {
+      this.inscritos.set(await firstValueFrom(this.forumService.getInscritos(id)));
+    } catch (e) {
+      this.errorInscritos.set(this.mensajeError(e, 'No se pudo cargar la lista de inscritos.'));
+    } finally {
+      this.cargandoInscritos.set(false);
+    }
+  }
+
+  /** CSV con separador ";" y BOM para que Excel en español lo abra bien. */
+  descargarCsv(): void {
+    const lista = this.inscritos(), t = this.topic();
+    if (!lista || !t) return;
+    const celda = (v: string | null | undefined) => `"${(v ?? '').replace(/"/g, '""')}"`;
+    const filas = [
+      ['Usuario', 'Nombre', 'Correo', 'Parroquia', 'Fecha de inscripción'],
+      ...lista.map(i => [i.usuarioId, i.usuarioNombre, i.usuarioEmail, i.usuarioParroquia,
+                         fechaHoraServidor(i.fechaInscripcion).toLocaleString('es-PA')]),
+    ];
+    const csv = '\uFEFF' + filas.map(f => f.map(celda).join(';')).join('\r\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `inscritos-${t.topicoId}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  private async cargarComentarios(id: number): Promise<void> {
+    try {
+      this.comentarios.set(await firstValueFrom(this.forumService.getComentarios(id)));
+    } catch {
+      this.comentarios.set([]);
+    }
+  }
+
+  async enviarComentario(): Promise<void> {
+    const id = this.topic()?.topicoId, texto = this.nuevoComentario.trim();
+    if (!id || !texto || this.enviandoComentario()) return;
+    this.enviandoComentario.set(true);
+    this.errorComentario.set('');
+    try {
+      const c = await firstValueFrom(this.forumService.comentar(id, texto));
+      this.comentarios.update(l => [...l, c]);
+      this.nuevoComentario = '';
+    } catch (e) {
+      this.errorComentario.set(this.mensajeError(e, 'No se pudo publicar el comentario.'));
+    } finally {
+      this.enviandoComentario.set(false);
+    }
+  }
+
+  puedeBorrar(c: Comentario): boolean {
+    const u = this.usuario();
+    return !!u && (u.role === ROLES.ADMIN || u.user.toLowerCase() === c.usuarioId.toLowerCase());
+  }
+
+  async borrarComentario(c: Comentario): Promise<void> {
+    const id = this.topic()?.topicoId;
+    if (!id || !confirm('¿Borrar este comentario?')) return;
+    try {
+      await firstValueFrom(this.forumService.borrarComentario(id, c.comentarioId));
+      this.comentarios.update(l => l.filter(x => x.comentarioId !== c.comentarioId));
+    } catch (e) {
+      this.errorComentario.set(this.mensajeError(e, 'No se pudo borrar el comentario.'));
+    }
+  }
+
+  formatFechaHora(f: string): string {
+    return fechaHoraServidor(f).toLocaleString('es-PA', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+  }
+
+  private mensajeError(e: unknown, porDefecto: string): string {
+    return e instanceof HttpErrorResponse && typeof e.error?.mensaje === 'string' ? e.error.mensaje : porDefecto;
   }
 
   volver(): void {
@@ -132,17 +258,11 @@ export class TopicComponent implements OnInit {
       .then(() => alert('Enlace copiado'));
   }
 
-  formatFecha(fecha: string | Date | undefined): string {
-    if (!fecha) return '';
-    return new Date(fecha).toLocaleDateString('es-ES', {
-      year: 'numeric', month: 'long', day: 'numeric'
-    });
+  formatFecha(fecha: string | Date | null | undefined): string {
+    return formatearFecha(fecha, { year: 'numeric', month: 'long', day: 'numeric' });
   }
 
-  formatEventDate(fecha: string | Date | undefined): string {
-    if (!fecha) return '';
-    return new Date(fecha).toLocaleDateString('es-ES', {
-      weekday: 'long', day: 'numeric', month: 'long'
-    });
+  formatEventDate(fecha: string | Date | null | undefined): string {
+    return formatearFecha(fecha, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   }
 }

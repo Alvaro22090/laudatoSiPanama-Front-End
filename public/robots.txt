@@ -4,5 +4,6 @@ Disallow: /usuario
 Disallow: /admin
 Disallow: /registro-topico
 Disallow: /verificar-email
+Disallow: /restablecer-contrasena
 
 Sitemap: https://laudato-si-panama.vercel.app/sitemap.xml

@@ -2,6 +2,8 @@ import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Topicos } from '../../../core/interfaces/forum.interface';
 
+import { formatearFecha } from '../../../core/utils/fechas';
+
 @Component({
   selector: 'app-forum-card',
   standalone: true,
@@ -13,10 +15,8 @@ import { Topicos } from '../../../core/interfaces/forum.interface';
 export class ForumCardComponent {
   @Input({ required: true }) topic!: Topicos;
 
-  formatDate(d: string | Date): string {
-    return new Date(d).toLocaleDateString('es-ES', {
-      day: 'numeric', month: 'short', year: 'numeric'
-    });
+  formatDate(d: string | Date | null | undefined): string {
+    return formatearFecha(d, { day: 'numeric', month: 'short', year: 'numeric' });
   }
 
   get readingTime(): string {

@@ -12,6 +12,8 @@ import { ParroquiaSelectComponent } from '../../../shared/components/parroquia-s
 
 type Tab = 'perfil' | 'seguridad' | 'actividades' | 'topicos';
 
+import { eventoFinalizado } from '../../../core/utils/fechas';
+
 @Component({
   selector: 'app-user',
   imports: [CommonModule, RouterModule, FormsModule, ParroquiaSelectComponent],
@@ -210,5 +212,9 @@ export class UserComponent implements OnInit {
       this.misTopicos.set(await this.userService.getMisTopicos());
     } catch { /* silencioso */ }
     finally { this.cargandoTopicos.set(false); }
+  }
+
+  finalizado(fecha: string | null): boolean {
+    return eventoFinalizado(fecha);
   }
 }

@@ -27,7 +27,7 @@
 
       <!-- HERO -->
       <div class="hero-wrap">
-        <img [src]="t.topicoImagen" [alt]="t.topicoTitulo" class="hero-img">
+        @if (t.topicoImagen) { <img [src]="t.topicoImagen" [alt]="t.topicoTitulo" class="hero-img"> }
         <div class="hero-overlay"></div>
 
         <div class="hero-content">
@@ -71,26 +71,44 @@
               <div class="event-info">
                 <p class="event-label">Fecha del Evento</p>
                 <p class="event-date">{{ formatEventDate(t.topicoFechaEvento) }}</p>
+                @if (finalizado()) {
+                  <p class="event-plazas">Evento finalizado</p>
+                } @else if (plazasLibres() === 0) {
+                  <p class="event-plazas event-plazas--lleno">Completo: no quedan plazas</p>
+                } @else if (plazasLibres() !== null) {
+                  <p class="event-plazas">Quedan {{ plazasLibres() }} de {{ t.topicoCupo }} plazas</p>
+                }
               </div>
 
               <div class="event-actions">
-                @if (isLoggedIn()) {
+                @if (finalizado()) {
+                  <span class="btn-inscribirse btn-inscribirse--cerrado" aria-disabled="true">
+                    <i class="fas fa-flag-checkered"></i> Evento finalizado
+                  </span>
+                } @else if (isLoggedIn()) {
                   <button
                     class="btn-inscribirse"
                     [class.btn-inscribirse--activo]="yaInscrito()"
-                    [disabled]="inscribiendose()"
+                    [disabled]="inscribiendose() || (!yaInscrito() && plazasLibres() === 0)"
                     (click)="toggleInscripcion()">
                     @if (inscribiendose()) {
                       <i class="fas fa-spinner fa-spin"></i> Procesando…
                     } @else if (yaInscrito()) {
                       <i class="fas fa-check-circle"></i> Inscrito · Cancelar
+                    } @else if (plazasLibres() === 0) {
+                      <i class="fas fa-ban"></i> Sin plazas
                     } @else {
                       <i class="fas fa-calendar-plus"></i> Inscribirme
                     }
                   </button>
                 } @else {
                   <a routerLink="/registro" class="btn-inscribirse btn-inscribirse--login">
-                    <i class="fas fa-sign-in-alt"></i> Inicia sesión para inscribirte
+                    <i class="fas fa-sign-in-alt"></i> Regístrate o inicia sesión para inscribirte
+                  </a>
+                }
+                @if (!finalizado()) {
+                  <a [href]="calendarioUrl(t.topicoId)" class="btn-calendario" download>
+                    <i class="far fa-calendar-plus"></i> Añadir al calendario
                   </a>
                 }
               </div>
@@ -101,6 +119,53 @@
                 {{ inscripcionMsg() }}
               </p>
             }
+          }
+
+          <!-- INSCRITOS (autor del evento o admin) -->
+          @if (t.topicoFechaEvento && puedeVerInscritos()) {
+            <section class="inscritos" aria-labelledby="titulo-inscritos">
+              <div class="inscritos-head">
+                <h2 id="titulo-inscritos">
+                  Inscritos
+                  @if (t.inscritos != null) { <span class="inscritos-count">{{ t.inscritos }}</span> }
+                </h2>
+                @if (inscritos(); as lista) {
+                  @if (lista.length) {
+                    <button type="button" class="btn-secundario" (click)="descargarCsv()">
+                      <i class="fas fa-file-csv"></i> Descargar CSV
+                    </button>
+                  }
+                } @else {
+                  <button type="button" class="btn-secundario" (click)="cargarInscritos()" [disabled]="cargandoInscritos()">
+                    <i class="fas fa-users"></i> {{ cargandoInscritos() ? 'Cargando…' : 'Ver lista' }}
+                  </button>
+                }
+              </div>
+              @if (errorInscritos()) { <p class="form-error" role="alert">{{ errorInscritos() }}</p> }
+              @if (inscritos(); as lista) {
+                @if (lista.length === 0) {
+                  <p class="inscritos-vacio">Todavía no hay inscritos.</p>
+                } @else {
+                  <div class="tabla-scroll">
+                    <table class="tabla-inscritos">
+                      <thead>
+                        <tr><th scope="col">Nombre</th><th scope="col">Correo</th><th scope="col">Parroquia</th><th scope="col">Inscripción</th></tr>
+                      </thead>
+                      <tbody>
+                        @for (i of lista; track i.usuarioId) {
+                          <tr>
+                            <td>{{ i.usuarioNombre }} <span class="muted">({{ i.usuarioId }})</span></td>
+                            <td><a [href]="'mailto:' + i.usuarioEmail">{{ i.usuarioEmail }}</a></td>
+                            <td>{{ i.usuarioParroquia || '—' }}</td>
+                            <td>{{ formatFechaHora(i.fechaInscripcion) }}</td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                }
+              }
+            </section>
           }
 
           <hr class="divider">
@@ -115,11 +180,61 @@
               <button class="btn-icon" (click)="copiarEnlace()" title="Copiar enlace">
                 <i class="fas fa-share-alt"></i>
               </button>
-              <a href="/contacto" class="btn-contact">Contactar</a>
+              <a routerLink="/contacto" class="btn-contact">Contactar</a>
             </div>
           </footer>
 
         </article>
+
+        <!-- COMENTARIOS -->
+        <section class="comentarios content-card" aria-labelledby="titulo-comentarios">
+          <h2 id="titulo-comentarios">Comentarios <span class="inscritos-count">{{ comentarios().length }}</span></h2>
+
+          @if (comentarios().length === 0) {
+            <p class="inscritos-vacio">Sé el primero en comentar.</p>
+          }
+          <ul class="lista-comentarios">
+            @for (c of comentarios(); track c.comentarioId) {
+              <li class="comentario">
+                @if (c.usuarioPerfil) {
+                  <img class="comentario-avatar" [src]="c.usuarioPerfil" alt="" width="36" height="36">
+                } @else {
+                  <span class="comentario-avatar" aria-hidden="true">{{ c.usuarioNombre.charAt(0).toUpperCase() }}</span>
+                }
+                <div class="comentario-cuerpo">
+                  <p class="comentario-meta">
+                    <strong>{{ c.usuarioNombre }}</strong>
+                    <time [attr.datetime]="c.fecha">{{ formatFechaHora(c.fecha) }}</time>
+                  </p>
+                  <p class="comentario-texto">{{ c.contenido }}</p>
+                </div>
+                @if (puedeBorrar(c)) {
+                  <button type="button" class="btn-borrar" (click)="borrarComentario(c)" aria-label="Borrar comentario">
+                    <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                  </button>
+                }
+              </li>
+            }
+          </ul>
+
+          @if (isLoggedIn()) {
+            <form class="form-comentario" (ngSubmit)="enviarComentario()">
+              <label for="nuevo-comentario" class="sr-only">Escribe un comentario</label>
+              <textarea id="nuevo-comentario" name="nuevoComentario" rows="3"
+                        [(ngModel)]="nuevoComentario" [maxlength]="MAX_COMENTARIO"
+                        placeholder="Escribe un comentario respetuoso…"></textarea>
+              <div class="form-comentario-pie">
+                <span class="muted">{{ nuevoComentario.length }}/{{ MAX_COMENTARIO }}</span>
+                <button type="submit" class="btn-inscribirse" [disabled]="enviandoComentario() || !nuevoComentario.trim()">
+                  {{ enviandoComentario() ? 'Publicando…' : 'Comentar' }}
+                </button>
+              </div>
+              @if (errorComentario()) { <p class="form-error" role="alert">{{ errorComentario() }}</p> }
+            </form>
+          } @else {
+            <p class="inscritos-vacio"><a routerLink="/registro">Regístrate</a> o inicia sesión para comentar.</p>
+          }
+        </section>
       </div>
 
     </div>

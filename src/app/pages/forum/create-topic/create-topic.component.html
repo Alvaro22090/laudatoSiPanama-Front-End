@@ -71,6 +71,23 @@
           </div>
         </div>
 
+        @if (form.get('topicoFechaEvento')?.value) {
+          <div class="field">
+            <label class="field-label" for="cupoEvento">
+              Plazas disponibles
+              <span class="optional">(vacío = sin límite)</span>
+            </label>
+            <div class="input-wrap">
+              <i class="fas fa-users input-icon"></i>
+              <input id="cupoEvento" type="number" min="1" step="1" inputmode="numeric"
+                     formControlName="topicoCupo" class="field-input" placeholder="Ej.: 40">
+            </div>
+            @if (form.get('topicoCupo')?.invalid) {
+              <p class="field-error" role="alert">Escribe un número de plazas mayor que 0.</p>
+            }
+          </div>
+        }
+
         <!-- IMAGEN DE PORTADA -->
         <div class="field">
           <label class="field-label">Imagen de portada <span class="req">*</span></label>

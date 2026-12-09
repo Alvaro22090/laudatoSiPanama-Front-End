@@ -256,7 +256,9 @@
                       <h4 class="activity-title">{{ ins.topicoTitulo }}</h4>
                       <p class="activity-summary">{{ ins.topicoResumen }}</p>
                       @if (ins.topicoFechaEvento) {
-                        <p class="activity-date"><i class="fas fa-calendar-alt"></i> {{ ins.topicoFechaEvento | date:'mediumDate' : '' : 'es' }}</p>
+                        <p class="activity-date"><i class="fas fa-calendar-alt"></i> {{ ins.topicoFechaEvento | date:'mediumDate' : '' : 'es' }}
+                          @if (finalizado(ins.topicoFechaEvento)) { · <strong>Finalizado</strong> }
+                        </p>
                       }
                     </div>
                     <button class="btn-desinscribir" (click)="desinscribirse(ins.topicoId)" title="Cancelar inscripción">

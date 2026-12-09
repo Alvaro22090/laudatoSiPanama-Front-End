@@ -47,7 +47,19 @@ export class UserService {
     );
   }
 
-  /** Solicita al admin el rol de ESCRITOR (requiere auth) */
+  /** Envía un enlace para restablecer la contraseña (siempre responde igual, exista o no el correo) */
+  async solicitarRecuperacion(usuarioEmail: string): Promise<void> {
+    await firstValueFrom(this.http.post<void>(`${this.applicationUrl}/recuperar`, { usuarioEmail }));
+  }
+
+  /** Cambia la contraseña con el token del correo de recuperación */
+  async restablecerContrasena(token: string, nuevaContrasena: string): Promise<{ mensaje: string }> {
+    return firstValueFrom(
+      this.http.post<{ mensaje: string }>(`${this.applicationUrl}/restablecer`, { token, nuevaContrasena })
+    );
+  }
+
+    /** Solicita al admin el rol de ESCRITOR (requiere auth) */
   async solicitarEscritor(): Promise<{ mensaje: string }> {
     return firstValueFrom(
       this.http.post<{ mensaje: string }>(`${this.userUrl}/solicitar-escritor`, {})
