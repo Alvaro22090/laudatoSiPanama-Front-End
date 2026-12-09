@@ -6,12 +6,12 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./pages/home/home.component').then(m => m.HomeComponent),
-    title: 'Home'
+    title: 'Inicio'
   },
   {
     path: 'description',
     loadComponent: () => import('./pages/about/about.component').then(m => m.AboutComponent),
-    title: 'Description'
+    title: 'Quiénes somos'
   },
   {
     path: 'contacto',
@@ -70,6 +70,7 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: ''
+    loadComponent: () => import('./pages/not-found/not-found.component').then(m => m.NotFoundComponent),
+    title: 'Página no encontrada'
   }
 ];

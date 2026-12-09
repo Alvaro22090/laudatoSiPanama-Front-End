@@ -90,7 +90,7 @@
 .field { display: flex; flex-direction: column; gap: 0.35rem; }
 .field-label { font-size: 0.88rem; font-weight: 700; color: var(--tech-dark); }
 .req { color: #ef4444; }
-.optional { font-weight: 400; color: #9ca3af; }
+.optional { font-weight: 400; color: #6b7280; }
 
 .input-wrap { position: relative; }
 .input-icon {
@@ -98,7 +98,7 @@
   left: 0.9rem;
   top: 50%;
   transform: translateY(-50%);
-  color: #9ca3af;
+  color: #6b7280;
   pointer-events: none;
 }
 
@@ -129,7 +129,7 @@
   right: 0.9rem;
   top: 50%;
   transform: translateY(-50%);
-  color: #9ca3af;
+  color: #6b7280;
   pointer-events: none;
 }
 
@@ -195,9 +195,9 @@
 
 .upload-zone:hover .upload-overlay { opacity: 1; }
 
-.upload-icon { font-size: 2.2rem; color: #9ca3af; margin-bottom: 0.5rem; }
+.upload-icon { font-size: 2.2rem; color: #6b7280; margin-bottom: 0.5rem; }
 .upload-text { font-size: 0.9rem; color: var(--tech-gray); }
-.upload-hint { font-size: 0.78rem; color: #9ca3af; margin-top: 0.25rem; }
+.upload-hint { font-size: 0.78rem; color: #6b7280; margin-top: 0.25rem; }
 
 .sr-only { display: none; }
 
@@ -358,7 +358,7 @@
   display: flex;
   gap: 1rem;
   font-size: 0.78rem;
-  color: #9ca3af;
+  color: #6b7280;
   margin-bottom: 1.25rem;
 }
 

@@ -1,7 +1,7 @@
 /* Definimos tus colores originales localmente para usarlos consistentemente */
 :host {
   --original-blue: #0076b4;
-  --original-green: #00b05f;
+  --original-green: #007f48;
   --original-green-dark: #00796b;
 }
 
@@ -317,6 +317,7 @@ p {
 }
 
 .cta-content h2 {
+  color: #fff; /* la regla global de h2 lo pintaba azul oscuro sobre azul (2,96:1) */
   font-family: var(--font-primary);
   font-size: clamp(2rem, 5vw, 2.8rem);
   font-weight: 400;
@@ -714,4 +715,10 @@ p {
   .impact-section,
   .cta-section    { padding: 2rem 1rem; }
   .section-header { margin-bottom: 1.25rem; }
+}
+/* h1 de la página: hereda el aspecto del bloque, sin los estilos globales de h1 */
+.hero-title {
+  margin: 0;
+  font: inherit;
+  color: inherit;
 }

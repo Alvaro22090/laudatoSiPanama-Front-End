@@ -176,7 +176,7 @@
 .icon {
   position: absolute;
   left: 1rem;
-  color: #9ca3af;
+  color: #6b7280;
   font-size: 1rem;
   pointer-events: none;
   z-index: 1;
@@ -203,7 +203,7 @@ input:focus, select:focus {
 .select-wrapper .arrow {
   position: absolute;
   right: 1rem;
-  color: #9ca3af;
+  color: #6b7280;
   pointer-events: none;
   font-size: 0.8rem;
 }
@@ -256,7 +256,7 @@ select {
 
 .file-status {
   font-size: 0.85rem;
-  color: #9ca3af;
+  color: #6b7280;
   font-style: italic;
 }
 
@@ -326,7 +326,7 @@ select {
 .btn-submit {
   width: 100%;
   padding: 1rem;
-  background: linear-gradient(135deg, #00b05f 0%, #00796b 100%);
+  background: linear-gradient(135deg, #007f48 0%, #00796b 100%);
   color: white;
   border: none;
   border-radius: 0.5rem;
@@ -414,7 +414,7 @@ select {
 
 .verify-hint {
   font-size: 0.85rem;
-  color: #9ca3af;
+  color: #6b7280;
   margin-top: 1rem;
 }
 

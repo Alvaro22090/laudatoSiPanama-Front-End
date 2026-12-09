@@ -29,7 +29,7 @@
 .select-trigger.deshabilitado {
   background-color: #f3f4f6;
   cursor: not-allowed;
-  color: #9ca3af;
+  color: #6b7280;
 }
 
 .trigger-text {
@@ -40,11 +40,11 @@
 }
 
 .trigger-text.placeholder {
-  color: #9ca3af;
+  color: #6b7280;
 }
 
 .limpiar-btn {
-  color: #9ca3af;
+  color: #6b7280;
   margin-right: 0.6rem;
   cursor: pointer;
   transition: color 0.2s;
@@ -55,7 +55,7 @@
 }
 
 .arrow {
-  color: #9ca3af;
+  color: #6b7280;
   font-size: 0.8rem;
   transition: transform 0.2s;
 }
@@ -90,7 +90,7 @@
 }
 
 .search-box i {
-  color: #9ca3af;
+  color: #6b7280;
   font-size: 0.9rem;
 }
 
@@ -116,7 +116,7 @@
 .sin-resultados {
   padding: 1rem;
   text-align: center;
-  color: #9ca3af;
+  color: #6b7280;
   font-size: 0.9rem;
 }
 

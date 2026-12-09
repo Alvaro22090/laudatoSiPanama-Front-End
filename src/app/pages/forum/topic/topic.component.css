@@ -221,14 +221,14 @@
 }
 
 .author-name { font-weight: 700; color: var(--tech-dark); font-size: 0.95rem; }
-.author-sub  { font-size: 0.78rem; color: #9ca3af; }
+.author-sub  { font-size: 0.78rem; color: #6b7280; }
 
 .date-group {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
   font-size: 0.82rem;
-  color: #9ca3af;
+  color: #6b7280;
   text-align: right;
 }
 
@@ -357,7 +357,7 @@
   border-top: 1px solid #f3f4f6;
 }
 
-.ref-id { font-size: 0.82rem; color: #9ca3af; font-style: italic; }
+.ref-id { font-size: 0.82rem; color: #6b7280; font-style: italic; }
 
 .footer-actions { display: flex; gap: 0.75rem; }
 

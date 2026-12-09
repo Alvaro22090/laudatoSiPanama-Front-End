@@ -1,4 +1,4 @@
-<nav class="navbar" [class.scrolled]="isScrolled">
+<nav class="navbar" [class.scrolled]="isScrolled" aria-label="Principal">
     <div class="nav-container">
 
         <!-- LOGO -->
@@ -32,7 +32,9 @@
         <app-login #loginRef></app-login>
 
         <!-- BOTÓN HAMBURGUESA (MÓVIL) -->
-        <button class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen">
+        <button type="button" class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen"
+                [attr.aria-label]="isMenuOpen ? 'Cerrar menú' : 'Abrir menú'"
+                [attr.aria-expanded]="isMenuOpen" aria-controls="menu-movil">
             <span class="line-hamburguer"></span>
             <span class="line-hamburguer"></span>
             <span class="line-hamburguer"></span>
@@ -41,10 +43,10 @@
 
     <!-- MENÚ MÓVIL -->
     @if (isMenuOpen) {
-        <div class="mobile-menu">
+        <div class="mobile-menu" id="menu-movil">
 
             <!-- Links de navegación -->
-            <nav class="mm-nav">
+            <nav class="mm-nav" aria-label="Menú móvil">
                 <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="toggleMenu()">
                     <span class="mm-icon"><i class="fas fa-home"></i></span>
                     <span>Inicio</span>

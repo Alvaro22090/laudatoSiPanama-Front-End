@@ -22,7 +22,7 @@
   margin-bottom: 1.5rem;
 }
 
-.verify-icon.loading { color: #9ca3af; }
+.verify-icon.loading { color: #6b7280; }
 .verify-icon.success { color: var(--primary-green, #2d6a4f); }
 .verify-icon.error   { color: #ef4444; }
 

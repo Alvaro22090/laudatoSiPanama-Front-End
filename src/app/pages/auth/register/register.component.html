@@ -165,7 +165,7 @@
               <input type="checkbox" formControlName="aceptaTerminos">
               <span class="checkmark"></span>
               <span class="terms-text">
-                Acepto los <a href="#">términos y condiciones</a> y la <a href="#">política de privacidad</a>.
+                Acepto los <a routerLink="/terminos-condiciones" target="_blank" rel="noopener">términos y condiciones</a> y la <a routerLink="/politica-privacidad" target="_blank" rel="noopener">política de privacidad</a>.
               </span>
             </label>
             @if(registroUsuario.controls['aceptaTerminos'].touched && registroUsuario.controls['aceptaTerminos'].invalid){

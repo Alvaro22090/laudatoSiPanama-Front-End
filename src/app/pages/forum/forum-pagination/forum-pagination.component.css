@@ -48,7 +48,7 @@
 .pg-arrow { color: var(--tech-dark); }
 
 .pg-ellipsis {
-  color: #9ca3af;
+  color: #6b7280;
   font-size: 0.9rem;
   padding: 0 0.2rem;
 }
@@ -56,7 +56,7 @@
 .pg-info {
   margin-left: 0.75rem;
   font-size: 0.8rem;
-  color: #9ca3af;
+  color: #6b7280;
   font-weight: 500;
   white-space: nowrap;
 }

@@ -1,6 +1,6 @@
 :host {
   --ls-blue:       var(--color-earth);    /* #0076b4 */
-  --ls-green:      var(--primary-green);  /* #00b05f */
+  --ls-green:      var(--primary-green);  /* #007f48 */
   --ls-green-dark: var(--secondary-green);/* #00796b */
   --ls-bg-section: var(--tech-light);     /* #f4f7f9 */
   --ls-text-dark:  var(--tech-dark);      /* #1e293b */

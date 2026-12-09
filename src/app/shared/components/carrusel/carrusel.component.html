@@ -6,9 +6,12 @@
      (touchend)="onTouchEnd($event)">
 
   <div class="carrusel-track" [style.transform]="'translateX(-' + (indiceActual() * 100) + '%)'">
-    @for (imagen of imagenes; track imagen.src) {
+    @for (imagen of imagenes; track imagen.src; let primera = $first) {
       <div class="carrusel-slide">
-        <img [src]="imagen.src" [alt]="imagen.alt" loading="lazy" [style.object-position]="imagen.posicion || 'center'">
+        <!-- La primera foto es la imagen principal de la portada (LCP): se carga ya y con prioridad. -->
+        <img [src]="imagen.src" [alt]="imagen.alt" [attr.loading]="primera ? 'eager' : 'lazy'"
+             [attr.fetchpriority]="primera ? 'high' : null" decoding="async"
+             [style.object-position]="imagen.posicion || 'center'">
         @if (variante === 'tarjeta') {
           <div class="carrusel-caption">{{ imagen.alt }}</div>
         }

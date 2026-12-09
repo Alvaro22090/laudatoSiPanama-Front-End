@@ -1,2 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /usuario
+Disallow: /admin
+Disallow: /registro-topico
+Disallow: /verificar-email
+
+Sitemap: https://laudato-si-panama.vercel.app/sitemap.xml
