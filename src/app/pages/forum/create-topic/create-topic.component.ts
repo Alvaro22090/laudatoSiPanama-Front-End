@@ -1,3 +1,4 @@
+import { Title } from '@angular/platform-browser';
 import {
   AfterViewInit, Component, DestroyRef, ElementRef,
   inject, OnInit, ViewChild
@@ -33,6 +34,7 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
   readonly router      = inject(Router);
   readonly authService = inject(AuthService);
   private forumService = inject(ForumService);
+  private titulo       = inject(Title);
 
   /** ?editar=ID: el mismo formulario sirve para editar una publicación existente. */
   readonly editarId = Number(inject(ActivatedRoute).snapshot.queryParamMap.get('editar')) || null;
@@ -69,7 +71,10 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
       topicoImagen:     [null, this.editarId ? [] : Validators.required],
     }, { validators: horarioValido });
 
-    if (this.editarId) this.cargarParaEditar(this.editarId);
+    if (this.editarId) {
+      this.titulo.setTitle("Editar publicación · Laudato Si' Panamá");
+      this.cargarParaEditar(this.editarId);
+    }
 
     this.authService.currentUser$.pipe(
       takeUntilDestroyed(this.destroyRef)

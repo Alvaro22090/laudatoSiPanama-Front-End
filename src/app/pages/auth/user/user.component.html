@@ -250,7 +250,7 @@
                           <span class="activity-cat">{{ ins.topicoCategoria }}</span>
                         }
                         @if (!ins.topicoActivo) {
-                          <span class="activity-badge-inactivo"><i class="fas fa-eye-slash"></i> Inactivo</span>
+                          <span class="activity-badge-inactivo"><i class="fas fa-eye-slash"></i> {{ ins.topicoFechaEvento ? 'Cancelado' : 'Inactivo' }}</span>
                         }
                       </div>
                       <h4 class="activity-title">{{ ins.topicoTitulo }}</h4>
