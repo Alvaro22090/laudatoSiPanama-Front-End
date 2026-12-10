@@ -104,7 +104,8 @@
 
 .hero-content {
   position: absolute;
-  bottom: 2rem;
+  /* La tarjeta de contenido se monta 80px sobre la cabecera: el texto queda por encima. */
+  bottom: calc(80px + 1.25rem);
   left: 2rem;
   right: 2rem;
   z-index: 5;
@@ -396,6 +397,7 @@
    ============================================================ */
 @media (max-width: 768px) {
   .hero-wrap      { height: 280px; margin-bottom: -60px; }
+  .hero-content   { bottom: calc(60px + 1rem); }
   .content-card   { padding: 2rem 1.5rem; }
   .hero-title     { font-size: 1.5rem; }
   .event-card     { gap: 1rem; }
