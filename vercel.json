@@ -1,6 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
   "buildCommand": "npm run build",
+  "outputDirectory": "dist/laudato-si-panama-front-end/browser",
   "rewrites": [
     { "source": "/:ruta(description|contacto|foro|registro|verificar-email|recuperar-contrasena|restablecer-contrasena|usuario|registro-topico|admin|politica-privacidad|terminos-condiciones)", "destination": "/index.html" },
     { "source": "/foro/:id", "destination": "/index.html" }
