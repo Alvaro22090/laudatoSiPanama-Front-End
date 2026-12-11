@@ -8,6 +8,7 @@ export interface DatosContacto {
   email: string;
   asunto: string;
   mensaje: string;
+  sitioWeb?: string;   // campo trampa contra bots
 }
 
 @Injectable({ providedIn: 'root' })

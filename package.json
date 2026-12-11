@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "postbuild": "node -e \"const d='dist/laudato-si-panama-front-end/browser/';require('fs').copyFileSync(d+'index.html',d+'404.html')\"",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

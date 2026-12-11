@@ -42,6 +42,12 @@
       </header>
 
       <form [formGroup]="registroUsuario" (ngSubmit)="submitUsuario()" class="main-form">
+
+          <!-- Campo trampa contra bots: oculto a la vista y a los lectores de pantalla. -->
+          <div class="campo-trampa" aria-hidden="true">
+            <label for="sitioWeb">No rellenes este campo</label>
+            <input type="text" id="sitioWeb" formControlName="sitioWeb" tabindex="-1" autocomplete="off">
+          </div>
         
         <!-- SECCIÓN: DATOS PERSONALES -->
         <div class="form-section">

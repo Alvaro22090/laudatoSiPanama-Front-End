@@ -25,7 +25,8 @@ export class ContactComponent implements OnInit {
       'name':    new FormControl(null, Validators.required),
       'email':   new FormControl(null, [Validators.required, Validators.email]),
       'subject': new FormControl(null, Validators.required),
-      'message': new FormControl(null, [Validators.required, Validators.minLength(10)])
+      'message': new FormControl(null, [Validators.required, Validators.minLength(10)]),
+      'sitioWeb': new FormControl('')   // campo trampa: lo rellenan solo los bots
     });
   }
 
@@ -43,7 +44,8 @@ export class ContactComponent implements OnInit {
         nombre:  this.contactForm.value.name,
         email:   this.contactForm.value.email,
         asunto:  this.contactForm.value.subject,
-        mensaje: this.contactForm.value.message
+        mensaje: this.contactForm.value.message,
+        sitioWeb: this.contactForm.value.sitioWeb
       }));
       this.enviado = true;
       this.contactForm.reset();

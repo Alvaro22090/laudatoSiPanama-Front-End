@@ -6,5 +6,6 @@ export interface ApplicationData {
   usuarioNacimiento: Date | null;
   usuarioGenero: string;
   usuarioParroquia?: string | null;
+  sitioWeb?: string;   // campo trampa contra bots
   usuarioPerfil?: File | null;
 }

@@ -36,6 +36,7 @@ export class RegisterComponent {
       usuarioNacimiento: null,
       usuarioGenero: null,
       usuarioParroquia: null,
+      sitioWeb: '',   // campo trampa: lo rellenan solo los bots
       usuarioPerfil: null,
       aceptaTerminos: [false, [Validators.requiredTrue]]
     }); 
@@ -114,6 +115,7 @@ export class RegisterComponent {
       usuarioNacimiento: this.registroUsuario.value.usuarioNacimiento ?? null,
       usuarioGenero: this.registroUsuario.value.usuarioGenero ?? '',
       usuarioParroquia: this.registroUsuario.value.usuarioParroquia ?? null,
+      sitioWeb: this.registroUsuario.value.sitioWeb,
       usuarioPerfil: this.selectedFile ?? null
     };
 
