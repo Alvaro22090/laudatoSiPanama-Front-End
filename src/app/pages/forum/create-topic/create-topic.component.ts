@@ -379,10 +379,11 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
     return texto.length > 150 ? texto.substring(0, 150).trimEnd() + '…' : texto;
   }
 
+  /** Texto plano; los párrafos, títulos y elementos de lista quedan separados por un espacio. */
   private stripHtml(html: string): string {
     const d = document.createElement('div');
-    d.innerHTML = html;
-    return d.textContent ?? d.innerText ?? '';
+    d.innerHTML = html.replace(/<\/(p|h[1-6]|li|blockquote|pre|div)>|<br\s*\/?>/gi, '$& ');
+    return (d.textContent ?? '').replace(/\s+/g, ' ');
   }
 
   // Helpers para el template
