@@ -11,6 +11,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import Quill from 'quill';
 
 import { AuthService }  from '../../../core/services/auth.service';
+import { ROLES } from '../../../core/interfaces/user.interface';
 import { ForumService } from '../../../core/services/forum.service';
 import { TopicData, Topicos } from '../../../core/interfaces/forum.interface';
 
@@ -116,6 +117,12 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
     this.cargandoEdicion = true;
     this.forumService.getTopicoPorId(id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: t => {
+        // Solo el autor o un administrador editan; el servidor también lo comprueba.
+        const u = this.authService.getCurrentUser();
+        if (!u || (u.role !== ROLES.ADMIN && u.user.toLowerCase() !== t.topicoAutor.toLowerCase())) {
+          this.router.navigate(['/foro', t.topicoId]);
+          return;
+        }
         this.form.patchValue({
           topicoTitulo:      t.topicoTitulo,
           topicoCategoria:   t.topicoCategoria ?? 'Anuncio',

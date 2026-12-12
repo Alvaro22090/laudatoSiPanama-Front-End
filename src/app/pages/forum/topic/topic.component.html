@@ -211,6 +211,9 @@
                 <a routerLink="/registro-topico" [queryParams]="{ editar: t.topicoId }" class="btn-calendario">
                   <i class="fas fa-pen" aria-hidden="true"></i> Editar
                 </a>
+                <button type="button" class="btn-calendario btn-eliminar" (click)="eliminarPublicacion()" [disabled]="eliminando()">
+                  <i class="fas fa-trash" aria-hidden="true"></i> Eliminar
+                </button>
               }
               <a routerLink="/contacto" class="btn-contact">Contactar</a>
             </div>

@@ -259,6 +259,30 @@ export class TopicComponent implements OnInit {
     return !!u && (u.role === ROLES.ADMIN || u.user.toLowerCase() === c.usuarioId.toLowerCase());
   }
 
+  eliminando = signal(false);
+
+  async eliminarPublicacion(): Promise<void> {
+    const t = this.topic();
+    if (!t) return;
+    const ok = await this.avisos.confirmar({
+      titulo: '¿Eliminar esta publicación?',
+      texto: t.topicoFechaEvento
+        ? 'Se borrarán también sus comentarios y las inscripciones, y avisaremos por correo a los inscritos. No se puede deshacer.'
+        : 'Se borrarán también sus comentarios. No se puede deshacer.',
+      aceptar: 'Eliminar', peligro: true,
+    });
+    if (!ok) return;
+    this.eliminando.set(true);
+    try {
+      await firstValueFrom(this.forumService.eliminarTopico(t.topicoId));
+      this.avisos.exito('Publicación eliminada.');
+      this.router.navigate(['/foro']);
+    } catch (e) {
+      this.avisos.error(mensajeDeError(e, 'No se pudo eliminar la publicación. Inténtalo de nuevo.'));
+      this.eliminando.set(false);
+    }
+  }
+
   async borrarComentario(c: Comentario): Promise<void> {
     const id = this.topic()?.topicoId;
     if (!id) return;

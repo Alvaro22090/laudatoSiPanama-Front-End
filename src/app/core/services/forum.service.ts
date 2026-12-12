@@ -33,6 +33,11 @@ export class ForumService {
     return this.http.get<Topicos>(`${this.baseUrl}/${id}`);
   }
 
+  /** Borra una publicación (su autor o un administrador) */
+  eliminarTopico(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/${id}`);
+  }
+
   /** Enlace al archivo .ics del evento, para añadirlo al calendario */
   calendarioUrl(id: number): string {
     return `${this.baseUrl}/${id}/calendario.ics`;
