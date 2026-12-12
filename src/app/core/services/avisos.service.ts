@@ -6,6 +6,8 @@ export interface Confirmacion {
   titulo: string;
   texto?: string;
   aceptar?: string;
+  /** Texto del botón que no hace nada; por defecto «Cancelar». */
+  rechazar?: string;
   peligro?: boolean;
   responder: (ok: boolean) => void;
 }

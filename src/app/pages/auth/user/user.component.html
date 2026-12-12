@@ -264,7 +264,7 @@
                         }
                       }
                     </div>
-                    <button class="btn-desinscribir" (click)="desinscribirse(ins.topicoId)" title="Cancelar inscripción">
+                    <button class="btn-desinscribir" (click)="desinscribirse(ins)" title="Cancelar inscripción" [attr.aria-label]="'Cancelar inscripción en ' + ins.topicoTitulo">
                       <i class="fas fa-times"></i>
                     </button>
                   </div>

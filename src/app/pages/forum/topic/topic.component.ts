@@ -150,6 +150,12 @@ export class TopicComponent implements OnInit {
     this.inscripcionMsg.set('');
     try {
       if (this.yaInscrito()) {
+        const ok = await this.avisos.confirmar({
+          titulo: '¿Cancelar tu inscripción?',
+          texto: 'Dejarás tu plaza en este evento. Si tiene cupo, puede que no puedas volver a inscribirte.',
+          aceptar: 'Sí, cancelar', rechazar: 'Mantener', peligro: true,
+        });
+        if (!ok) return;
         await this.userService.desinscribirse(id);
         this.yaInscrito.set(false);
         this.cambioPendiente.set(false);

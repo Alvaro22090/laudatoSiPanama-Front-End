@@ -1,4 +1,5 @@
 import { mensajeDeError } from '../../../core/utils/errores';
+import { AvisosService } from '../../../core/services/avisos.service';
 import { VerContrasenaDirective } from '../../../shared/directives/ver-contrasena.directive';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
@@ -37,6 +38,7 @@ export class UserComponent implements OnInit {
 
   private readonly userService   = inject(UserService);
   protected readonly authService = inject(AuthService);
+  private readonly avisos        = inject(AvisosService);
   protected readonly ROLES       = ROLES;
 
   // ── Estado general ──────────────────────────────────────────────────────────
@@ -218,11 +220,23 @@ export class UserComponent implements OnInit {
     finally { this.cargandoActividades.set(false); }
   }
 
-  async desinscribirse(topicoId: number): Promise<void> {
+  async desinscribirse(ins: InscripcionResumen): Promise<void> {
+    if (!await this.confirmarCancelacion(ins.topicoTitulo)) return;
     try {
-      await this.userService.desinscribirse(topicoId);
-      this.inscripciones.update(list => list.filter(i => i.topicoId !== topicoId));
-    } catch { /* silencioso */ }
+      await this.userService.desinscribirse(ins.topicoId);
+      this.inscripciones.update(list => list.filter(i => i.topicoId !== ins.topicoId));
+      this.avisos.exito('Has cancelado tu inscripción.');
+    } catch (e) {
+      this.avisos.error(mensajeDeError(e, 'No se pudo cancelar la inscripción. Intenta de nuevo.'));
+    }
+  }
+
+  private confirmarCancelacion(titulo: string): Promise<boolean> {
+    return this.avisos.confirmar({
+      titulo: '¿Cancelar tu inscripción?',
+      texto: `Dejarás tu plaza en «${titulo}». Si el evento tiene cupo, puede que no puedas volver a inscribirte.`,
+      aceptar: 'Sí, cancelar', rechazar: 'Mantener', peligro: true,
+    });
   }
 
   // ── Mis tópicos ─────────────────────────────────────────────────────────────

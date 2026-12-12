@@ -15,7 +15,7 @@
     <h2 id="confirmar-titulo">{{ c.titulo }}</h2>
     @if (c.texto) { <p>{{ c.texto }}</p> }
     <div class="confirmar-acciones">
-      <button type="button" class="btn-cancelar" (click)="responder(false)">Cancelar</button>
+      <button type="button" class="btn-cancelar" (click)="responder(false)">{{ c.rechazar ?? 'Cancelar' }}</button>
       <button type="button" class="btn-aceptar" [class.peligro]="c.peligro" (click)="responder(true)">
         {{ c.aceptar ?? 'Aceptar' }}
       </button>
