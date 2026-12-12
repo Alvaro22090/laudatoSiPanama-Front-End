@@ -13,7 +13,7 @@
         <!-- La primera foto es la imagen principal de la portada (LCP): se carga ya y con prioridad. -->
         <img [src]="imagen.src" [alt]="imagen.alt" [attr.loading]="primera ? 'eager' : 'lazy'"
              [attr.fetchpriority]="primera ? 'high' : null" decoding="async"
-             [style.object-position]="imagen.posicion || 'center'">
+             [style.object-position]="imagen.posicion">
         @if (variante === 'tarjeta') {
           <div class="carrusel-caption">{{ imagen.alt }}</div>
         }
