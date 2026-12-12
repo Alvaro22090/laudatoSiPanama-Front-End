@@ -219,6 +219,8 @@
 .quill-wrap ::ng-deep .ql-toolbar button:focus-visible { outline: 2px solid var(--primary-green); }
 .quill-wrap ::ng-deep .ql-container { border: none; font-family: var(--font-forum); font-size: 1rem; }
 .quill-wrap ::ng-deep .ql-editor { min-height: 280px; line-height: 1.7; color: var(--tech-dark); }
+/* El foco ya lo marca el borde verde de .quill-wrap (:focus-within); el contorno global sobraba. */
+.quill-wrap ::ng-deep .ql-editor:focus-visible { outline: none; }
 .quill-wrap ::ng-deep .ql-editor.ql-blank::before { color: #9ca3af; font-style: normal; }
 .quill-wrap ::ng-deep .ql-editor img { max-width: 100%; border-radius: 0.5rem; margin: 0.5rem 0; }
 .quill-wrap ::ng-deep .ql-editor h2 { font-size: 1.4rem; margin: 0.8rem 0 0.4rem; }
