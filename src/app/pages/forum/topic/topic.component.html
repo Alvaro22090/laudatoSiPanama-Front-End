@@ -13,8 +13,13 @@
 } @else if (hasError()) {
   <div class="topic-error">
     <i class="fas fa-exclamation-circle"></i>
-    <h2>No pudimos cargar esta publicación</h2>
-    <p>Es posible que haya sido eliminada o que no tengas conexión.</p>
+    @if (noExiste()) {
+      <h2>Esta publicación no existe</h2>
+      <p>Puede que se haya eliminado o que el enlace esté mal escrito.</p>
+    } @else {
+      <h2>No pudimos cargar esta publicación</h2>
+      <p>Revisa tu conexión e inténtalo de nuevo en unos minutos.</p>
+    }
     <button class="btn-back-pill" (click)="volver()">
       <i class="fas fa-arrow-left"></i> Volver al tablón
     </button>

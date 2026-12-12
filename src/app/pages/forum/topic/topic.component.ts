@@ -38,6 +38,7 @@ export class TopicComponent implements OnInit {
   topic     = signal<Topicos | null>(null);
   isLoading = signal(true);
   hasError  = signal(false);
+  noExiste  = signal(false);
 
   usuario       = signal<User | null>(null);
   isLoggedIn    = computed(() => !!this.usuario());
@@ -121,7 +122,9 @@ export class TopicComponent implements OnInit {
           this.checkInscripcion(data.topicoId);
         }
       },
-      error: () => {
+      error: e => {
+        // 404, o un id que no es número (el servidor responde 400).
+        this.noExiste.set(e?.status === 404 || e?.status === 400);
         this.hasError.set(true);
         this.isLoading.set(false);
       }

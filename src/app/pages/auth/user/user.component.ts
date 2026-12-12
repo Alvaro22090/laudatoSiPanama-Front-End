@@ -139,9 +139,15 @@ export class UserComponent implements OnInit {
   }
 
   async guardarPerfil(): Promise<void> {
-    this.guardandoPerfil.set(true);
     this.perfilError.set('');
     this.perfilOk.set('');
+    const nombre = (this.formPerfil.usuarioNombre ?? '').trim();
+    if (nombre.length < 2) { this.perfilError.set('Escribe tu nombre (mínimo 2 caracteres).'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((this.formPerfil.usuarioEmail ?? '').trim())) {
+      this.perfilError.set('Escribe un correo electrónico válido.'); return;
+    }
+    this.formPerfil.usuarioNombre = nombre;
+    this.guardandoPerfil.set(true);
     try {
       const actualizado = await this.userService.actualizarPerfil(this.formPerfil);
       this.usuarioInformacion = { ...this.usuarioInformacion, ...actualizado };

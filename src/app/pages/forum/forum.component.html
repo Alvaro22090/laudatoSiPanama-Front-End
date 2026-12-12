@@ -69,8 +69,13 @@
   } @else if (topics().length === 0) {
     <div class="empty-state">
       <i class="fas fa-search"></i>
-      <h3>Sin resultados</h3>
-      <p>No encontramos publicaciones que coincidan con tu búsqueda.</p>
+      @if (searchQuery().trim()) {
+        <h3>Sin resultados</h3>
+        <p>No encontramos publicaciones que coincidan con tu búsqueda.</p>
+      } @else {
+        <h3>Aún no hay publicaciones aquí</h3>
+        <p>Cuando se publique algo en esta categoría, lo verás en este tablón.</p>
+      }
     </div>
   } @else {
     <div class="topics-grid animate-in">
