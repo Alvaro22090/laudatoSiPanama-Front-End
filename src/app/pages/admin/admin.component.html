@@ -211,7 +211,7 @@
                           @else { <i class="fas fa-shield-alt"></i> }
                         </button>
                       }
-                      @if (usuario.usuarioRol !== 'ESCRITOR') {
+                      @if (usuario.usuarioRol !== 'ESCRITOR' && !esYo(usuario.usuarioId)) {
                         <button class="btn-role btn-role--escritor"
                           [disabled]="isOp(usuario.usuarioId, 'rol-ESCRITOR')"
                           (click)="cambiarRol(usuario.usuarioId, 'ESCRITOR')" title="Promover a Escritor">

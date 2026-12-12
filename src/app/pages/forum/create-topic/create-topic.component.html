@@ -198,7 +198,7 @@
             @if (form.get('topicoFechaEvento')?.value) {
               <span class="pv-chip pv-chip--event">
                 <i class="far fa-calendar-check"></i>
-                {{ form.get('topicoFechaEvento')?.value | date:'mediumDate' }}
+                {{ form.get('topicoFechaEvento')?.value | date:'mediumDate' : '' : 'es' }}
               </span>
             }
           </div>
@@ -209,7 +209,7 @@
 
           <div class="pv-meta">
             <span><i class="fas fa-user-circle"></i> {{ userId }}</span>
-            <span><i class="far fa-clock"></i> {{ creationDate | date:'mediumDate' }}</span>
+            <span><i class="far fa-clock"></i> {{ creationDate | date:'mediumDate' : '' : 'es' }}</span>
           </div>
 
           @if (mainImagePreview) {
