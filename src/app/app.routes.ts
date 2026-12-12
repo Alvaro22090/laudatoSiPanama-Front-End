@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard } from './core/guards/auth.guard';
+import { authGuard, invitadoGuard } from './core/guards/auth.guard';
 import { ROLES } from './core/interfaces/user.interface';
 
 export const routes: Routes = [
@@ -31,22 +31,26 @@ export const routes: Routes = [
   {
     path: 'registro',
     loadComponent: () => import('./pages/auth/register/register.component').then(m => m.RegisterComponent),
-    title: 'Registro'
+    title: 'Registro',
+    canActivate: [invitadoGuard]
   },
   {
     path: 'verificar-email',
     loadComponent: () => import('./pages/auth/email-verification/email-verification.component').then(m => m.EmailVerificationComponent),
-    title: 'Verificar Correo'
+    title: 'Verificar Correo',
+    canActivate: [invitadoGuard]
   },
   {
     path: 'recuperar-contrasena',
     loadComponent: () => import('./pages/auth/recuperar-contrasena/recuperar-contrasena.component').then(m => m.RecuperarContrasenaComponent),
-    title: 'Recuperar contraseña'
+    title: 'Recuperar contraseña',
+    canActivate: [invitadoGuard]
   },
   {
     path: 'restablecer-contrasena',
     loadComponent: () => import('./pages/auth/recuperar-contrasena/recuperar-contrasena.component').then(m => m.RecuperarContrasenaComponent),
-    title: 'Restablecer contraseña'
+    title: 'Restablecer contraseña',
+    canActivate: [invitadoGuard]
   },
   {
     path: 'usuario',

@@ -127,6 +127,8 @@ export class RegisterComponent {
         this.selectedFile = null;
         this.imagenPreview = null;
         this.registroExitoso = true;
+        // El formulario es largo; el aviso de «Revisa tu correo» queda arriba.
+        window.scrollTo({ top: 0 });
       })
       .catch((e) => {
         // 409: usuario o correo ya registrados; el servidor explica cuál.

@@ -22,3 +22,10 @@ export const authGuard: CanActivateFn = (route, state) => {
 
   return true;
 };
+
+/** Registro, verificación y recuperación son para quien no tiene sesión: entrar con una abierta la cierra. */
+export const invitadoGuard: CanActivateFn = () => {
+  const authService = inject(AuthService);
+  if (authService.isLoggedIn()) authService.logout();
+  return true;
+};

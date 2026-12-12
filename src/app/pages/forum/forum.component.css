@@ -171,7 +171,8 @@
 }
 
 .chip:hover { border-color: var(--c-green); color: var(--c-green); }
-.chip--active {
+.chip--active,
+.chip--active:hover {
   background: var(--c-green);
   border-color: var(--c-green);
   color: white;
