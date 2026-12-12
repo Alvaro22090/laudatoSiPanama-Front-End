@@ -1,0 +1,34 @@
+@if (seccion(); as s) {
+  <div class="recursos">
+    <header class="rc-header">
+      <a routerLink="/recursos" class="rc-volver"><i class="fas fa-arrow-left" aria-hidden="true"></i> Todos los recursos</a>
+      <span class="rc-label">{{ s.etiqueta }}</span>
+      <h1 class="rc-title">{{ s.titulo }}</h1>
+      <div class="rc-indicator"></div>
+      <p class="rc-subtitle">{{ s.descripcion }}</p>
+
+      <div class="rc-buscar" role="search">
+        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+        <label for="buscar-recurso" class="sr-only">Buscar por título</label>
+        <input id="buscar-recurso" type="search" placeholder="Buscar por título…" autocomplete="off"
+               [value]="busqueda()" (input)="busqueda.set($any($event.target).value)">
+      </div>
+    </header>
+
+    @if (error()) {
+      <p class="rc-estado" role="alert">No se pudieron cargar los recursos. <button type="button" (click)="cargar()">Reintentar</button></p>
+    } @else if (todos() === null) {
+      <p class="rc-estado" aria-live="polite">Cargando recursos…</p>
+    } @else {
+      <p class="rc-resultados" aria-live="polite">
+        @if (busqueda().trim()) {
+          {{ filtrados().length }} de {{ deLaSeccion().length }} {{ deLaSeccion().length === 1 ? 'recurso' : 'recursos' }}
+        } @else {
+          {{ deLaSeccion().length }} {{ deLaSeccion().length === 1 ? 'recurso' : 'recursos' }}
+        }
+      </p>
+      <app-recursos-grupo [seccion]="s" [recursos]="filtrados()" [cabecera]="false" (cambio)="cargar()"
+                          [vacio]="busqueda().trim() ? 'Ningún recurso coincide con «' + busqueda().trim() + '».' : 'Todavía no hay recursos en esta sección.'" />
+    }
+  </div>
+}

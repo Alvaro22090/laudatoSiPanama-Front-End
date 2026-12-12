@@ -39,39 +39,12 @@
 }
 .rc-indice a:hover { background: rgba(0, 127, 72, 0.08); border-color: var(--primary-green); }
 
-/* Grupos */
-.rc-grupo { scroll-margin-top: calc(var(--navbar-height-scrolled, 64px) + 1.5rem); margin-bottom: 4rem; }
-.rc-grupo-head { margin-bottom: 1.5rem; max-width: 680px; }
-.rc-chip {
-  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-earth);
+/* Carga y error */
+.rc-estado { text-align: center; color: var(--tech-gray); margin: 0 0 4rem; }
+.rc-estado button {
+  margin-left: 0.5rem; font: inherit; font-weight: 700; color: var(--primary-green); background: none; border: 0;
+  text-decoration: underline; cursor: pointer;
 }
-.rc-grupo-head h2 {
-  font-family: var(--font-primary); font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin: 0.35rem 0 0.5rem;
-}
-.rc-grupo-head p { color: var(--tech-gray); line-height: 1.6; margin: 0; }
-
-.rc-lista {
-  list-style: none; padding: 0; margin: 0;
-  display: grid; gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
-}
-.rc-card {
-  display: flex; align-items: flex-start; gap: 1rem; height: 100%;
-  padding: 1.15rem 1.25rem; border-radius: 14px; text-decoration: none; color: inherit;
-  background: #fff; border: 1px solid rgba(0, 0, 0, 0.07); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-.rc-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08); border-color: rgba(0, 127, 72, 0.35); }
-.rc-card:focus-visible { outline: 3px solid var(--primary-green); outline-offset: 2px; }
-.rc-icono {
-  flex-shrink: 0; width: 2.75rem; height: 2.75rem; border-radius: 12px;
-  display: grid; place-items: center; font-size: 1.15rem;
-  color: var(--primary-green); background: rgba(0, 127, 72, 0.09);
-}
-.rc-texto { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; flex: 1; }
-.rc-card-titulo { font-weight: 700; line-height: 1.35; }
-.rc-card-detalle { font-size: 0.88rem; color: var(--tech-gray); line-height: 1.45; }
-.rc-externo { font-size: 0.8rem; color: #9ca3af; margin-top: 0.3rem; }
 
 /* Redes */
 .rc-redes {
@@ -91,6 +64,21 @@
 .rc-contacto { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .rc-card, .rc-red { transition: none; }
-  .rc-card:hover, .rc-red:hover { transform: none; }
+  .rc-red { transition: none; }
+  .rc-red:hover { transform: none; }
 }
+
+/* Página de una sección: volver y buscador */
+.rc-volver {
+  display: flex; width: fit-content; align-items: center; gap: 0.4rem; margin: 0 auto 1.5rem;
+  font-weight: 600; color: var(--secondary-green); text-decoration: none;
+}
+.rc-volver:hover { text-decoration: underline; }
+.rc-buscar { position: relative; max-width: 520px; margin: 2rem auto 0; }
+.rc-buscar i { position: absolute; left: 1.1rem; top: 50%; transform: translateY(-50%); color: var(--tech-gray); }
+.rc-buscar input {
+  width: 100%; min-height: 48px; padding: 0.75rem 1rem 0.75rem 2.75rem; border-radius: 50px;
+  font: inherit; border: 1px solid rgba(0, 0, 0, 0.15); background: #fff;
+}
+.rc-buscar input:focus-visible { outline: 3px solid var(--primary-green); outline-offset: 2px; border-color: transparent; }
+.rc-resultados { text-align: center; color: var(--tech-gray); font-size: 0.9rem; margin: 0.75rem 0 2rem; }

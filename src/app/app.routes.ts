@@ -19,6 +19,11 @@ export const routes: Routes = [
     title: 'Recursos'
   },
   {
+    path: 'recursos/:seccion',
+    loadComponent: () => import('./pages/recursos/seccion/recursos-seccion.component').then(m => m.RecursosSeccionComponent),
+    title: 'Recursos'
+  },
+  {
     path: 'contacto',
     loadComponent: () => import('./pages/contact/contact.component').then(m => m.ContactComponent),
     title: 'Contacto'

@@ -1,0 +1,100 @@
+:host { display: block; }
+
+/* Sección */
+.rc-grupo { scroll-margin-top: calc(var(--navbar-height-scrolled, 64px) + 1.5rem); margin-bottom: 4rem; }
+.rc-grupo-head { margin-bottom: 1.5rem; max-width: 680px; }
+.rc-chip {
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-earth);
+}
+.rc-grupo-head h2 {
+  font-family: var(--font-primary); font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin: 0.35rem 0 0.5rem;
+}
+.rc-grupo-head p { color: var(--tech-gray); line-height: 1.6; margin: 0; }
+
+.rc-lista {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+}
+.rc-card {
+  display: flex; align-items: flex-start; gap: 1rem; height: 100%;
+  padding: 1.15rem 1.25rem; border-radius: 14px; text-decoration: none; color: inherit;
+  background: #fff; border: 1px solid rgba(0, 0, 0, 0.07); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.rc-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08); border-color: rgba(0, 127, 72, 0.35); }
+.rc-card:focus-visible { outline: 3px solid var(--primary-green); outline-offset: 2px; }
+.rc-icono {
+  flex-shrink: 0; width: 2.75rem; height: 2.75rem; border-radius: 12px;
+  display: grid; place-items: center; font-size: 1.15rem;
+  color: var(--primary-green); background: rgba(0, 127, 72, 0.09);
+}
+.rc-texto { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; flex: 1; }
+.rc-card-titulo { font-weight: 700; line-height: 1.35; }
+.rc-card-detalle { font-size: 0.88rem; color: var(--tech-gray); line-height: 1.45; }
+.rc-externo { font-size: 0.8rem; color: #9ca3af; margin-top: 0.3rem; }
+
+
+.rc-item { position: relative; }
+.rc-item:has(.rc-acciones) .rc-card { padding-right: 5.5rem; }
+.rc-acciones { position: absolute; top: 0.6rem; right: 0.6rem; display: flex; gap: 0.25rem; }
+.rc-acciones button {
+  width: 2.25rem; height: 2.25rem; border-radius: 8px; border: 1px solid rgba(0, 0, 0, 0.1);
+  background: #fff; color: var(--tech-gray); cursor: pointer;
+}
+.rc-acciones button:hover { color: var(--primary-green); border-color: var(--primary-green); }
+.rc-acciones button.peligro:hover { color: #b91c1c; border-color: #b91c1c; }
+.rc-acciones button:focus-visible, .rc-anadir:focus-visible, .rc-ver-todos:focus-visible, .rc-btn:focus-visible {
+  outline: 3px solid var(--primary-green); outline-offset: 2px;
+}
+
+.rc-anadir {
+  display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; min-height: 40px; padding: 0.5rem 1rem;
+  border-radius: 50px; border: 1px dashed var(--primary-green); background: rgba(0, 127, 72, 0.06);
+  color: var(--primary-green); font: inherit; font-weight: 600; cursor: pointer;
+}
+.rc-anadir:hover { background: rgba(0, 127, 72, 0.12); }
+.rc-vacio { color: var(--tech-gray); font-style: italic; margin: 0; }
+.rc-ver-todos {
+  display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.25rem;
+  font-weight: 700; color: var(--primary-green); text-decoration: none;
+}
+.rc-ver-todos:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Formulario del administrador */
+.rc-dialogo {
+  width: min(520px, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25); color: var(--tech-dark); font-family: var(--font-secondary);
+}
+.rc-dialogo::backdrop { background: rgba(15, 23, 42, 0.5); }
+.rc-dialogo form { display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem; }
+.rc-dialogo h2 { font-family: var(--font-primary); font-size: 1.4rem; margin: 0; }
+.rc-campo { display: flex; flex-direction: column; gap: 0.35rem; font-weight: 600; font-size: 0.92rem; }
+.rc-campo small { font-weight: 400; color: var(--tech-gray); }
+.rc-campo .rc-error { color: #b91c1c; }
+.rc-campo input, .rc-campo select {
+  min-height: 44px; padding: 0.6rem 0.8rem; border-radius: 10px; border: 1px solid rgba(0, 0, 0, 0.18);
+  font: inherit; font-weight: 400; background: #fff;
+}
+.rc-campo input:focus-visible, .rc-campo select:focus-visible { outline: 3px solid var(--primary-green); outline-offset: 1px; }
+.rc-tipo { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.rc-tipo legend { font-weight: 600; font-size: 0.92rem; margin-bottom: 0.35rem; padding: 0; }
+.rc-tipo label { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 32px; cursor: pointer; }
+.rc-subir {
+  display: flex; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0.6rem 0.9rem; border-radius: 10px;
+  border: 1px dashed rgba(0, 0, 0, 0.25); font-weight: 400; cursor: pointer; overflow-wrap: anywhere;
+}
+.rc-subir:hover, .rc-subir:focus-within { border-color: var(--primary-green); background: rgba(0, 127, 72, 0.05); }
+.rc-subir.ocupado { cursor: progress; opacity: 0.75; }
+.rc-botones { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem; }
+.rc-btn {
+  min-height: 44px; padding: 0.6rem 1.3rem; border-radius: 50px; font: inherit; font-weight: 700; cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, 0.15); background: #fff; color: var(--tech-dark);
+}
+.rc-btn.primario { background: var(--primary-green); border-color: var(--primary-green); color: #fff; }
+.rc-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-card { transition: none; }
+  .rc-card:hover { transform: none; }
+}
