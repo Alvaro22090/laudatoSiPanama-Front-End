@@ -177,7 +177,7 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
         topicoFechaEvento: v.topicoFechaEvento || null,
         // 0 quita el límite de plazas
         topicoCupo:        esEvento ? Number(v.topicoCupo) || 0 : null,
-        topicoResumen:     this.stripHtml(v.topicoContenido).substring(0, 150) + '…',
+        topicoResumen:     this.resumen(v.topicoContenido),
         topicoContenido:   v.topicoContenido,
         topicoImagen:      this.selectedImage,
         ...evento,
@@ -198,7 +198,7 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
       topicoFechaEvento: v.topicoFechaEvento || null,
       // El cupo solo tiene sentido en eventos
       topicoCupo:       v.topicoFechaEvento && v.topicoCupo ? Number(v.topicoCupo) : null,
-      topicoResumen:    this.stripHtml(v.topicoContenido).substring(0, 150) + '…',
+      topicoResumen:    this.resumen(v.topicoContenido),
       topicoImagen:     this.selectedImage,
       topicoContenido:  v.topicoContenido,
       ...evento,
@@ -213,6 +213,12 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
         this.isSubmitting = false;
       }
     });
+  }
+
+  /** Primeros 150 caracteres del texto; «…» solo si se recortó. */
+  private resumen(html: string): string {
+    const texto = this.stripHtml(html).trim();
+    return texto.length > 150 ? texto.substring(0, 150).trimEnd() + '…' : texto;
   }
 
   private stripHtml(html: string): string {
