@@ -32,14 +32,14 @@ export class LoginComponent implements OnInit {
       return;
     }
     const usuario: LoginData = {
-      usuarioId: this.loginUsuario.value.usuarioId,
+      usuarioId: (this.loginUsuario.value.usuarioId ?? '').trim(),
       usuarioContrasena: this.loginUsuario.value.usuarioContrasena
     }
     this.loginService.submitLogin(usuario).then(() => {
       this.mostrarModal = false;
       this.router.navigate(['']);
     }).catch((error) => {
-      alert('Error en el inicio de sesión: ' + error.message);
+      alert(error?.error?.mensaje ?? 'No se pudo iniciar sesión. Inténtalo de nuevo.');
     });
     this.loginUsuario.reset();
   }

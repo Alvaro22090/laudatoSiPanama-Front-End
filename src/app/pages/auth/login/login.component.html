@@ -27,12 +27,12 @@
         <h2>Iniciar sesión</h2>
         <form class="formulario-login" [formGroup]="loginUsuario" (submit)="submitLogin()">
           <div class="form-group">
-            <label for="nombre-login">Nombre de Usuario:</label>
-            <input type="text" id="nombre-login" name="nombre" formControlName="usuarioId">
+            <label for="nombre-login">Usuario o correo:</label>
+            <input type="text" id="nombre-login" name="nombre" formControlName="usuarioId" autocomplete="username" autocapitalize="none" spellcheck="false">
           </div>
           <div class="form-group">
             <label for="password-login">Contraseña:</label>
-            <input type="password" id="password-login" name="password" formControlName="usuarioContrasena">
+            <input type="password" id="password-login" name="password" formControlName="usuarioContrasena" autocomplete="current-password">
           </div>
           <button type="submit" class="boton">Ingresar</button>
           <a routerLink="/recuperar-contrasena" (click)="cerrarModal()">¿Olvidaste tu contraseña?</a>

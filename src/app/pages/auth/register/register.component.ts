@@ -128,8 +128,9 @@ export class RegisterComponent {
         this.imagenPreview = null;
         this.registroExitoso = true;
       })
-      .catch(() => {
-        alert('Error al registrar el usuario. Verifica los datos e intenta de nuevo.');
+      .catch((e) => {
+        // 409: usuario o correo ya registrados; el servidor explica cuál.
+        alert(e?.status === 409 && e.error?.mensaje ? e.error.mensaje : 'Error al registrar el usuario. Verifica los datos e intenta de nuevo.');
         this.isSubmitting = false;
       });
   }
