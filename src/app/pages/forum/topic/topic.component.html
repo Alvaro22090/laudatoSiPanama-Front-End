@@ -34,6 +34,11 @@
       <div class="hero-wrap">
         @if (t.topicoImagen) { <img [src]="t.topicoImagen" [alt]="t.topicoTitulo" class="hero-img"> }
         <div class="hero-overlay"></div>
+        @if (t.topicoImagen) {
+          <button type="button" class="hero-ampliar" (click)="verImagen(t.topicoImagen, t.topicoTitulo)" aria-label="Ver la imagen de portada completa" title="Ver imagen completa">
+            <i class="fas fa-expand" aria-hidden="true"></i>
+          </button>
+        }
 
         <div class="hero-content">
           <div class="hero-chips">
@@ -198,7 +203,30 @@
           <hr class="divider">
 
           <!-- CUERPO DEL ARTÍCULO -->
-          <div class="forum-prose" [innerHTML]="safeContent()"></div>
+          <div class="forum-prose" [innerHTML]="safeContent()" (click)="clicEnContenido($event)" (keydown.enter)="clicEnContenido($event)"></div>
+
+          @if (t.topicoAnexos?.length) {
+            <section class="anexos" aria-labelledby="anexos-titulo">
+              <h2 id="anexos-titulo" class="anexos-titulo"><i class="fas fa-paperclip" aria-hidden="true"></i> Archivos adjuntos</h2>
+              <ul class="anexos-grid">
+                @for (a of t.topicoAnexos; track a.publicId; let i = $index) {
+                  <li class="anexo" [class.anexo--imagen]="a.tipo === 'image'">
+                    @if (a.tipo === 'image' && a.url) {
+                      <button type="button" class="anexo-foto" (click)="verImagen(a.url, a.nombre)" [attr.aria-label]="'Ver ' + a.nombre">
+                        <img [src]="a.url" alt="" loading="lazy">
+                      </button>
+                    } @else {
+                      <i [class]="iconoAnexo(a.nombre)" aria-hidden="true"></i>
+                    }
+                    <a class="anexo-enlace" [href]="urlAnexo(t.topicoId, i)" [attr.aria-label]="'Descargar ' + a.nombre">
+                      <span class="anexo-nombre">{{ a.nombre }}</span>
+                      <span class="anexo-peso">{{ tamanoAnexo(a.tamano) }} · Descargar</span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            </section>
+          }
 
           <!-- FOOTER -->
           <footer class="article-footer">
@@ -275,3 +303,14 @@
     </div>
   }
 }
+
+<!-- Visor de imágenes: <dialog> nativo (Esc cierra, foco atrapado) -->
+<dialog #visor class="visor" (click)="cerrarVisor($event)" (close)="imagenVisor.set(null)" aria-label="Imagen ampliada">
+  @if (imagenVisor(); as img) {
+    <img [src]="img.src" [alt]="img.alt">
+    <div class="visor-barra">
+      <a [href]="img.src" target="_blank" rel="noopener">Abrir original <i class="fas fa-external-link-alt" aria-hidden="true"></i></a>
+      <button type="button" class="visor-cerrar" (click)="visor.close()" aria-label="Cerrar"><i class="fas fa-times" aria-hidden="true"></i></button>
+    </div>
+  }
+</dialog>

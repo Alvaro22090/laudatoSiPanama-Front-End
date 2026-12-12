@@ -150,11 +150,50 @@
         <!-- EDITOR QUILL -->
         <div class="field">
           <label class="field-label">Contenido <span class="req">*</span></label>
-          <div class="quill-wrap" [class.quill-wrap--err]="invalid('topicoContenido')">
+          <div class="quill-wrap" [class.quill-wrap--err]="invalid('topicoContenido')" [attr.aria-busy]="subiendoImagen()">
             <div #quillContainer></div>
+          </div>
+          <div class="editor-pie" aria-live="polite">
+            @if (subiendoImagen()) {
+              <span class="editor-subiendo"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Subiendo imagen…</span>
+            } @else {
+              <span>Consejo: selecciona texto para darle formato; pega o arrastra imágenes directamente.</span>
+            }
+            <span>{{ palabras() }} {{ palabras() === 1 ? 'palabra' : 'palabras' }}</span>
           </div>
           @if (invalid('topicoContenido')) {
             <span class="field-err">El contenido es requerido (mínimo 20 caracteres)</span>
+          }
+        </div>
+
+        <!-- ANEXOS -->
+        <div class="field">
+          <span class="field-label" id="anexos-titulo">Archivos adjuntos <span class="opcional">(opcional)</span></span>
+          <div class="anexos-zona" [class.anexos-zona--activa]="arrastrando()"
+               (dragover)="$event.preventDefault(); arrastrando.set(true)" (dragleave)="arrastrando.set(false)" (drop)="onSoltarAnexos($event)">
+            <i class="fas fa-paperclip" aria-hidden="true"></i>
+            <span>Arrastra aquí archivos o</span>
+            <button type="button" class="anexos-boton" (click)="anexosInput.click()" aria-describedby="anexos-ayuda">elígelos</button>
+            <input #anexosInput type="file" multiple [accept]="aceptaAnexos" (change)="onAnexosElegidos($event)" class="sr-only" aria-labelledby="anexos-titulo">
+          </div>
+          <p class="upload-hint" id="anexos-ayuda">PDF, Word, Excel, PowerPoint, texto o imágenes · hasta 10 archivos de 10 MB.</p>
+          @if (anexos().length || subiendoAnexos().length) {
+            <ul class="anexos-lista">
+              @for (a of anexos(); track a.publicId; let i = $index) {
+                <li>
+                  @if (a.tipo === 'image' && a.url) { <img [src]="a.url" alt="" class="anexo-mini"> }
+                  @else { <i [class]="icono(a)" aria-hidden="true"></i> }
+                  <span class="anexo-nombre">{{ a.nombre }}</span>
+                  <span class="anexo-peso">{{ tamano(a.tamano) }}</span>
+                  <button type="button" class="anexo-quitar" (click)="quitarAnexo(i)" [attr.aria-label]="'Quitar ' + a.nombre">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                  </button>
+                </li>
+              }
+              @for (n of subiendoAnexos(); track $index) {
+                <li class="anexo-subiendo"><i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span class="anexo-nombre">{{ n }}</span><span class="anexo-peso">Subiendo…</span></li>
+              }
+            </ul>
           }
         </div>
 

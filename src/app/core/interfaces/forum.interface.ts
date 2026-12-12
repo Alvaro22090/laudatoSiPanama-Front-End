@@ -12,6 +12,16 @@ export interface TopicData {
   topicoHoraInicio?: string | null;
   topicoHoraFin?: string | null;
   topicoLugar?: string | null;
+  topicoAnexos?: Anexo[];
+}
+
+/** Archivo adjunto: imágenes con url para verlas; el resto se descarga por la API. */
+export interface Anexo {
+  nombre: string;
+  publicId: string;
+  tipo: 'image' | 'raw';
+  tamano: number;
+  url?: string | null;
 }
 
 export interface Topicos {
@@ -34,6 +44,7 @@ export interface Topicos {
   topicoHoraInicio?: string | null;
   topicoHoraFin?: string | null;
   topicoLugar?: string | null;
+  topicoAnexos?: Anexo[];
 }
 
 /** Contrato de respuesta paginada del backend */

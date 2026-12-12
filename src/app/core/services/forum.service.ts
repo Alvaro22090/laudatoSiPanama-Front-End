@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { Comentario, Inscrito, PaginaTopicoRespuesta, TopicData, Topicos } from '../interfaces/forum.interface';
+import { Comentario, Inscrito, PaginaTopicoRespuesta, TopicData, Topicos, Anexo } from '../interfaces/forum.interface';
 
 @Injectable({ providedIn: 'root' })
 export class ForumService {
@@ -31,6 +31,18 @@ export class ForumService {
   /** Detalle de un tópico por ID (endpoint público) */
   getTopicoPorId(id: number): Observable<Topicos> {
     return this.http.get<Topicos>(`${this.baseUrl}/${id}`);
+  }
+
+  /** Sube un archivo adjunto; se asocia a la publicación al guardarla. */
+  subirAnexo(archivo: File): Observable<Anexo> {
+    const formData = new FormData();
+    formData.append('archivo', archivo, archivo.name);
+    return this.http.post<Anexo>(`${this.baseUrl}/anexos`, formData);
+  }
+
+  /** Descarga del adjunto número «indice» (el servidor redirige a un enlace firmado). */
+  urlAnexo(id: number, indice: number): string {
+    return `${this.baseUrl}/${id}/anexos/${indice}`;
   }
 
   /** Borra una publicación (su autor o un administrador) */

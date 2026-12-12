@@ -192,3 +192,23 @@ main:focus { outline: none; }
 .ver-contrasena__btn:hover { color: #007f48; }
 .ver-contrasena__btn:focus-visible { outline: 2px solid #007f48; outline-offset: 1px; }
 input::-ms-reveal { display: none; } /* Edge trae su propio ojo: evita dos */
+
+/* Quill en español (los textos de la barra y del cuadro de enlaces vienen en inglés) */
+.ql-snow .ql-picker.ql-header .ql-picker-label::before,
+.ql-snow .ql-picker.ql-header .ql-picker-item::before { content: 'Texto normal'; }
+.ql-snow .ql-picker.ql-header .ql-picker-label[data-value="2"]::before,
+.ql-snow .ql-picker.ql-header .ql-picker-item[data-value="2"]::before { content: 'Título'; }
+.ql-snow .ql-picker.ql-header .ql-picker-label[data-value="3"]::before,
+.ql-snow .ql-picker.ql-header .ql-picker-item[data-value="3"]::before { content: 'Subtítulo'; }
+.ql-snow .ql-picker.ql-header { width: 118px; }
+.ql-snow .ql-tooltip::before { content: 'Abrir enlace:'; }
+.ql-snow .ql-tooltip[data-mode=link]::before { content: 'Dirección del enlace:'; }
+.ql-snow .ql-tooltip a.ql-action::after { content: 'Editar'; }
+.ql-snow .ql-tooltip.ql-editing a.ql-action::after { content: 'Guardar'; }
+.ql-snow .ql-tooltip a.ql-remove::before { content: 'Quitar'; }
+.ql-snow .ql-tooltip { z-index: 10; border-radius: 0.5rem; }
+
+/* Alineación del editor en las publicaciones */
+.forum-prose .ql-align-center { text-align: center; }
+.forum-prose .ql-align-right { text-align: right; }
+.forum-prose .ql-align-justify { text-align: justify; }

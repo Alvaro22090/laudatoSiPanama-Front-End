@@ -2,18 +2,25 @@ import { mensajeDeError } from '../../../core/utils/errores';
 import { Title } from '@angular/platform-browser';
 import {
   AfterViewInit, Component, DestroyRef, ElementRef,
-  inject, OnInit, ViewChild
+  inject, OnInit, signal, ViewChild
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { CommonModule } from '@angular/common';
 import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import Quill from 'quill';
+import { firstValueFrom } from 'rxjs';
+import { AvisosService } from '../../../core/services/avisos.service';
+
+const Delta = Quill.import('delta') as any;
+const TIPOS_IMAGEN = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
+const MAX_BYTES = 10 * 1024 * 1024;
+const MAX_ANEXOS = 10;
 
 import { AuthService }  from '../../../core/services/auth.service';
 import { ROLES } from '../../../core/interfaces/user.interface';
 import { ForumService } from '../../../core/services/forum.service';
-import { TopicData, Topicos } from '../../../core/interfaces/forum.interface';
+import { Anexo, TopicData, Topicos } from '../../../core/interfaces/forum.interface';
 
 /** La hora de fin exige la de inicio y debe ser posterior. */
 function horarioValido(g: AbstractControl): ValidationErrors | null {
@@ -52,6 +59,13 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
 
   isSubmitting = false;
   submitError  = '';
+  readonly palabras = signal(0);
+  readonly anexos = signal<Anexo[]>([]);
+  readonly subiendoAnexos = signal<string[]>([]);
+  readonly arrastrando = signal(false);
+  readonly aceptaAnexos = '.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.odt,.ods,.odp,.txt,.csv,.jpg,.jpeg,.png,.webp,.gif';
+  readonly subiendoImagen = signal(false);
+  private avisos = inject(AvisosService);
 
   // min para la fecha del evento: el día local, no el de UTC (que en Panamá ya es mañana a partir de las 19:00)
   readonly today = new Date().toLocaleDateString('en-CA');
@@ -92,25 +106,89 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
     this.quill = new Quill(this.quillContainer.nativeElement, {
       theme: 'snow',
       modules: {
-        toolbar: [
-          ['bold', 'italic', 'underline'],
-          [{ header: [2, 3, false] }],
-          [{ list: 'ordered' }, { list: 'bullet' }],
-          ['blockquote', 'link'],
-          ['clean'],
-        ],
+        toolbar: {
+          container: [
+            [{ header: [2, 3, false] }],
+            ['bold', 'italic', 'underline', 'strike'],
+            [{ list: 'ordered' }, { list: 'bullet' }, { align: [] }],
+            ['blockquote', 'link', 'image'],
+            ['clean'],
+          ],
+          handlers: { image: () => this.elegirImagenContenido() },
+        },
+        // Imágenes pegadas o arrastradas: se suben a Cloudinary en lugar de guardarse en base64 dentro del texto.
+        uploader: {
+          mimetypes: TIPOS_IMAGEN,
+          handler: (rango: { index: number }, archivos: File[]) => this.subirImagenesContenido(archivos, rango.index),
+        },
       },
-      placeholder: 'Escribe aquí los detalles del anuncio, noticia o evento…',
+      placeholder: 'Escribe aquí los detalles del anuncio, noticia o evento. Puedes pegar o arrastrar imágenes.',
     });
+    this.ponerAyudasBarra();
+    // Imágenes en base64 pegadas desde Word u otras webs: se descartan (no caben en el texto guardado).
+    this.quill.clipboard.addMatcher('IMG', (nodo, delta) =>
+      (nodo as HTMLImageElement).src?.startsWith('data:') ? new Delta() : delta);
     if (this.contenidoPendiente) this.ponerContenido(this.contenidoPendiente);
 
     this.quill.on('text-change', () => {
+      const palabras = this.quill.getText().trim().split(/\s+/).filter(Boolean).length;
+      this.palabras.set(palabras);
       const html = this.quill.root.innerHTML;
       // Considera vacío si Quill sólo tiene el párrafo por defecto
       const value = html === '<p><br></p>' ? '' : html;
       this.form.patchValue({ topicoContenido: value });
       this.form.get('topicoContenido')?.markAsDirty();
     });
+  }
+
+  /** Textos de ayuda en español al pasar el ratón (y para lectores de pantalla). */
+  private ponerAyudasBarra(): void {
+    const ayudas: Record<string, string> = {
+      'ql-bold': 'Negrita (Ctrl+B)', 'ql-italic': 'Cursiva (Ctrl+I)', 'ql-underline': 'Subrayado (Ctrl+U)',
+      'ql-strike': 'Tachado', 'ql-blockquote': 'Cita', 'ql-link': 'Insertar enlace',
+      'ql-image': 'Insertar imagen', 'ql-clean': 'Quitar formato',
+    };
+    const barra = this.quillContainer.nativeElement.previousElementSibling as HTMLElement | null;
+    barra?.setAttribute('aria-label', 'Formato del texto');
+    barra?.querySelectorAll<HTMLElement>('button, .ql-picker-label').forEach(b => {
+      const clase = [...b.classList].find(c => ayudas[c]);
+      let ayuda = clase ? ayudas[clase] : '';
+      if (b.classList.contains('ql-list')) ayuda = b.getAttribute('value') === 'ordered' ? 'Lista numerada' : 'Lista con viñetas';
+      if (b.closest('.ql-header')) ayuda = 'Tipo de texto: normal, título o subtítulo';
+      if (b.closest('.ql-align')) ayuda = 'Alineación';
+      if (ayuda) { b.title = ayuda; b.setAttribute('aria-label', ayuda); }
+    });
+  }
+
+  private elegirImagenContenido(): void {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = TIPOS_IMAGEN.join(',');
+    input.onchange = () => {
+      const archivo = input.files?.[0];
+      const indice = this.quill.getSelection(true)?.index ?? this.quill.getLength();
+      if (archivo) this.subirImagenesContenido([archivo], indice);
+    };
+    input.click();
+  }
+
+  private async subirImagenesContenido(archivos: File[], indice: number): Promise<void> {
+    for (const archivo of archivos) {
+      if (archivo.size > MAX_BYTES) {
+        this.avisos.error(`«${archivo.name}» pesa más de 10 MB. Elige una imagen más pequeña.`);
+        continue;
+      }
+      this.subiendoImagen.set(true);
+      try {
+        const { imageUrl } = await firstValueFrom(this.forumService.uploadContentImage(archivo));
+        this.quill.insertEmbed(indice, 'image', imageUrl, 'user');
+        this.quill.setSelection(++indice, 0, 'user');
+      } catch (e) {
+        this.avisos.error(mensajeDeError(e, 'No se pudo subir la imagen. Inténtalo de nuevo.'));
+      } finally {
+        this.subiendoImagen.set(false);
+      }
+    }
   }
 
   private cargarParaEditar(id: number): void {
@@ -134,6 +212,7 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
           topicoContenido:   t.topicoContenido,
         });
         this.mainImagePreview = t.topicoImagen || null;
+        this.anexos.set(t.topicoAnexos ?? []);
         if (this.quill) this.ponerContenido(t.topicoContenido); else this.contenidoPendiente = t.topicoContenido;
         this.cargandoEdicion = false;
       },
@@ -160,7 +239,63 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
     reader.readAsDataURL(file);
   }
 
+  onAnexosElegidos(e: Event): void {
+    const input = e.target as HTMLInputElement;
+    this.subirAnexos([...(input.files ?? [])]);
+    input.value = '';
+  }
+
+  onSoltarAnexos(e: DragEvent): void {
+    e.preventDefault();
+    this.arrastrando.set(false);
+    this.subirAnexos([...(e.dataTransfer?.files ?? [])]);
+  }
+
+  private async subirAnexos(archivos: File[]): Promise<void> {
+    for (const archivo of archivos) {
+      if (this.anexos().length + this.subiendoAnexos().length >= MAX_ANEXOS) {
+        this.avisos.error(`Puedes adjuntar como máximo ${MAX_ANEXOS} archivos.`);
+        return;
+      }
+      if (archivo.size > MAX_BYTES) {
+        this.avisos.error(`«${archivo.name}» pesa más de 10 MB.`);
+        continue;
+      }
+      this.subiendoAnexos.update(l => [...l, archivo.name]);
+      try {
+        const anexo = await firstValueFrom(this.forumService.subirAnexo(archivo));
+        this.anexos.update(l => [...l, anexo]);
+      } catch (err) {
+        this.avisos.error(mensajeDeError(err, `No se pudo adjuntar «${archivo.name}». Inténtalo de nuevo.`));
+      } finally {
+        this.subiendoAnexos.update(l => { const i = l.indexOf(archivo.name); return l.filter((_, j) => j !== i); });
+      }
+    }
+  }
+
+  quitarAnexo(indice: number): void {
+    this.anexos.update(l => l.filter((_, i) => i !== indice));
+  }
+
+  tamano(bytes: number): string {
+    return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+  }
+
+  icono(a: Anexo): string {
+    if (a.tipo === 'image') return 'fas fa-file-image';
+    const ext = a.nombre.split('.').pop()?.toLowerCase() ?? '';
+    if (ext === 'pdf') return 'fas fa-file-pdf';
+    if (['doc', 'docx', 'odt'].includes(ext)) return 'fas fa-file-word';
+    if (['xls', 'xlsx', 'ods', 'csv'].includes(ext)) return 'fas fa-file-excel';
+    if (['ppt', 'pptx', 'odp'].includes(ext)) return 'fas fa-file-powerpoint';
+    return 'fas fa-file-alt';
+  }
+
   submit(): void {
+    if (this.subiendoAnexos().length || this.subiendoImagen()) {
+      this.avisos.info('Espera a que terminen de subirse los archivos.');
+      return;
+    }
     if (this.form.invalid || !this.userId || !this.token) {
       this.form.markAllAsTouched();
       return;
@@ -187,6 +322,7 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
         topicoResumen:     this.resumen(v.topicoContenido),
         topicoContenido:   v.topicoContenido,
         topicoImagen:      this.selectedImage,
+        topicoAnexos:      this.anexos(),
         ...evento,
       }).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
         next: () => this.router.navigate(['/foro', this.editarId]),
@@ -208,6 +344,7 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
       topicoResumen:    this.resumen(v.topicoContenido),
       topicoImagen:     this.selectedImage,
       topicoContenido:  v.topicoContenido,
+      topicoAnexos:     this.anexos(),
       ...evento,
     };
 

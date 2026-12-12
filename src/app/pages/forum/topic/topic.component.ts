@@ -1,7 +1,7 @@
 import { mensajeDeError } from '../../../core/utils/errores';
 import { AvisosService } from '../../../core/services/avisos.service';
 import {
-  Component, computed, DestroyRef, inject, OnInit, signal
+  Component, computed, DestroyRef, ElementRef, inject, OnInit, signal, viewChild
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -57,7 +57,8 @@ export class TopicComponent implements OnInit {
       FORBID_TAGS: ['script', 'style', 'iframe', 'object', 'embed', 'form'],
       FORBID_ATTR: ['onerror', 'onload', 'onclick', 'onmouseover', 'onfocus', 'onblur'],
     });
-    return this.sanitizer.bypassSecurityTrustHtml(sanitized);
+    // Imágenes enfocables con el teclado: Intro las amplía igual que un clic.
+    return this.sanitizer.bypassSecurityTrustHtml(sanitized.replace(/<img /g, '<img tabindex="0" '));
   });
 
   isEvent = computed(() => !!this.topic()?.topicoFechaEvento);
@@ -257,6 +258,39 @@ export class TopicComponent implements OnInit {
   puedeBorrar(c: Comentario): boolean {
     const u = this.usuario();
     return !!u && (u.role === ROLES.ADMIN || u.user.toLowerCase() === c.usuarioId.toLowerCase());
+  }
+
+  urlAnexo(id: number, indice: number): string { return this.forumService.urlAnexo(id, indice); }
+
+  tamanoAnexo(bytes: number): string {
+    return bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+  }
+
+  iconoAnexo(nombre: string): string {
+    const ext = nombre.split('.').pop()?.toLowerCase() ?? '';
+    if (ext === 'pdf') return 'fas fa-file-pdf';
+    if (['doc', 'docx', 'odt'].includes(ext)) return 'fas fa-file-word';
+    if (['xls', 'xlsx', 'ods', 'csv'].includes(ext)) return 'fas fa-file-excel';
+    if (['ppt', 'pptx', 'odp'].includes(ext)) return 'fas fa-file-powerpoint';
+    return 'fas fa-file-alt';
+  }
+
+  private readonly visor = viewChild<ElementRef<HTMLDialogElement>>('visor');
+  readonly imagenVisor = signal<{ src: string; alt: string } | null>(null);
+
+  verImagen(src: string, alt = ''): void {
+    this.imagenVisor.set({ src, alt });
+    this.visor()?.nativeElement.showModal();
+  }
+
+  clicEnContenido(e: Event): void {
+    const el = e.target as HTMLElement;
+    if (el instanceof HTMLImageElement) this.verImagen(el.src, el.alt);
+  }
+
+  /** Clic fuera de la imagen (en el fondo) cierra el visor. */
+  cerrarVisor(e: MouseEvent): void {
+    if (e.target === e.currentTarget) this.visor()?.nativeElement.close();
   }
 
   eliminando = signal(false);
