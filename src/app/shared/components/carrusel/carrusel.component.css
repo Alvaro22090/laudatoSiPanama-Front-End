@@ -131,3 +131,9 @@
   box-shadow: none;
 }
 
+
+/* Escritorio: el menú tapa la franja de arriba y los paneles del hero la mitad de abajo.
+   Subimos el encuadre para que las caras queden en la zona que sí se ve. */
+@media (min-width: 1025px) {
+  .carrusel.fondo .carrusel-slide img { object-position: center 75%; }
+}
