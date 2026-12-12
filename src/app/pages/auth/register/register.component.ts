@@ -1,3 +1,4 @@
+import { VerContrasenaDirective } from '../../../shared/directives/ver-contrasena.directive';
 import { Component, inject } from '@angular/core';
 import { AbstractControl, AsyncValidatorFn, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 import { UserService } from '../../../core/services/user.service';
@@ -8,7 +9,7 @@ import { ParroquiaSelectComponent } from '../../../shared/components/parroquia-s
 
 @Component({
   selector: 'app-register',
-  imports: [ReactiveFormsModule, RouterLink, ParroquiaSelectComponent],
+  imports: [ReactiveFormsModule, RouterLink, ParroquiaSelectComponent, VerContrasenaDirective],
   templateUrl: './register.component.html',
   styleUrl: './register.component.css'
 })

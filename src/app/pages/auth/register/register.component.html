@@ -128,7 +128,7 @@
               <label for="password">Contraseña</label>
               <div class="input-with-icon">
                 <i class="fas fa-lock icon"></i>
-                <input id="password" type="password" formControlName="usuarioContraseña" placeholder="••••••••">
+                <input id="password" type="password" appVerContrasena formControlName="usuarioContraseña" placeholder="••••••••">
               </div>
               @if(registroUsuario.controls['usuarioContraseña'].touched && registroUsuario.controls['usuarioContraseña'].invalid){
                 <span class="error-msg">Mín. 8 chars, letras y números.</span>
@@ -139,7 +139,7 @@
               <label for="confirmPassword">Confirmar</label>
               <div class="input-with-icon">
                 <i class="fas fa-lock icon"></i>
-                <input id="confirmPassword" type="password" formControlName="usuarioConfirmar" placeholder="••••••••">
+                <input id="confirmPassword" type="password" appVerContrasena formControlName="usuarioConfirmar" placeholder="••••••••">
               </div>
               @if(registroUsuario.hasError('passwordMismatch') && registroUsuario.get('usuarioConfirmar')?.touched){
                 <span class="error-msg">No coinciden.</span>

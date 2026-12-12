@@ -1,3 +1,4 @@
+import { VerContrasenaDirective } from '../../../shared/directives/ver-contrasena.directive';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -25,7 +26,7 @@ const normalizarGenero = (g: string | null | undefined): string => {
 
 @Component({
   selector: 'app-user',
-  imports: [CommonModule, RouterModule, FormsModule, ParroquiaSelectComponent],
+  imports: [CommonModule, RouterModule, FormsModule, ParroquiaSelectComponent, VerContrasenaDirective],
   templateUrl: './user.component.html',
   styleUrl: './user.component.css'
 })

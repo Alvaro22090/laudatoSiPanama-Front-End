@@ -1,3 +1,4 @@
+import { VerContrasenaDirective } from '../../../shared/directives/ver-contrasena.directive';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -11,7 +12,7 @@ import { UserService } from '../../../core/services/user.service';
  */
 @Component({
   selector: 'app-recuperar-contrasena',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, VerContrasenaDirective],
   templateUrl: './recuperar-contrasena.component.html',
   styleUrls: ['../email-verification/email-verification.component.css', './recuperar-contrasena.component.css'],
 })

@@ -1,3 +1,4 @@
+import { VerContrasenaDirective } from '../../../shared/directives/ver-contrasena.directive';
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -7,7 +8,7 @@ import { LoginData } from '../../../core/interfaces/user.interface';
 
 @Component({
   selector: 'app-login',
-  imports: [CommonModule, RouterLink, ReactiveFormsModule],
+  imports: [CommonModule, RouterLink, ReactiveFormsModule, VerContrasenaDirective],
   templateUrl: './login.component.html',
   styleUrl: './login.component.css'
 })

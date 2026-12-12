@@ -1,3 +1,4 @@
+import { VerContrasenaDirective } from '../../shared/directives/ver-contrasena.directive';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +10,7 @@ import { firstValueFrom } from 'rxjs';
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, VerContrasenaDirective],
   templateUrl: './admin.component.html',
   styleUrl: './admin.component.css'
 })

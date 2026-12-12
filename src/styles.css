@@ -180,3 +180,15 @@ main:focus { outline: none; }
   height: 1px;
   overflow: hidden;
 }
+
+/* Botón «mostrar contraseña» (VerContrasenaDirective) */
+.ver-contrasena { position: relative; display: block; width: 100%; }
+.ver-contrasena > input { width: 100%; box-sizing: border-box; padding-right: 2.75rem !important; }
+.ver-contrasena__btn {
+  position: absolute; right: 0.3rem; top: 50%; transform: translateY(-50%);
+  width: 2.25rem; height: 2.25rem; display: grid; place-items: center;
+  border: 0; border-radius: 6px; background: transparent; color: #6b7280; cursor: pointer;
+}
+.ver-contrasena__btn:hover { color: #007f48; }
+.ver-contrasena__btn:focus-visible { outline: 2px solid #007f48; outline-offset: 1px; }
+input::-ms-reveal { display: none; } /* Edge trae su propio ojo: evita dos */

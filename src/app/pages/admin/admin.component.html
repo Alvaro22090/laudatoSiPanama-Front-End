@@ -68,8 +68,8 @@
             <input id="fa-email" type="email" [(ngModel)]="formAdmin.usuarioEmail" placeholder="juan@ejemplo.com" [disabled]="cargandoNuevoAdmin()" />
           </div>
           <div class="form-field">
-            <label for="fa-pass">Contraseña (mín. 6 caracteres)</label>
-            <input id="fa-pass" type="password" [(ngModel)]="formAdmin.usuarioContrasena" placeholder="••••••••" [disabled]="cargandoNuevoAdmin()" />
+            <label for="fa-pass">Contraseña (mín. 8, con letras y números)</label>
+            <input id="fa-pass" type="password" appVerContrasena [(ngModel)]="formAdmin.usuarioContrasena" placeholder="••••••••" [disabled]="cargandoNuevoAdmin()" />
           </div>
         </div>
 

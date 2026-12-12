@@ -175,15 +175,15 @@
               <div class="form-grid form-grid--narrow">
                 <div class="form-field">
                   <label>Contraseña actual</label>
-                  <input type="password" [(ngModel)]="formContrasena.contrasenaActual" placeholder="••••••••">
+                  <input type="password" appVerContrasena [(ngModel)]="formContrasena.contrasenaActual" placeholder="••••••••">
                 </div>
                 <div class="form-field">
                   <label>Nueva contraseña</label>
-                  <input type="password" [(ngModel)]="formContrasena.nuevaContrasena" placeholder="Mín. 6 caracteres">
+                  <input type="password" appVerContrasena [(ngModel)]="formContrasena.nuevaContrasena" placeholder="Mín. 8, con letras y números">
                 </div>
                 <div class="form-field">
                   <label>Confirmar nueva contraseña</label>
-                  <input type="password" [(ngModel)]="confirmarNueva" placeholder="Repite la nueva contraseña">
+                  <input type="password" appVerContrasena [(ngModel)]="confirmarNueva" placeholder="Repite la nueva contraseña">
                 </div>
               </div>
               <div class="form-actions">
@@ -209,7 +209,7 @@
                   @if (desactivarError()) {
                     <div class="alert alert--error"><i class="fas fa-exclamation-circle"></i> {{ desactivarError() }}</div>
                   }
-                  <input type="password" [(ngModel)]="formDesactivar.contrasena" placeholder="Tu contraseña actual" class="confirm-input">
+                  <input type="password" appVerContrasena [(ngModel)]="formDesactivar.contrasena" placeholder="Tu contraseña actual" class="confirm-input">
                   <div class="confirm-actions">
                     <button class="btn-secondary" (click)="mostrarConfirmDesactivar.set(false)">Cancelar</button>
                     <button class="btn-danger-action" (click)="desactivarCuenta()" [disabled]="desactivandoCuenta() || !formDesactivar.contrasena">

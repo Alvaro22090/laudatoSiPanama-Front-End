@@ -35,12 +35,12 @@
         <p>Mínimo 8 caracteres, con al menos una letra y un número.</p>
         <form class="form-clave" [formGroup]="formClave" (ngSubmit)="cambiarClave()" novalidate>
           <label for="nueva">Contraseña nueva</label>
-          <input id="nueva" type="password" formControlName="nueva" autocomplete="new-password" required>
+          <input id="nueva" type="password" appVerContrasena formControlName="nueva" autocomplete="new-password" required>
           @if (formClave.controls.nueva.touched && formClave.controls.nueva.invalid) {
             <p class="campo-error">Mínimo 8 caracteres, con al menos una letra y un número.</p>
           }
           <label for="confirmar">Repite la contraseña</label>
-          <input id="confirmar" type="password" formControlName="confirmar" autocomplete="new-password" required>
+          <input id="confirmar" type="password" appVerContrasena formControlName="confirmar" autocomplete="new-password" required>
           @if (error()) {
             <p class="campo-error" role="alert">{{ error() }}</p>
             <a routerLink="/recuperar-contrasena" class="enlace">Pedir un enlace nuevo</a>
