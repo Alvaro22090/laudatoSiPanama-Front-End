@@ -6,6 +6,8 @@ import { AdminService } from '../../core/services/admin.service';
 import { DatosAdminUsuario, DatosCrearAdmin, RolBackend } from '../../core/interfaces/admin.interface';
 import { Topicos } from '../../core/interfaces/forum.interface';
 import { firstValueFrom } from 'rxjs';
+import { AuthService } from '../../core/services/auth.service';
+import { formatearFecha } from '../../core/utils/fechas';
 
 @Component({
   selector: 'app-admin',
@@ -16,6 +18,14 @@ import { firstValueFrom } from 'rxjs';
 })
 export class AdminComponent implements OnInit {
   private readonly adminService = inject(AdminService);
+  private readonly authService  = inject(AuthService);
+
+  /** La propia cuenta no se ofrece para degradar ni borrar (el servidor además protege al último admin). */
+  esYo(usuarioId: string): boolean { return this.authService.getCurrentUser()?.user === usuarioId; }
+
+  fechaCorta(valor: string | Date | null | undefined): string {
+    return formatearFecha(valor, { day: 'numeric', month: 'short', year: 'numeric' });
+  }
 
   seccion     = signal<'usuarios' | 'topicos'>('usuarios');
 
@@ -112,8 +122,8 @@ export class AdminComponent implements OnInit {
           : u)
       );
       this.mostrarFeedback('ok', `Rol de ${usuarioId} actualizado a ${nuevoRol}.`);
-    } catch {
-      this.mostrarFeedback('error', 'No se pudo cambiar el rol. Intenta de nuevo.');
+    } catch (e: any) {
+      this.mostrarFeedback('error', e?.error?.mensaje ?? 'No se pudo cambiar el rol. Intenta de nuevo.');
     } finally {
       this.endOp(usuarioId, op);
     }
@@ -128,8 +138,8 @@ export class AdminComponent implements OnInit {
         lista.map(u => u.usuarioId === usuarioId ? { ...u, solicitudEscritor: false } : u)
       );
       this.mostrarFeedback('ok', `Solicitud de ${usuarioId} rechazada.`);
-    } catch {
-      this.mostrarFeedback('error', 'No se pudo rechazar la solicitud.');
+    } catch (e: any) {
+      this.mostrarFeedback('error', e?.error?.mensaje ?? 'No se pudo rechazar la solicitud.');
     } finally {
       this.endOp(usuarioId, 'rechazar');
     }
@@ -143,8 +153,8 @@ export class AdminComponent implements OnInit {
       await firstValueFrom(this.adminService.eliminarUsuario(usuarioId));
       this.usuarios.update(lista => lista.filter(u => u.usuarioId !== usuarioId));
       this.mostrarFeedback('ok', `Usuario ${usuarioId} eliminado.`);
-    } catch {
-      this.mostrarFeedback('error', 'No se pudo eliminar el usuario.');
+    } catch (e: any) {
+      this.mostrarFeedback('error', e?.error?.mensaje ?? 'No se pudo eliminar el usuario.');
     } finally {
       this.endOp(usuarioId, 'eliminar');
     }
@@ -184,7 +194,7 @@ export class AdminComponent implements OnInit {
       this.mostrarFormAdmin.set(false);
       this.resetFormAdmin();
     } catch (err: any) {
-      const msg = err?.error?.message ?? 'No se pudo crear el administrador.';
+      const msg = err?.error?.mensaje ?? err?.error?.message ?? 'No se pudo crear el administrador.';
       this.formError.set(msg);
     } finally {
       this.cargandoNuevoAdmin.set(false);
@@ -203,7 +213,7 @@ export class AdminComponent implements OnInit {
       );
       this.mostrarFeedback('ok', `Usuario ${usuarioId} ${activo ? 'activado' : 'desactivado'}.`);
     } catch (e: any) {
-      this.mostrarFeedback('error', e?.error?.message ?? 'No se pudo cambiar el estado.');
+      this.mostrarFeedback('error', e?.error?.mensaje ?? 'No se pudo cambiar el estado.');
     } finally {
       this.endOp(usuarioId, 'toggle-activo');
     }
@@ -230,8 +240,8 @@ export class AdminComponent implements OnInit {
         lista.map(t => t.topicoId === topicoId ? { ...t, activo: actualizado.activo } : t)
       );
       this.mostrarFeedback('ok', `Tópico "${actualizado.topicoTitulo}" ${actualizado.activo ? 'activado' : 'desactivado'}.`);
-    } catch {
-      this.mostrarFeedback('error', 'No se pudo cambiar el estado del tópico.');
+    } catch (e: any) {
+      this.mostrarFeedback('error', e?.error?.mensaje ?? 'No se pudo cambiar el estado del tópico.');
     } finally {
       this.loadingOps.update(s => { const n = new Set(s); n.delete(op); return n; });
     }

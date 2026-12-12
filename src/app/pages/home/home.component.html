@@ -1,5 +1,10 @@
 <section class="hero">
-    <app-carrusel class="hero-carrusel-bg" variante="fondo"></app-carrusel>
+    <app-carrusel #carrusel class="hero-carrusel-bg" variante="fondo"></app-carrusel>
+    <button type="button" class="hero-pausa" (click)="carrusel.alternarPausa()"
+            [attr.aria-pressed]="carrusel.pausado()"
+            [attr.aria-label]="carrusel.pausado() ? 'Reanudar el pase de fotos' : 'Pausar el pase de fotos'">
+      <i [class]="carrusel.pausado() ? 'fas fa-play' : 'fas fa-pause'" aria-hidden="true"></i>
+    </button>
     <div class="hero-content">
       <!-- BLOQUE AZUL -->
       <div class="hero-presentation">

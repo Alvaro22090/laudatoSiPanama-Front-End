@@ -1,4 +1,4 @@
-<article class="card" [routerLink]="['/foro', topic.topicoId]">
+<a class="card" [routerLink]="['/foro', topic.topicoId]" [attr.aria-label]="'Leer: ' + topic.topicoTitulo">
 
   <div class="card-img-wrap">
     <span class="category-chip" [class]="categoryClass">
@@ -32,4 +32,4 @@
     </div>
   </div>
 
-</article>
+</a>

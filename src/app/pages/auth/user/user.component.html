@@ -197,15 +197,15 @@
             <!-- Zona de peligro -->
             <div class="danger-zone">
               <h3 class="danger-title"><i class="fas fa-exclamation-triangle"></i> Zona de Peligro</h3>
-              <p class="danger-desc">Una vez elimines tu cuenta, perderás el acceso permanentemente. Esta acción no se puede deshacer.</p>
+              <p class="danger-desc">Tu cuenta quedará desactivada y no podrás volver a iniciar sesión. Si además quieres que borremos tus datos por completo, escríbenos a admin&#64;laudatosipanama.org.</p>
 
               @if (!mostrarConfirmDesactivar()) {
                 <button class="btn-danger-action" (click)="mostrarConfirmDesactivar.set(true)">
-                  <i class="fas fa-trash-alt"></i> Eliminar mi cuenta
+                  <i class="fas fa-user-slash"></i> Desactivar mi cuenta
                 </button>
               } @else {
                 <div class="confirm-desactivar">
-                  <p>Ingresa tu contraseña para confirmar la eliminación:</p>
+                  <p>Ingresa tu contraseña para confirmar la desactivación:</p>
                   @if (desactivarError()) {
                     <div class="alert alert--error"><i class="fas fa-exclamation-circle"></i> {{ desactivarError() }}</div>
                   }
@@ -213,8 +213,8 @@
                   <div class="confirm-actions">
                     <button class="btn-secondary" (click)="mostrarConfirmDesactivar.set(false)">Cancelar</button>
                     <button class="btn-danger-action" (click)="desactivarCuenta()" [disabled]="desactivandoCuenta() || !formDesactivar.contrasena">
-                      @if (desactivandoCuenta()) { <i class="fas fa-spinner fa-spin"></i> Eliminando... }
-                      @else { Confirmar eliminación }
+                      @if (desactivandoCuenta()) { <i class="fas fa-spinner fa-spin"></i> Desactivando... }
+                      @else { Confirmar desactivación }
                     </button>
                   </div>
                 </div>

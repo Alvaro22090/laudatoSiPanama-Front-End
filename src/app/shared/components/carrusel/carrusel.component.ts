@@ -16,6 +16,8 @@ export class CarruselComponent implements OnInit, OnDestroy {
 
   readonly imagenes: CarruselImagen[] = IMAGENES_CARRUSEL;
   indiceActual = signal(0);
+  /** Pausa elegida por la persona (WCAG 2.2.2): el movimiento automático debe poder detenerse. */
+  pausado = signal(false);
 
   private intervalId?: ReturnType<typeof setInterval>;
   private readonly INTERVALO_MS = 5000;
@@ -31,7 +33,8 @@ export class CarruselComponent implements OnInit, OnDestroy {
 
   iniciarAutoplay(): void {
     this.detenerAutoplay();
-    if (this.imagenes.length > 1) {
+    const reducirMovimiento = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (this.imagenes.length > 1 && !this.pausado() && !reducirMovimiento) {
       this.intervalId = setInterval(() => this.siguiente(), this.INTERVALO_MS);
     }
   }
@@ -41,6 +44,11 @@ export class CarruselComponent implements OnInit, OnDestroy {
       clearInterval(this.intervalId);
       this.intervalId = undefined;
     }
+  }
+
+  alternarPausa(): void {
+    this.pausado.update(p => !p);
+    this.iniciarAutoplay();
   }
 
   siguiente(): void {

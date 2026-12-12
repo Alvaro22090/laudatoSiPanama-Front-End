@@ -219,7 +219,7 @@
                           @else { <i class="fas fa-pen-nib"></i> }
                         </button>
                       }
-                      @if (usuario.usuarioRol !== 'USUARIO') {
+                      @if (usuario.usuarioRol !== 'USUARIO' && !esYo(usuario.usuarioId)) {
                         <button class="btn-role btn-role--usuario"
                           [disabled]="isOp(usuario.usuarioId, 'rol-USUARIO')"
                           (click)="cambiarRol(usuario.usuarioId, 'USUARIO')" title="Degradar a Usuario">
@@ -231,12 +231,14 @@
                   </div>
                 </td>
                 <td>
+                  @if (!esYo(usuario.usuarioId)) {
                   <button class="btn-delete"
                     [disabled]="isOp(usuario.usuarioId, 'eliminar')"
                     (click)="eliminarUsuario(usuario.usuarioId)" title="Eliminar usuario">
                     @if (isOp(usuario.usuarioId, 'eliminar')) { <i class="fas fa-spinner fa-spin"></i> }
                     @else { <i class="fas fa-trash-alt"></i> }
                   </button>
+                  }
                 </td>
               </tr>
             }
@@ -312,7 +314,7 @@
                     <span class="role-chip role-chip--usuario">{{ topico.topicoCategoria }}</span>
                   }
                 </td>
-                <td class="user-email">{{ topico.topicoFecha | date:'mediumDate' }}</td>
+                <td class="user-email">{{ fechaCorta(topico.topicoFecha) }}</td>
                 <td>
                   <button class="btn-toggle-activo"
                     [class.btn-toggle-activo--on]="topico.activo"

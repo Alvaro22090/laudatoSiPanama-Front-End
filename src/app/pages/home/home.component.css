@@ -750,3 +750,7 @@ p {
 .eventos-todos { color: var(--original-blue); font-weight: 600; display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; }
 @media (prefers-reduced-motion: reduce) { .evento-card { transition: none; } .evento-card:hover { transform: none; } }
 .evento-cuando { color: var(--original-blue); font-size: .85rem; font-weight: 600; }
+
+.hero-pausa{position:absolute;top:calc(var(--navbar-height) + 1rem);left:1rem;z-index:3;width:2.5rem;height:2.5rem;display:grid;place-items:center;border:0;border-radius:50%;background:#0007;color:#fff;cursor:pointer}
+.hero-pausa:hover{background:#000a}
+.hero-pausa:focus-visible{outline:3px solid #fff;outline-offset:2px}

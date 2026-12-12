@@ -2,6 +2,8 @@
      [class.fondo]="variante === 'fondo'"
      (mouseenter)="detenerAutoplay()"
      (mouseleave)="iniciarAutoplay()"
+     (focusin)="detenerAutoplay()"
+     (focusout)="iniciarAutoplay()"
      (touchstart)="onTouchStart($event)"
      (touchend)="onTouchEnd($event)">
 
