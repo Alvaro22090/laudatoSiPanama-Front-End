@@ -64,6 +64,11 @@ export class TopicComponent implements OnInit {
   isEvent = computed(() => !!this.topic()?.topicoFechaEvento);
   finalizado = computed(() => eventoFinalizado(this.topic()?.topicoFechaEvento));
 
+  /** Búsqueda del lugar en Google Maps; funciona con direcciones, nombres de parroquia o coordenadas. */
+  urlMapa(lugar: string): string {
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(lugar + ', Panamá');
+  }
+
   /** null = sin límite. */
   plazasLibres = computed(() => {
     const t = this.topic();

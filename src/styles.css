@@ -212,3 +212,8 @@ input::-ms-reveal { display: none; } /* Edge trae su propio ojo: evita dos */
 .forum-prose .ql-align-center { text-align: center; }
 .forum-prose .ql-align-right { text-align: right; }
 .forum-prose .ql-align-justify { text-align: justify; }
+
+/* Lugar de un evento como enlace a Google Maps (página de la publicación) */
+.event-mapa { color: inherit; text-decoration: underline; text-decoration-color: rgba(0, 127, 72, 0.45); text-underline-offset: 3px; }
+.event-mapa:hover { color: var(--primary-green); text-decoration-color: currentColor; }
+.event-mapa:focus-visible { outline: 2px solid var(--primary-green); outline-offset: 2px; border-radius: 2px; }

@@ -15,6 +15,7 @@
                 <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Inicio</a>
                 <a routerLink="/description" routerLinkActive="active">Quiénes Somos</a>
                 <a routerLink="/foro" routerLinkActive="active">Foro</a>
+                <a routerLink="/recursos" routerLinkActive="active">Recursos</a>
                 <a routerLink="/contacto" routerLinkActive="active">Contacto</a>
                 @if (authService.hasRole(ROLES.ADMIN)) {
                     <a routerLink="/admin" routerLinkActive="active" class="nav-link-admin">
@@ -58,6 +59,10 @@
                 <a routerLink="/foro" routerLinkActive="active" (click)="toggleMenu()">
                     <span class="mm-icon"><i class="fas fa-comments"></i></span>
                     <span>Foro</span>
+                </a>
+                <a routerLink="/recursos" routerLinkActive="active" (click)="toggleMenu()">
+                    <span class="mm-icon"><i class="fas fa-book-open"></i></span>
+                    <span>Recursos</span>
                 </a>
                 <a routerLink="/contacto" routerLinkActive="active" (click)="toggleMenu()">
                     <span class="mm-icon"><i class="fas fa-envelope"></i></span>

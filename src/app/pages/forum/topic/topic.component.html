@@ -85,7 +85,10 @@
                   <p class="event-detalle"><i class="far fa-clock" aria-hidden="true"></i> {{ horario(t) }}</p>
                 }
                 @if (t.topicoLugar) {
-                  <p class="event-detalle"><i class="fas fa-location-dot" aria-hidden="true"></i> {{ t.topicoLugar }}</p>
+                  <p class="event-detalle"><i class="fas fa-location-dot" aria-hidden="true"></i>
+                    <a class="event-mapa" [href]="urlMapa(t.topicoLugar)" target="_blank" rel="noopener"
+                       [attr.aria-label]="'Ver ' + t.topicoLugar + ' en Google Maps (se abre en otra pestaña)'">{{ t.topicoLugar }}</a>
+                  </p>
                 }
                 @if (finalizado()) {
                   <p class="event-plazas">Evento finalizado</p>

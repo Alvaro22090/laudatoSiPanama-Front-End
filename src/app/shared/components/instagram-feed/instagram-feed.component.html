@@ -1,0 +1,27 @@
+<section class="ig" aria-labelledby="titulo-ig">
+  <div class="ig-head">
+    <h2 id="titulo-ig">Síguenos en <em>Instagram</em></h2>
+    <p>Lo último de nuestras actividades, reflexiones y convocatorias.</p>
+  </div>
+
+  @if (publicaciones(); as lista) {
+    @if (lista.length) {
+      <ul class="ig-grid">
+        @for (p of lista; track p.id) {
+          <li>
+            <a class="ig-post" [href]="p.enlace" target="_blank" rel="noopener"
+               [attr.aria-label]="(p.video ? 'Ver video' : 'Ver publicación') + ' en Instagram (se abre en otra pestaña)'">
+              <img [src]="p.imagen" [alt]="alt(p)" loading="lazy" decoding="async" width="400" height="400">
+              @if (p.video) { <span class="ig-video" aria-hidden="true"><i class="fas fa-play"></i></span> }
+              @if (p.texto) { <span class="ig-pie" aria-hidden="true">{{ p.texto }}</span> }
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  }
+
+  <a class="ig-seguir" [href]="perfil" target="_blank" rel="noopener">
+    <i class="fab fa-instagram" aria-hidden="true"></i> Seguir a &#64;laudatosipanama
+  </a>
+</section>

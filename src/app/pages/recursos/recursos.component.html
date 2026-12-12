@@ -1,0 +1,57 @@
+<div class="recursos">
+
+  <header class="rc-header">
+    <span class="rc-label">Recursos</span>
+    <h1 class="rc-title">Para <em>conocer</em>, rezar y actuar</h1>
+    <div class="rc-indicator"></div>
+    <p class="rc-subtitle">
+      Documentos, formación, radio y comunicados del Movimiento Laudato Si' Panamá, reunidos en un solo lugar.
+    </p>
+    <nav class="rc-indice" aria-label="Secciones de recursos">
+      @for (g of grupos; track g.id) {
+        <a [href]="'#' + g.id" (click)="$event.preventDefault(); ir(g.id)">{{ g.titulo }}</a>
+      }
+    </nav>
+  </header>
+
+  @for (g of grupos; track g.id) {
+    <section class="rc-grupo" [id]="g.id" [attr.aria-labelledby]="'titulo-' + g.id">
+      <div class="rc-grupo-head">
+        <span class="rc-chip">{{ g.etiqueta }}</span>
+        <h2 [id]="'titulo-' + g.id">{{ g.titulo }}</h2>
+        <p>{{ g.descripcion }}</p>
+      </div>
+      <ul class="rc-lista">
+        @for (r of g.recursos; track r.url) {
+          <li>
+            <a class="rc-card" [href]="r.url" target="_blank" rel="noopener">
+              <span class="rc-icono" aria-hidden="true"><i [class]="r.icono"></i></span>
+              <span class="rc-texto">
+                <span class="rc-card-titulo">{{ r.titulo }}</span>
+                <span class="rc-card-detalle">{{ r.detalle }}</span>
+              </span>
+              <i class="fas fa-arrow-up-right-from-square rc-externo" aria-hidden="true"></i>
+              <span class="sr-only">(se abre en otra pestaña)</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  <section class="rc-redes" aria-labelledby="titulo-redes">
+    <h2 id="titulo-redes">Síguenos en redes</h2>
+    <p>Publicamos actividades, reflexiones y convocatorias como <strong>&#64;laudatosipanama</strong>.</p>
+    <ul class="rc-redes-lista">
+      @for (red of redes; track red.nombre) {
+        <li>
+          <a [href]="red.url" target="_blank" rel="noopener" class="rc-red">
+            <i [class]="red.icono" aria-hidden="true"></i> {{ red.nombre }}
+          </a>
+        </li>
+      }
+    </ul>
+    <a routerLink="/contacto" class="rc-contacto">¿Tienes un recurso que compartir? Escríbenos <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+  </section>
+
+</div>

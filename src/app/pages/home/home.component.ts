@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { catchError, map, of } from 'rxjs';
 import { CarruselComponent } from '../../shared/components/carrusel/carrusel.component';
+import { InstagramFeedComponent } from '../../shared/components/instagram-feed/instagram-feed.component';
 import { ForumService } from '../../core/services/forum.service';
 import { AuthService } from '../../core/services/auth.service';
 import { Topicos } from '../../core/interfaces/forum.interface';
@@ -10,7 +11,7 @@ import { formatearFecha, formatearHora } from '../../core/utils/fechas';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, CarruselComponent],
+  imports: [RouterLink, CarruselComponent, InstagramFeedComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

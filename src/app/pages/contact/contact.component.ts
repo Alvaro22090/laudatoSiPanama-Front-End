@@ -4,6 +4,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
 import { ContactService } from '../../core/services/contact.service';
 import { firstValueFrom } from 'rxjs';
+import { REDES } from '../../core/data/redes.data';
 
 @Component({
   selector: 'app-contact',
@@ -13,6 +14,7 @@ import { firstValueFrom } from 'rxjs';
   styleUrl: './contact.component.css'
 })
 export class ContactComponent implements OnInit {
+  readonly redes = REDES;
 
   private readonly contactService = inject(ContactService);
 
