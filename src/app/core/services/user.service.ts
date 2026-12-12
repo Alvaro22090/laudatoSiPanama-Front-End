@@ -6,10 +6,12 @@ import { ApplicationData } from '../interfaces/user-data.interface';
 import { PerfilUsuario } from '../interfaces/perfil-usuario.interface';
 import { DatosActualizarPerfil, DatosCambiarContrasena, DatosDesactivarCuenta, InscripcionResumen } from '../interfaces/perfil.interface';
 import { Topicos } from '../interfaces/forum.interface';
+import { AuthService } from './auth.service';
 
 @Injectable({ providedIn: 'root' })
 export class UserService {
   private readonly http           = inject(HttpClient);
+  private readonly authService    = inject(AuthService);
   private readonly applicationUrl = `${environment.apiUrl}/registros`;
   private readonly userUrl        = `${environment.apiUrl}/usuarios`;
   private readonly perfilUrl      = `${environment.apiUrl}/perfil`;
@@ -78,7 +80,9 @@ export class UserService {
 
   /** Cambiar contraseña */
   async cambiarContrasena(datos: DatosCambiarContrasena): Promise<void> {
-    return firstValueFrom(this.http.put<void>(`${this.perfilUrl}/contrasena`, datos));
+    const { jwTtoken } = await firstValueFrom(this.http.put<{ jwTtoken: string }>(`${this.perfilUrl}/contrasena`, datos));
+    // Las demás sesiones quedan cerradas; esta sigue con el token nuevo.
+    this.authService.actualizarToken(jwTtoken);
   }
 
   /** Desactivar cuenta propia */

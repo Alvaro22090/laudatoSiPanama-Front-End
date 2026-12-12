@@ -36,6 +36,15 @@ export class AuthService {
     this.currentUserSubject.next(user);
   }
 
+  /** Tras cambiar la contraseña el servidor emite un token nuevo y los anteriores dejan de valer. */
+  actualizarToken(jwTtoken: string): void {
+    const actual = this.currentUserSubject.value;
+    if (!actual) return;
+    const user: User = { ...actual, jwTtoken };
+    localStorage.setItem('currentUser', JSON.stringify(user));
+    this.currentUserSubject.next(user);
+  }
+
   logout(): void {
     localStorage.removeItem('currentUser');
     this.currentUserSubject.next(null);

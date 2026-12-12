@@ -165,7 +165,7 @@ export class UserComponent implements OnInit {
     this.guardandoContrasena.set(true);
     try {
       await this.userService.cambiarContrasena(this.formContrasena);
-      this.contrasenaOk.set('Contraseña cambiada correctamente.');
+      this.contrasenaOk.set('Contraseña cambiada. Se cerró la sesión en tus otros dispositivos.');
       this.formContrasena = { contrasenaActual: '', nuevaContrasena: '' };
       this.confirmarNueva = '';
       setTimeout(() => this.contrasenaOk.set(''), 4000);
