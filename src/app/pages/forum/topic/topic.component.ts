@@ -1,3 +1,5 @@
+import { mensajeDeError } from '../../../core/utils/errores';
+import { AvisosService } from '../../../core/services/avisos.service';
 import {
   Component, computed, DestroyRef, inject, OnInit, signal
 } from '@angular/core';
@@ -6,7 +8,6 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { firstValueFrom } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
-import { HttpErrorResponse } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import DOMPurify from 'dompurify';
 
@@ -32,6 +33,7 @@ export class TopicComponent implements OnInit {
   private forumService = inject(ForumService);
   private authService  = inject(AuthService);
   private userService  = inject(UserService);
+  private avisos       = inject(AvisosService);
 
   topic     = signal<Topicos | null>(null);
   isLoading = signal(true);
@@ -256,7 +258,9 @@ export class TopicComponent implements OnInit {
 
   async borrarComentario(c: Comentario): Promise<void> {
     const id = this.topic()?.topicoId;
-    if (!id || !confirm('¿Borrar este comentario?')) return;
+    if (!id) return;
+    const ok = await this.avisos.confirmar({ titulo: '¿Borrar este comentario?', texto: 'No se podrá recuperar.', aceptar: 'Borrar', peligro: true });
+    if (!ok) return;
     try {
       await firstValueFrom(this.forumService.borrarComentario(id, c.comentarioId));
       this.comentarios.update(l => l.filter(x => x.comentarioId !== c.comentarioId));
@@ -270,7 +274,7 @@ export class TopicComponent implements OnInit {
   }
 
   private mensajeError(e: unknown, porDefecto: string): string {
-    return e instanceof HttpErrorResponse && typeof e.error?.mensaje === 'string' ? e.error.mensaje : porDefecto;
+    return mensajeDeError(e, porDefecto);
   }
 
   volver(): void {
@@ -282,7 +286,8 @@ export class TopicComponent implements OnInit {
     if (!id) return;
     navigator.clipboard
       .writeText(`${window.location.origin}/foro/${id}`)
-      .then(() => alert('Enlace copiado'));
+      .then(() => this.avisos.exito('Enlace copiado al portapapeles.'))
+      .catch(() => this.avisos.error('No se pudo copiar el enlace. Cópialo desde la barra de direcciones.'));
   }
 
   formatFecha(fecha: string | Date | null | undefined): string {

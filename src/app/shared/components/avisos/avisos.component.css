@@ -1,0 +1,65 @@
+.avisos {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: min(24rem, calc(100vw - 2rem));
+}
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 0.6rem;
+  background: white;
+  color: var(--tech-dark, #1e293b);
+  border: 1px solid currentColor;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  font-size: 0.92rem;
+  line-height: 1.4;
+  animation: aviso-entra 0.2s ease-out;
+}
+.aviso > i { margin-top: 0.15rem; }
+.aviso span { flex: 1; color: var(--tech-dark, #1e293b); }
+.aviso--exito { color: #007f48; background: #f0faf5; }
+.aviso--error { color: #b91c1c; background: #fef2f2; }
+.aviso--info  { color: #0076b4; background: #f0f7fc; }
+.aviso-cerrar {
+  border: 0;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+}
+.aviso-cerrar:focus-visible { outline: 2px solid #007f48; }
+@keyframes aviso-entra { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .aviso { animation: none; } }
+
+.confirmar {
+  margin: auto; /* el reset global quita el centrado nativo de <dialog> */
+  border: 0;
+  border-radius: 0.9rem;
+  padding: 1.5rem;
+  width: min(26rem, calc(100vw - 2rem));
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  color: var(--tech-dark, #1e293b);
+}
+.confirmar::backdrop { background: rgba(15, 23, 42, 0.45); }
+.confirmar h2 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+.confirmar p { margin: 0 0 1.25rem; color: var(--tech-gray, #4b5563); line-height: 1.5; }
+.confirmar-acciones { display: flex; justify-content: flex-end; gap: 0.6rem; flex-wrap: wrap; }
+.confirmar-acciones button {
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-cancelar { background: #f1f5f9; color: #334155; }
+.btn-aceptar { background: #007f48; color: white; }
+.btn-aceptar.peligro { background: #b91c1c; }
+.confirmar-acciones button:focus-visible { outline: 3px solid #0076b4; outline-offset: 2px; }

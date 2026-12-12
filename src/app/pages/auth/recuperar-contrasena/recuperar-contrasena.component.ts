@@ -1,8 +1,8 @@
+import { mensajeDeError } from '../../../core/utils/errores';
 import { VerContrasenaDirective } from '../../../shared/directives/ver-contrasena.directive';
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { HttpErrorResponse } from '@angular/common/http';
 import { UserService } from '../../../core/services/user.service';
 
 /**
@@ -56,8 +56,7 @@ export class RecuperarContrasenaComponent {
       await accion();
       this.listo.set(true);
     } catch (e) {
-      const msg = e instanceof HttpErrorResponse && typeof e.error?.mensaje === 'string' ? e.error.mensaje : null;
-      this.error.set(msg ?? 'No se pudo completar la solicitud. Intenta de nuevo en unos minutos.');
+      this.error.set(mensajeDeError(e, 'No se pudo completar la solicitud. Intenta de nuevo en unos minutos.'));
     } finally {
       this.enviando.set(false);
     }

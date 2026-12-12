@@ -1,3 +1,4 @@
+import { mensajeDeError } from '../../../core/utils/errores';
 import { VerContrasenaDirective } from '../../../shared/directives/ver-contrasena.directive';
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { RouterModule } from '@angular/router';
@@ -148,7 +149,7 @@ export class UserComponent implements OnInit {
       this.perfilOk.set('Perfil actualizado correctamente.');
       setTimeout(() => this.perfilOk.set(''), 4000);
     } catch (e: any) {
-      this.perfilError.set(e?.error?.mensaje ?? 'Error al actualizar el perfil.');
+      this.perfilError.set(mensajeDeError(e, 'Error al actualizar el perfil.'));
     } finally {
       this.guardandoPerfil.set(false);
     }
@@ -161,7 +162,7 @@ export class UserComponent implements OnInit {
       await this.userService.solicitarEscritor();
       this.solicitudEnviada = true;
     } catch (e: any) {
-      this.solicitudError = e?.error?.mensaje ?? 'Error al enviar la solicitud. Intenta más tarde.';
+      this.solicitudError = mensajeDeError(e, 'Error al enviar la solicitud. Intenta más tarde.');
     } finally {
       this.solicitudLoading = false;
     }
@@ -183,7 +184,7 @@ export class UserComponent implements OnInit {
       this.confirmarNueva = '';
       setTimeout(() => this.contrasenaOk.set(''), 4000);
     } catch (e: any) {
-      this.contrasenaError.set(e?.error?.mensaje ?? 'Error al cambiar la contraseña.');
+      this.contrasenaError.set(mensajeDeError(e, 'Error al cambiar la contraseña.'));
     } finally {
       this.guardandoContrasena.set(false);
     }
@@ -196,7 +197,7 @@ export class UserComponent implements OnInit {
       await this.userService.desactivarCuenta(this.formDesactivar);
       this.authService.logout();
     } catch (e: any) {
-      this.desactivarError.set(e?.error?.mensaje ?? 'Error al desactivar la cuenta.');
+      this.desactivarError.set(mensajeDeError(e, 'Error al desactivar la cuenta.'));
     } finally {
       this.desactivandoCuenta.set(false);
     }

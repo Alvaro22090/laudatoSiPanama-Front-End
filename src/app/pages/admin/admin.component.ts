@@ -1,3 +1,5 @@
+import { AvisosService } from '../../core/services/avisos.service';
+import { mensajeDeError } from '../../core/utils/errores';
 import { VerContrasenaDirective } from '../../shared/directives/ver-contrasena.directive';
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -19,6 +21,7 @@ import { formatearFecha } from '../../core/utils/fechas';
 export class AdminComponent implements OnInit {
   private readonly adminService = inject(AdminService);
   private readonly authService  = inject(AuthService);
+  private readonly avisos       = inject(AvisosService);
 
   /** La propia cuenta no se ofrece para degradar ni borrar (el servidor además protege al último admin). */
   esYo(usuarioId: string): boolean { return this.authService.getCurrentUser()?.user === usuarioId; }
@@ -123,7 +126,7 @@ export class AdminComponent implements OnInit {
       );
       this.mostrarFeedback('ok', `Rol de ${usuarioId} actualizado a ${nuevoRol}.`);
     } catch (e: any) {
-      this.mostrarFeedback('error', e?.error?.mensaje ?? 'No se pudo cambiar el rol. Intenta de nuevo.');
+      this.mostrarFeedback('error', mensajeDeError(e, 'No se pudo cambiar el rol. Intenta de nuevo.'));
     } finally {
       this.endOp(usuarioId, op);
     }
@@ -139,7 +142,7 @@ export class AdminComponent implements OnInit {
       );
       this.mostrarFeedback('ok', `Solicitud de ${usuarioId} rechazada.`);
     } catch (e: any) {
-      this.mostrarFeedback('error', e?.error?.mensaje ?? 'No se pudo rechazar la solicitud.');
+      this.mostrarFeedback('error', mensajeDeError(e, 'No se pudo rechazar la solicitud.'));
     } finally {
       this.endOp(usuarioId, 'rechazar');
     }
@@ -147,14 +150,19 @@ export class AdminComponent implements OnInit {
 
   async eliminarUsuario(usuarioId: string): Promise<void> {
     if (this.isOp(usuarioId, 'eliminar')) return;
-    if (!confirm(`¿Eliminar al usuario "${usuarioId}"? Esta acción no se puede deshacer.`)) return;
+    const ok = await this.avisos.confirmar({
+      titulo: `¿Eliminar al usuario «${usuarioId}»?`,
+      texto: 'Se borrarán su cuenta, sus comentarios y sus inscripciones. Esta acción no se puede deshacer.',
+      aceptar: 'Eliminar', peligro: true,
+    });
+    if (!ok) return;
     this.startOp(usuarioId, 'eliminar');
     try {
       await firstValueFrom(this.adminService.eliminarUsuario(usuarioId));
       this.usuarios.update(lista => lista.filter(u => u.usuarioId !== usuarioId));
       this.mostrarFeedback('ok', `Usuario ${usuarioId} eliminado.`);
     } catch (e: any) {
-      this.mostrarFeedback('error', e?.error?.mensaje ?? 'No se pudo eliminar el usuario.');
+      this.mostrarFeedback('error', mensajeDeError(e, 'No se pudo eliminar el usuario.'));
     } finally {
       this.endOp(usuarioId, 'eliminar');
     }
@@ -194,7 +202,7 @@ export class AdminComponent implements OnInit {
       this.mostrarFormAdmin.set(false);
       this.resetFormAdmin();
     } catch (err: any) {
-      const msg = err?.error?.mensaje ?? err?.error?.message ?? 'No se pudo crear el administrador.';
+      const msg = mensajeDeError(err, 'No se pudo crear el administrador.');
       this.formError.set(msg);
     } finally {
       this.cargandoNuevoAdmin.set(false);
@@ -213,7 +221,7 @@ export class AdminComponent implements OnInit {
       );
       this.mostrarFeedback('ok', `Usuario ${usuarioId} ${activo ? 'activado' : 'desactivado'}.`);
     } catch (e: any) {
-      this.mostrarFeedback('error', e?.error?.mensaje ?? 'No se pudo cambiar el estado.');
+      this.mostrarFeedback('error', mensajeDeError(e, 'No se pudo cambiar el estado.'));
     } finally {
       this.endOp(usuarioId, 'toggle-activo');
     }
@@ -241,7 +249,7 @@ export class AdminComponent implements OnInit {
       );
       this.mostrarFeedback('ok', `Tópico "${actualizado.topicoTitulo}" ${actualizado.activo ? 'activado' : 'desactivado'}.`);
     } catch (e: any) {
-      this.mostrarFeedback('error', e?.error?.mensaje ?? 'No se pudo cambiar el estado del tópico.');
+      this.mostrarFeedback('error', mensajeDeError(e, 'No se pudo cambiar el estado del tópico.'));
     } finally {
       this.loadingOps.update(s => { const n = new Set(s); n.delete(op); return n; });
     }

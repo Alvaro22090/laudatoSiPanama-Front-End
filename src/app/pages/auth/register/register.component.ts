@@ -1,3 +1,5 @@
+import { mensajeDeError } from '../../../core/utils/errores';
+import { AvisosService } from '../../../core/services/avisos.service';
 import { VerContrasenaDirective } from '../../../shared/directives/ver-contrasena.directive';
 import { Component, inject } from '@angular/core';
 import { AbstractControl, AsyncValidatorFn, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
@@ -26,6 +28,7 @@ export class RegisterComponent {
   componentService = inject(UserService);
   registro = inject(FormBuilder);
   router = inject(Router);
+  private avisos = inject(AvisosService);
 
   constructor() { 
     this.registroUsuario = this.registro.group({
@@ -133,7 +136,7 @@ export class RegisterComponent {
       })
       .catch((e) => {
         // 409: usuario o correo ya registrados; el servidor explica cuál.
-        alert(e?.status === 409 && e.error?.mensaje ? e.error.mensaje : 'Error al registrar el usuario. Verifica los datos e intenta de nuevo.');
+        this.avisos.error(mensajeDeError(e, 'No se pudo completar el registro. Revisa los datos e inténtalo de nuevo.'));
         this.isSubmitting = false;
       });
   }

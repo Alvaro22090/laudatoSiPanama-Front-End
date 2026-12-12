@@ -1,3 +1,4 @@
+import { mensajeDeError } from '../../core/utils/errores';
 import { Component, inject, OnInit } from '@angular/core';
 
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from '@angular/forms';
@@ -49,8 +50,8 @@ export class ContactComponent implements OnInit {
       }));
       this.enviado = true;
       this.contactForm.reset();
-    } catch {
-      this.errorEnvio = 'No se pudo enviar el mensaje. Por favor inténtalo de nuevo más tarde.';
+    } catch (e) {
+      this.errorEnvio = mensajeDeError(e, 'No se pudo enviar el mensaje. Por favor inténtalo de nuevo más tarde.');
     } finally {
       this.enviando = false;
     }

@@ -1,3 +1,4 @@
+import { mensajeDeError } from '../../../core/utils/errores';
 import { VerContrasenaDirective } from '../../../shared/directives/ver-contrasena.directive';
 import { CommonModule } from '@angular/common';
 import { Component, inject, OnInit } from '@angular/core';
@@ -13,6 +14,7 @@ import { LoginData } from '../../../core/interfaces/user.interface';
   styleUrl: './login.component.css'
 })
 export class LoginComponent implements OnInit {
+  errorLogin = '';
   nombreUsuario: string = '';
   mostrarModal: boolean = false;
   loginUsuario: FormGroup;
@@ -36,13 +38,15 @@ export class LoginComponent implements OnInit {
       usuarioId: (this.loginUsuario.value.usuarioId ?? '').trim(),
       usuarioContrasena: this.loginUsuario.value.usuarioContrasena
     }
+    this.errorLogin = '';
     this.loginService.submitLogin(usuario).then(() => {
       this.mostrarModal = false;
+      this.loginUsuario.reset();
       this.router.navigate(['']);
     }).catch((error) => {
-      alert(error?.error?.mensaje ?? 'No se pudo iniciar sesión. Inténtalo de nuevo.');
+      this.errorLogin = mensajeDeError(error, 'No se pudo iniciar sesión. Inténtalo de nuevo.');
+      this.loginUsuario.controls['usuarioContrasena'].reset();
     });
-    this.loginUsuario.reset();
   }
 
   ngOnInit(): void {
@@ -59,6 +63,7 @@ export class LoginComponent implements OnInit {
   }
 
   abrirModal(): void {
+    this.errorLogin = '';
     this.mostrarModal = true;
   }
 

@@ -1,3 +1,4 @@
+import { mensajeDeError } from '../../../core/utils/errores';
 import { Title } from '@angular/platform-browser';
 import {
   AfterViewInit, Component, DestroyRef, ElementRef,
@@ -183,7 +184,7 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
       }).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
         next: () => this.router.navigate(['/foro', this.editarId]),
         error: e => {
-          this.submitError  = e?.error?.mensaje ?? 'No se pudieron guardar los cambios. Intenta de nuevo.';
+          this.submitError  = mensajeDeError(e, 'No se pudieron guardar los cambios. Intenta de nuevo.');
           this.isSubmitting = false;
         },
       });
@@ -207,8 +208,8 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
       takeUntilDestroyed(this.destroyRef)
     ).subscribe({
       next: () => this.router.navigate(['/foro']),
-      error: () => {
-        this.submitError  = 'Hubo un error al publicar. Intenta de nuevo.';
+      error: e => {
+        this.submitError  = mensajeDeError(e, 'Hubo un error al publicar. Intenta de nuevo.');
         this.isSubmitting = false;
       }
     });
