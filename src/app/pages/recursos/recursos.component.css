@@ -51,7 +51,7 @@
   text-align: center; padding: clamp(2.5rem, 5vw, 3.5rem) 1.5rem; border-radius: 20px;
   background: linear-gradient(135deg, var(--color-earth), var(--primary-green)); color: #fff;
 }
-.rc-redes h2 { font-family: var(--font-primary); font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin: 0 0 0.5rem; }
+.rc-redes h2 { color: inherit; font-family: var(--font-primary); font-size: clamp(1.6rem, 3.5vw, 2.2rem); margin: 0 0 0.5rem; }
 .rc-redes p { margin: 0 0 1.5rem; opacity: 0.95; }
 .rc-redes-lista { list-style: none; padding: 0; margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
 .rc-red {

@@ -75,6 +75,7 @@
 }
 
 .brand-title {
+  color: inherit;
   font-family: var(--font-primary);
   font-size: 3rem;
   font-weight: 700;
@@ -329,7 +330,7 @@ select {
   background: linear-gradient(135deg, #007f48 0%, #00796b 100%);
   color: white;
   border: none;
-  border-radius: 0.5rem;
+  border-radius: 9999px;
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;

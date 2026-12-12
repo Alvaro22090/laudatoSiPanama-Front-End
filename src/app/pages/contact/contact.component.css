@@ -87,6 +87,7 @@
 }
 
 .info-title {
+  color: inherit; /* sobre el panel azul: la regla global de títulos lo dejaba oscuro */
   font-family: var(--font-primary);
   font-size: 1.8rem;
   font-weight: 700;
@@ -228,7 +229,7 @@
   color: white;
   border: none;
   padding: 1rem 2rem;
-  border-radius: 0.8rem;
+  border-radius: 9999px;
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;

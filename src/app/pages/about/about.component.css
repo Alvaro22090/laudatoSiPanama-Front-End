@@ -495,6 +495,7 @@
 }
 
 .cta__title {
+  color: inherit;
   font-family: var(--font-primary);
   font-size: clamp(2rem, 5vw, 2.8rem);
   font-weight: 700;
@@ -535,7 +536,7 @@
 
 
 /* ============================================================
-   VALORES — Flip Cards
+   VALORES — tarjetas con el texto a la vista (antes giraban al pasar el ratón)
    ============================================================ */
 .grid-flexible-values {
   display: grid;
@@ -544,41 +545,14 @@
 }
 
 .value-card {
-  height: 320px;
-  perspective: 1000px;
-  cursor: pointer;
-}
-
-.value-card__inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-  transform-style: preserve-3d;
-}
-
-.value-card:hover .value-card__inner,
-.value-card:focus .value-card__inner {
-  transform: rotateY(180deg);
-}
-
-.value-card__front,
-.value-card__back {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  backface-visibility: hidden;
-  border-radius: 1.5rem;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  padding: 2.5rem;
-}
-
-.value-card__front {
+  text-align: center;
+  padding: 2.5rem 2rem;
   background-color: white;
   border: 1px solid var(--ls-border);
-  flex-direction: column;
+  border-radius: 1.5rem;
   box-shadow: var(--ls-shadow);
 }
 
@@ -593,26 +567,13 @@
   font-size: 1.6rem;
   font-weight: 700;
   color: var(--ls-text-dark);
-}
-
-.tap-hint {
-  margin-top: auto;
-  font-size: 0.85rem;
-  color: var(--ls-text-muted);
-  opacity: 0.65;
-}
-
-.value-card__back {
-  background: linear-gradient(135deg, var(--ls-green), var(--ls-green-dark));
-  color: white;
-  transform: rotateY(180deg);
-  text-align: center;
-  box-shadow: 0 10px 30px rgba(0, 176, 95, 0.3);
+  margin-bottom: 0.75rem;
 }
 
 .value-card__description {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   line-height: 1.65;
+  color: var(--ls-text-muted);
 }
 
 
