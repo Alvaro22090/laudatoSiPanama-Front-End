@@ -78,20 +78,40 @@
         </div>
 
         @if (form.get('topicoFechaEvento')?.value) {
-          <div class="field">
-            <label class="field-label" for="cupoEvento">
-              Plazas disponibles
-              <span class="optional">(vacío = sin límite)</span>
-            </label>
-            <div class="input-wrap">
-              <i class="fas fa-users input-icon"></i>
-              <input id="cupoEvento" type="number" min="1" step="1" inputmode="numeric"
-                     formControlName="topicoCupo" class="field-input" placeholder="Ej.: 40">
+          <fieldset class="field modos">
+            <legend class="field-label">¿Quién puede asistir?</legend>
+            <div class="modos-opciones">
+              <label class="modo">
+                <input type="radio" formControlName="modoInscripcion" value="abierto">
+                <span><strong>Todo público, con inscripción</strong>
+                  <small>Sin límite de plazas. Quien se inscribe recibe confirmación y recordatorio.</small></span>
+              </label>
+              <label class="modo">
+                <input type="radio" formControlName="modoInscripcion" value="limitado">
+                <span><strong>Cupo limitado</strong>
+                  <small>Las inscripciones se cierran al llenarse.</small></span>
+              </label>
+              <label class="modo">
+                <input type="radio" formControlName="modoInscripcion" value="sin">
+                <span><strong>Todo público, sin inscripción</strong>
+                  <small>Basta con presentarse; no hay botón para inscribirse.</small></span>
+              </label>
             </div>
-            @if (form.get('topicoCupo')?.invalid) {
-              <p class="field-error" role="alert">Escribe un número de plazas mayor que 0.</p>
-            }
-          </div>
+          </fieldset>
+
+          @if (form.get('modoInscripcion')?.value === 'limitado') {
+            <div class="field">
+              <label class="field-label" for="cupoEvento">Plazas disponibles <span class="req">*</span></label>
+              <div class="input-wrap">
+                <i class="fas fa-users input-icon"></i>
+                <input id="cupoEvento" type="number" min="1" step="1" inputmode="numeric"
+                       formControlName="topicoCupo" class="field-input" placeholder="Ej.: 40">
+              </div>
+              @if (form.get('topicoCupo')?.invalid || (form.hasError('cupoRequerido') && form.get('topicoCupo')?.touched)) {
+                <p class="field-error" role="alert">Escribe un número de plazas mayor que 0.</p>
+              }
+            </div>
+          }
 
           <div class="field-row">
             <div class="field">

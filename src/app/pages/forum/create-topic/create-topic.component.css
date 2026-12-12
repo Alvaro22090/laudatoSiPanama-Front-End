@@ -419,3 +419,19 @@
 .anexo-quitar { width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: #6b7280; cursor: pointer; }
 .anexo-quitar:hover { background: #fef2f2; color: #b91c1c; }
 .anexo-subiendo { color: #6b7280; }
+
+/* Modo de inscripción del evento */
+.modos { border: 0; padding: 0; margin: 0; min-width: 0; }
+.modos legend { padding: 0; margin-bottom: 0.35rem; }
+.modos-opciones { display: grid; gap: 0.5rem; }
+.modo {
+  display: flex; gap: 0.6rem; align-items: flex-start;
+  padding: 0.75rem 0.85rem; border: 1px solid #d1d5db; border-radius: 10px;
+  cursor: pointer; background: #fff; transition: border-color 0.15s, background-color 0.15s;
+}
+.modo:hover { border-color: var(--primary-green); }
+.modo:has(input:checked) { border-color: var(--primary-green); background: #f0f9f4; }
+.modo:has(input:focus-visible) { outline: 2px solid var(--primary-green); outline-offset: 2px; }
+.modo input { margin-top: 0.2rem; accent-color: var(--primary-green); flex-shrink: 0; }
+.modo span { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.88rem; color: var(--tech-dark); }
+.modo small { color: #4b5563; font-size: 0.8rem; line-height: 1.35; }

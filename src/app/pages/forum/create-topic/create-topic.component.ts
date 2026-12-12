@@ -28,6 +28,15 @@ function horarioValido(g: AbstractControl): ValidationErrors | null {
   return fin && (!inicio || fin <= inicio) ? { horario: true } : null;
 }
 
+/** Con «cupo limitado» hace falta el número de plazas. */
+function cupoSegunModo(g: AbstractControl): ValidationErrors | null {
+  return g.get('topicoFechaEvento')?.value && g.get('modoInscripcion')?.value === 'limitado' && !g.get('topicoCupo')?.value
+    ? { cupoRequerido: true } : null;
+}
+
+/** limitado = con inscripción y cupo; abierto = con inscripción sin límite; sin = no se inscribe nadie. */
+export type ModoInscripcion = 'limitado' | 'abierto' | 'sin';
+
 @Component({
   selector: 'app-create-topic',
   standalone: true,
@@ -78,6 +87,7 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
       topicoTitulo:     ['', [Validators.required, Validators.minLength(5)]],
       topicoCategoria:  ['Anuncio', Validators.required],
       topicoFechaEvento: [''],
+      modoInscripcion:  ['abierto' as ModoInscripcion],
       topicoCupo:       [null, [Validators.min(1), Validators.max(100000)]],
       topicoHoraInicio: [''],
       topicoHoraFin:    [''],
@@ -85,7 +95,7 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
       topicoContenido:  ['', [Validators.required, Validators.minLength(20)]],
       // Al editar, la portada actual se conserva si no se elige otra.
       topicoImagen:     [null, this.editarId ? [] : Validators.required],
-    }, { validators: horarioValido });
+    }, { validators: [horarioValido, cupoSegunModo] });
 
     if (this.editarId) {
       this.titulo.setTitle("Editar publicación · Laudato Si' Panamá");
@@ -206,6 +216,7 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
           topicoCategoria:   t.topicoCategoria ?? 'Anuncio',
           topicoFechaEvento: t.topicoFechaEvento ?? '',
           topicoCupo:        t.topicoCupo ?? null,
+          modoInscripcion:   t.topicoConInscripcion === false ? 'sin' : t.topicoCupo ? 'limitado' : 'abierto',
           topicoHoraInicio:  t.topicoHoraInicio?.slice(0, 5) ?? '',
           topicoHoraFin:     t.topicoHoraFin?.slice(0, 5) ?? '',
           topicoLugar:       t.topicoLugar ?? '',
@@ -306,7 +317,10 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
 
     const v = this.form.value;
     const esEvento = !!v.topicoFechaEvento;
+    const modo: ModoInscripcion = v.modoInscripcion;
+    const cupo = esEvento && modo === 'limitado' ? Number(v.topicoCupo) : null;
     const evento = {
+      topicoConInscripcion: !esEvento || modo !== 'sin',
       topicoHoraInicio: esEvento && v.topicoHoraInicio ? v.topicoHoraInicio : null,
       topicoHoraFin:    esEvento && v.topicoHoraFin ? v.topicoHoraFin : null,
       topicoLugar:      esEvento && v.topicoLugar?.trim() ? v.topicoLugar.trim() : null,
@@ -318,7 +332,7 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
         topicoCategoria:   v.topicoCategoria,
         topicoFechaEvento: v.topicoFechaEvento || null,
         // 0 quita el límite de plazas
-        topicoCupo:        esEvento ? Number(v.topicoCupo) || 0 : null,
+        topicoCupo:        esEvento ? cupo ?? 0 : null,
         topicoResumen:     this.resumen(v.topicoContenido),
         topicoContenido:   v.topicoContenido,
         topicoImagen:      this.selectedImage,
@@ -339,8 +353,8 @@ export class CreateTopicComponent implements OnInit, AfterViewInit {
       topicoTitulo:     v.topicoTitulo,
       topicoCategoria:  v.topicoCategoria,
       topicoFechaEvento: v.topicoFechaEvento || null,
-      // El cupo solo tiene sentido en eventos
-      topicoCupo:       v.topicoFechaEvento && v.topicoCupo ? Number(v.topicoCupo) : null,
+      // El cupo solo tiene sentido en eventos con cupo limitado
+      topicoCupo:       cupo,
       topicoResumen:    this.resumen(v.topicoContenido),
       topicoImagen:     this.selectedImage,
       topicoContenido:  v.topicoContenido,

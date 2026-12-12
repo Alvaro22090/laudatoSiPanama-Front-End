@@ -89,10 +89,14 @@
                 }
                 @if (finalizado()) {
                   <p class="event-plazas">Evento finalizado</p>
+                } @else if (t.topicoConInscripcion === false) {
+                  <p class="event-plazas"><i class="fas fa-door-open" aria-hidden="true"></i> Abierto a todo público · No requiere inscripción</p>
                 } @else if (plazasLibres() === 0) {
                   <p class="event-plazas event-plazas--lleno">Completo: no quedan plazas</p>
                 } @else if (plazasLibres() !== null) {
                   <p class="event-plazas">Quedan {{ plazasLibres() }} de {{ t.topicoCupo }} plazas</p>
+                } @else {
+                  <p class="event-plazas"><i class="fas fa-users" aria-hidden="true"></i> Abierto a todo público · Sin límite de plazas</p>
                 }
               </div>
 
@@ -101,6 +105,8 @@
                   <span class="btn-inscribirse btn-inscribirse--cerrado" aria-disabled="true">
                     <i class="fas fa-flag-checkered"></i> Evento finalizado
                   </span>
+                } @else if (t.topicoConInscripcion === false) {
+                  <!-- Evento abierto: no hay inscripción -->
                 } @else if (isLoggedIn()) {
                   <button
                     class="btn-inscribirse"
@@ -153,7 +159,7 @@
           }
 
           <!-- INSCRITOS (autor del evento o admin) -->
-          @if (t.topicoFechaEvento && puedeVerInscritos()) {
+          @if (t.topicoFechaEvento && t.topicoConInscripcion !== false && puedeVerInscritos()) {
             <section class="inscritos" aria-labelledby="titulo-inscritos">
               <div class="inscritos-head">
                 <h2 id="titulo-inscritos">

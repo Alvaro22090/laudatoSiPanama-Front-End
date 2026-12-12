@@ -8,6 +8,8 @@ export interface TopicData {
   topicoContenido: string;
   /** Plazas del evento; null o 0 = sin límite. */
   topicoCupo?: number | null;
+  /** false = evento abierto a todo público que no requiere inscripción. */
+  topicoConInscripcion?: boolean;
   /** "HH:mm"; solo eventos, opcionales. */
   topicoHoraInicio?: string | null;
   topicoHoraFin?: string | null;
@@ -38,6 +40,8 @@ export interface Topicos {
   activo: boolean;
   /** null = sin límite de plazas. */
   topicoCupo?: number | null;
+  /** false = evento abierto a todo público que no requiere inscripción. */
+  topicoConInscripcion?: boolean;
   /** Solo en el detalle de un evento. */
   inscritos?: number | null;
   /** "HH:mm:ss" o null. */
