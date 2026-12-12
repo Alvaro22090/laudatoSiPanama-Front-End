@@ -14,6 +14,15 @@ type Tab = 'perfil' | 'seguridad' | 'actividades' | 'topicos';
 
 import { eventoFinalizado } from '../../../core/utils/fechas';
 
+/** Mismos valores que el registro; las claves en minúscula cubren datos antiguos («Otro», «Masculino»…). */
+const GENEROS: Record<string, string> = {
+  masculino: 'Masculino', femenino: 'Femenino', otro: 'Otro', no_especificar: 'Prefiero no especificar',
+};
+const normalizarGenero = (g: string | null | undefined): string => {
+  const k = (g ?? '').trim().toLowerCase();
+  return k === 'prefiero no decir' ? 'no_especificar' : (k in GENEROS ? k : '');
+};
+
 @Component({
   selector: 'app-user',
   imports: [CommonModule, RouterModule, FormsModule, ParroquiaSelectComponent],
@@ -21,6 +30,9 @@ import { eventoFinalizado } from '../../../core/utils/fechas';
   styleUrl: './user.component.css'
 })
 export class UserComponent implements OnInit {
+  readonly generos = Object.entries(GENEROS);
+  etiquetaGenero(g: string | null | undefined): string { return GENEROS[normalizarGenero(g)] ?? ''; }
+
   private readonly userService   = inject(UserService);
   protected readonly authService = inject(AuthService);
   protected readonly ROLES       = ROLES;
@@ -118,7 +130,7 @@ export class UserComponent implements OnInit {
     this.formPerfil = {
       usuarioNombre:    this.usuarioInformacion.usuarioNombre,
       usuarioEmail:     this.usuarioInformacion.usuarioEmail,
-      usuarioGenero:    this.usuarioInformacion.usuarioGenero,
+      usuarioGenero:    normalizarGenero(this.usuarioInformacion.usuarioGenero),
       usuarioNacimiento: this.usuarioInformacion.usuarioNacimiento,
       usuarioParroquia: this.usuarioInformacion.usuarioParroquia
     };

@@ -80,7 +80,7 @@
                   </div>
                   <div class="info-item">
                     <span class="info-label"><i class="fas fa-venus-mars"></i> Género</span>
-                    <span class="info-value">{{ usuarioInformacion.usuarioGenero || 'No especificado' }}</span>
+                    <span class="info-value">{{ etiquetaGenero(usuarioInformacion.usuarioGenero) || 'No especificado' }}</span>
                   </div>
                   <div class="info-item">
                     <span class="info-label"><i class="fas fa-church"></i> Parroquia</span>
@@ -110,9 +110,9 @@
                     <label>Género</label>
                     <select [(ngModel)]="formPerfil.usuarioGenero">
                       <option value="">No especificado</option>
-                      <option value="Masculino">Masculino</option>
-                      <option value="Femenino">Femenino</option>
-                      <option value="Prefiero no decir">Prefiero no decir</option>
+                      @for (g of generos; track g[0]) {
+                        <option [value]="g[0]">{{ g[1] }}</option>
+                      }
                     </select>
                   </div>
                   <div class="form-field">
