@@ -1,25 +1,26 @@
 import { Routes } from '@angular/router';
 import { authGuard, invitadoGuard } from './core/guards/auth.guard';
 import { ROLES } from './core/interfaces/user.interface';
+import { PAGINAS } from './core/routing/seo-paginas';
 
 export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./pages/home/home.component').then(m => m.HomeComponent),
-    title: 'Inicio',
-    data: { descripcion: "Laudato Si' Panamá: comunidad que impulsa el cuidado de la Casa Común en las parroquias de Panamá. Eventos, formación y foro de la comunidad." }
+    title: PAGINAS['/'].titulo,
+    data: { descripcion: PAGINAS['/'].descripcion }
   },
   {
     path: 'description',
     loadComponent: () => import('./pages/about/about.component').then(m => m.AboutComponent),
-    title: 'Quiénes somos',
-    data: { descripcion: "Conoce Laudato Si' Panamá: nuestro origen, la encíclica Laudato Si' del papa Francisco, nuestra misión y los valores que guían el cuidado de la Casa Común." }
+    title: PAGINAS['/description'].titulo,
+    data: { descripcion: PAGINAS['/description'].descripcion }
   },
   {
     path: 'recursos',
     loadComponent: () => import('./pages/recursos/recursos.component').then(m => m.RecursosComponent),
-    title: 'Recursos',
-    data: { descripcion: "Documentos de la Iglesia, formación sobre la encíclica Laudato Si', radio, pódcast, video y comunicados de Laudato Si' Panamá." }
+    title: PAGINAS['/recursos'].titulo,
+    data: { descripcion: PAGINAS['/recursos'].descripcion }
   },
   {
     path: 'recursos/:seccion',
@@ -29,14 +30,14 @@ export const routes: Routes = [
   {
     path: 'contacto',
     loadComponent: () => import('./pages/contact/contact.component').then(m => m.ContactComponent),
-    title: 'Contacto',
-    data: { descripcion: "Escríbenos: dudas, propuestas o cómo sumarte a Laudato Si' Panamá en tu parroquia." }
+    title: PAGINAS['/contacto'].titulo,
+    data: { descripcion: PAGINAS['/contacto'].descripcion }
   },
   {
     path: 'foro',
     loadComponent: () => import('./pages/forum/forum.component').then(m => m.ForumComponent),
-    title: 'Foro',
-    data: { descripcion: "Anuncios, actividades y eventos de Laudato Si' Panamá. Infórmate, comenta e inscríbete en las próximas actividades." }
+    title: PAGINAS['/foro'].titulo,
+    data: { descripcion: PAGINAS['/foro'].descripcion }
   },
   {
     path: 'foro/:id',
@@ -46,8 +47,8 @@ export const routes: Routes = [
   {
     path: 'registro',
     loadComponent: () => import('./pages/auth/register/register.component').then(m => m.RegisterComponent),
-    title: 'Registro',
-    data: { descripcion: "Crea tu cuenta en Laudato Si' Panamá para comentar en el foro e inscribirte en actividades." },
+    title: PAGINAS['/registro'].titulo,
+    data: { descripcion: PAGINAS['/registro'].descripcion },
     canActivate: [invitadoGuard]
   },
   {
@@ -91,14 +92,14 @@ export const routes: Routes = [
   {
     path: 'politica-privacidad',
     loadComponent: () => import('./pages/privacy-policy/privacy-policy.component').then(m => m.PrivacyPolicyComponent),
-    title: 'Política de Privacidad',
-    data: { descripcion: "Cómo Laudato Si' Panamá recoge, usa y protege tus datos personales." }
+    title: PAGINAS['/politica-privacidad'].titulo,
+    data: { descripcion: PAGINAS['/politica-privacidad'].descripcion }
   },
   {
     path: 'terminos-condiciones',
     loadComponent: () => import('./pages/terms-and-conditions/terms-and-conditions.component').then(m => m.TermsAndConditionsComponent),
-    title: 'Términos y Condiciones',
-    data: { descripcion: "Condiciones de uso del sitio y del foro de Laudato Si' Panamá." }
+    title: PAGINAS['/terminos-condiciones'].titulo,
+    data: { descripcion: PAGINAS['/terminos-condiciones'].descripcion }
   },
   {
     path: '**',
