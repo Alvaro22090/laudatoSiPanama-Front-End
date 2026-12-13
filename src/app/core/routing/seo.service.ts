@@ -27,7 +27,8 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:title', content: titulo });
     this.meta.updateTag({ property: 'og:description', content: desc });
     this.meta.updateTag({ property: 'og:url', content: url });
-    this.meta.updateTag({ property: 'og:image', content: imagen || IMAGEN });
+    // Las redes sociales exigen URL absoluta; las imágenes propias del sitio llegan como '/images/...'.
+    this.meta.updateTag({ property: 'og:image', content: imagen ? new URL(imagen, URL_SITIO).href : IMAGEN });
 
     let canonical = this.doc.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
