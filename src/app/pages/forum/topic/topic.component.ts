@@ -12,6 +12,7 @@ import { FormsModule } from '@angular/forms';
 import DOMPurify from 'dompurify';
 
 import { ForumService } from '../../../core/services/forum.service';
+import { SeoService } from '../../../core/routing/seo.service';
 import { AuthService }  from '../../../core/services/auth.service';
 import { UserService }  from '../../../core/services/user.service';
 import { Comentario, Inscrito, Topicos } from '../../../core/interfaces/forum.interface';
@@ -34,6 +35,7 @@ export class TopicComponent implements OnInit {
   private authService  = inject(AuthService);
   private userService  = inject(UserService);
   private avisos       = inject(AvisosService);
+  private seo          = inject(SeoService);
 
   topic     = signal<Topicos | null>(null);
   isLoading = signal(true);
@@ -124,6 +126,8 @@ export class TopicComponent implements OnInit {
       next: data => {
         this.topic.set(data);
         this.isLoading.set(false);
+        // Título, resumen e imagen de la publicación para Google y para la vista previa al compartir.
+        this.seo.aplicar(data.topicoTitulo, data.topicoResumen, data.topicoImagen);
         if (data.topicoFechaEvento && this.isLoggedIn()) {
           this.checkInscripcion(data.topicoId);
         }

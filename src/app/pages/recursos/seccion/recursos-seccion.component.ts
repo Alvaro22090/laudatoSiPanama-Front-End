@@ -1,8 +1,9 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { RecursosService } from '../../../core/services/recursos.service';
+import { SeoService } from '../../../core/routing/seo.service';
 import { RecursosGrupoComponent } from '../grupo/recursos-grupo.component';
 import { Recurso, SECCIONES, normalizar } from '../recursos.data';
 
@@ -23,6 +24,11 @@ export class RecursosSeccionComponent {
   readonly todos = signal<Recurso[] | null>(null);
   readonly error = signal(false);
   readonly busqueda = signal('');
+  private readonly seo = inject(SeoService);
+  private readonly _seo = effect(() => {
+    const s = this.seccion();
+    if (s) this.seo.aplicar(`${s.titulo} · Recursos`, `${s.descripcion} Recursos de Laudato Si' Panamá.`);
+  });
 
   readonly deLaSeccion = computed(() => (this.todos() ?? []).filter(r => r.seccion === this.id()));
   readonly filtrados = computed(() => {

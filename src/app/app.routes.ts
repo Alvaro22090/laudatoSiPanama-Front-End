@@ -6,17 +6,20 @@ export const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./pages/home/home.component').then(m => m.HomeComponent),
-    title: 'Inicio'
+    title: 'Inicio',
+    data: { descripcion: "Laudato Si' Panamá: comunidad que impulsa el cuidado de la Casa Común en las parroquias de Panamá. Eventos, formación y foro de la comunidad." }
   },
   {
     path: 'description',
     loadComponent: () => import('./pages/about/about.component').then(m => m.AboutComponent),
-    title: 'Quiénes somos'
+    title: 'Quiénes somos',
+    data: { descripcion: "Conoce Laudato Si' Panamá: nuestro origen, la encíclica Laudato Si' del papa Francisco, nuestra misión y los valores que guían el cuidado de la Casa Común." }
   },
   {
     path: 'recursos',
     loadComponent: () => import('./pages/recursos/recursos.component').then(m => m.RecursosComponent),
-    title: 'Recursos'
+    title: 'Recursos',
+    data: { descripcion: "Documentos de la Iglesia, formación sobre la encíclica Laudato Si', radio, pódcast, video y comunicados de Laudato Si' Panamá." }
   },
   {
     path: 'recursos/:seccion',
@@ -26,12 +29,14 @@ export const routes: Routes = [
   {
     path: 'contacto',
     loadComponent: () => import('./pages/contact/contact.component').then(m => m.ContactComponent),
-    title: 'Contacto'
+    title: 'Contacto',
+    data: { descripcion: "Escríbenos: dudas, propuestas o cómo sumarte a Laudato Si' Panamá en tu parroquia." }
   },
   {
     path: 'foro',
     loadComponent: () => import('./pages/forum/forum.component').then(m => m.ForumComponent),
-    title: 'Foro'
+    title: 'Foro',
+    data: { descripcion: "Anuncios, actividades y eventos de Laudato Si' Panamá. Infórmate, comenta e inscríbete en las próximas actividades." }
   },
   {
     path: 'foro/:id',
@@ -42,6 +47,7 @@ export const routes: Routes = [
     path: 'registro',
     loadComponent: () => import('./pages/auth/register/register.component').then(m => m.RegisterComponent),
     title: 'Registro',
+    data: { descripcion: "Crea tu cuenta en Laudato Si' Panamá para comentar en el foro e inscribirte en actividades." },
     canActivate: [invitadoGuard]
   },
   {
@@ -85,12 +91,14 @@ export const routes: Routes = [
   {
     path: 'politica-privacidad',
     loadComponent: () => import('./pages/privacy-policy/privacy-policy.component').then(m => m.PrivacyPolicyComponent),
-    title: 'Política de Privacidad'
+    title: 'Política de Privacidad',
+    data: { descripcion: "Cómo Laudato Si' Panamá recoge, usa y protege tus datos personales." }
   },
   {
     path: 'terminos-condiciones',
     loadComponent: () => import('./pages/terms-and-conditions/terms-and-conditions.component').then(m => m.TermsAndConditionsComponent),
-    title: 'Términos y Condiciones'
+    title: 'Términos y Condiciones',
+    data: { descripcion: "Condiciones de uso del sitio y del foro de Laudato Si' Panamá." }
   },
   {
     path: '**',
