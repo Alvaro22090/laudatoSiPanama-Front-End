@@ -6,7 +6,9 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "og:build": "esbuild api/_handler.ts --bundle --platform=node --format=cjs --target=node18 --outfile=api/og.js --banner:js=\"// GENERADO con 'npm run og:build' desde api/_handler.ts. No editar a mano.\" --log-level=warning",
+    "og:check": "esbuild api/_og.check.ts --bundle --platform=node --outfile=dist/og-check.cjs --log-level=warning && node dist/og-check.cjs"
   },
   "private": true,
   "dependencies": {
