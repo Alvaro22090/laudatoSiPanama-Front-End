@@ -13,6 +13,7 @@ import DOMPurify from 'dompurify';
 
 import { ForumService } from '../../../core/services/forum.service';
 import { SeoService } from '../../../core/routing/seo.service';
+import { eventoJsonLd } from '../../../core/routing/seo-paginas';
 import { AuthService }  from '../../../core/services/auth.service';
 import { UserService }  from '../../../core/services/user.service';
 import { Comentario, Inscrito, Topicos } from '../../../core/interfaces/forum.interface';
@@ -104,6 +105,8 @@ export class TopicComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    // El evento es de esta publicación: al salir de la página no debe quedarse en el <head>.
+    this.destroyRef.onDestroy(() => this.seo.datosEstructurados('ld-evento', null));
     this.authService.currentUser$.pipe(
       takeUntilDestroyed(this.destroyRef)
     ).subscribe(user => this.usuario.set(user));
@@ -128,6 +131,7 @@ export class TopicComponent implements OnInit {
         this.isLoading.set(false);
         // Título, resumen e imagen de la publicación para Google y para la vista previa al compartir.
         this.seo.aplicar(data.topicoTitulo, data.topicoResumen, data.topicoImagen);
+        this.seo.datosEstructurados('ld-evento', eventoJsonLd(data));
         if (data.topicoFechaEvento && this.isLoggedIn()) {
           this.checkInscripcion(data.topicoId);
         }

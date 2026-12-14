@@ -11,6 +11,11 @@
       ],
       "destination": "https://www.laudatosipanama.org/:ruta",
       "permanent": true
+    },
+    {
+      "source": "/description",
+      "destination": "/quienes-somos",
+      "permanent": true
     }
   ],
   "rewrites": [

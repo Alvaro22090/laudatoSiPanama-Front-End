@@ -32,7 +32,7 @@ var IMAGEN_SITIO = `${URL_SITIO}/og-image.jpg`;
 var DESCRIPCION_SITIO = "Laudato Si' Panam\xE1: comunidad que impulsa el cuidado de la Casa Com\xFAn en las parroquias de Panam\xE1. Eventos, formaci\xF3n y foro de la comunidad.";
 var PAGINAS = {
   "/": { titulo: "Inicio", descripcion: DESCRIPCION_SITIO },
-  "/description": {
+  "/quienes-somos": {
     titulo: "Qui\xE9nes somos",
     descripcion: "Conoce Laudato Si' Panam\xE1: nuestro origen, la enc\xEDclica Laudato Si' del papa Francisco, nuestra misi\xF3n y los valores que gu\xEDan el cuidado de la Casa Com\xFAn."
   },

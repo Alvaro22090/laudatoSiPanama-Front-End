@@ -14,7 +14,7 @@ export interface PaginaSeo { titulo: string; descripcion: string; }
 /** Páginas públicas fijas, por ruta. Las rutas dinámicas (/foro/:id, /recursos/:seccion) se resuelven aparte. */
 export const PAGINAS: Record<string, PaginaSeo> = {
   '/': { titulo: 'Inicio', descripcion: DESCRIPCION_SITIO },
-  '/description': { titulo: 'Quiénes somos',
+  '/quienes-somos': { titulo: 'Quiénes somos',
     descripcion: "Conoce Laudato Si' Panamá: nuestro origen, la encíclica Laudato Si' del papa Francisco, nuestra misión y los valores que guían el cuidado de la Casa Común." },
   '/recursos': { titulo: 'Recursos',
     descripcion: "Documentos de la Iglesia, formación sobre la encíclica Laudato Si', radio, pódcast, video y comunicados de Laudato Si' Panamá." },
@@ -51,4 +51,44 @@ export function urlCanonica(ruta: string): string {
 /** Las redes sociales exigen URL absoluta; las imágenes propias del sitio llegan como '/images/...'. */
 export function imagenAbsoluta(imagen?: string | null): string {
   return imagen ? new URL(imagen, URL_SITIO).href : IMAGEN_SITIO;
+}
+
+/** Campos de una publicación que necesita el JSON-LD de evento (subconjunto de Topicos). */
+export interface DatosEvento {
+  topicoId: number; topicoTitulo: string; topicoResumen?: string | null; topicoImagen?: string | null;
+  topicoFechaEvento?: string | null; topicoHoraInicio?: string | null; topicoHoraFin?: string | null;
+  topicoLugar?: string | null;
+}
+
+/** "AAAA-MM-DD" + "HH:mm[:ss]" → fecha ISO con la zona de Panamá (UTC-5, sin horario de verano). */
+function fechaIso(fecha: string, hora?: string | null): string {
+  return hora ? `${fecha}T${hora.slice(0, 5)}:00-05:00` : fecha;
+}
+
+/**
+ * Datos estructurados schema.org/Event para que Google pueda mostrar el evento con fecha y lugar.
+ * null si la publicación no es un evento. Sin "offers": no sabemos si todos los eventos son gratuitos.
+ */
+export function eventoJsonLd(t: DatosEvento): Record<string, unknown> | null {
+  if (!t.topicoFechaEvento || !/^\d{4}-\d{2}-\d{2}$/.test(t.topicoFechaEvento)) return null;
+  const evento: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: t.topicoTitulo,
+    startDate: fechaIso(t.topicoFechaEvento, t.topicoHoraInicio),
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    url: urlCanonica(`/foro/${t.topicoId}`),
+    image: [imagenAbsoluta(t.topicoImagen)],
+    organizer: { '@type': 'Organization', name: SITIO, url: URL_SITIO },
+  };
+  if (t.topicoHoraFin) evento['endDate'] = fechaIso(t.topicoFechaEvento, t.topicoHoraFin);
+  if (t.topicoResumen) evento['description'] = recortar(t.topicoResumen, 300);
+  if (t.topicoLugar) {
+    evento['location'] = {
+      '@type': 'Place', name: t.topicoLugar,
+      address: { '@type': 'PostalAddress', streetAddress: t.topicoLugar, addressCountry: 'PA' },
+    };
+  }
+  return evento;
 }

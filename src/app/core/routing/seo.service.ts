@@ -33,4 +33,15 @@ export class SeoService {
     }
     canonical.href = url;
   }
+
+  /** Inserta o quita un bloque JSON-LD propio de la página (p. ej. el evento de una publicación). */
+  datosEstructurados(id: string, datos: Record<string, unknown> | null): void {
+    this.doc.getElementById(id)?.remove();
+    if (!datos) return;
+    const s = this.doc.createElement('script');
+    s.type = 'application/ld+json';
+    s.id = id;
+    s.textContent = JSON.stringify(datos).replace(/</g, '\\u003c'); // que un "</script>" del título no cierre el bloque
+    this.doc.head.appendChild(s);
+  }
 }

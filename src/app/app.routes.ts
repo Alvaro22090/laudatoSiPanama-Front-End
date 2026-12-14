@@ -11,10 +11,10 @@ export const routes: Routes = [
     data: { descripcion: PAGINAS['/'].descripcion }
   },
   {
-    path: 'description',
+    path: 'quienes-somos',
     loadComponent: () => import('./pages/about/about.component').then(m => m.AboutComponent),
-    title: PAGINAS['/description'].titulo,
-    data: { descripcion: PAGINAS['/description'].descripcion }
+    title: PAGINAS['/quienes-somos'].titulo,
+    data: { descripcion: PAGINAS['/quienes-somos'].descripcion }
   },
   {
     path: 'recursos',
